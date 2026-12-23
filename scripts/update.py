@@ -155,45 +155,118 @@ def official_quotes():
     return out
 
 
-def yahoo(symbol):
-    u = "https://query1.finance.yahoo.com/v8/finance/chart/%s?range=1y&interval=1d" % urllib.parse.quote(symbol)
-    r = json.loads(get(u, tries=2))["chart"]["result"][0]
-    q = r["indicators"]["quote"][0]["close"]
-    rows = [[dt.datetime.fromtimestamp(t, TZ).strftime("%Y-%m-%d"), round(c, 2)]
-            for t, c in zip(r["timestamp"], q) if c is not None]
-    now = dt.datetime.now(TZ)
-    if rows and rows[-1][0] == now.strftime("%Y-%m-%d") and now.strftime("%H%M") < "1345":
-        rows.pop()                         # 盤中價不當作收盤價
-    return rows
+def rows_of(table):
+    """把 fields + data 轉成 dict，欄名去空白與 HTML。"""
+    f = [re.sub(r"<[^>]+>|\s", "", str(x)) for x in table.get("fields", [])]
+    return [dict(zip(f, r)) for r in table.get("data", [])]
 
 
-def update_prices(codes, quotes, prices):
-    stocks = prices.setdefault("stocks", {})
-    for code in sorted(codes):
-        s = stocks.setdefault(code, {"name": "", "market": "", "closes": []})
-        q = quotes.get(code)
-        if q:
-            s["name"], s["market"] = q["name"], q["market"]
-        hist = {d: c for d, c in s["closes"]}
-        got = False
-        for mk in ([s["market"]] if s["market"] else ["TW", "TWO"]):
-            try:
-                new = yahoo("%s.%s" % (code, mk))
-                if new:
-                    hist = dict(new)       # 整段換新，除權息或分割調整才會一致
-                    s["market"], got = mk, True
-                    break
-            except Exception as e:
-                log("Yahoo", code, mk, "失敗：", e)
-        # 官方收盤當備援；盤中 Yahoo 未收盤的價格也以官方當日收盤覆蓋
-        if q and q["close"] and q["date"] and (not got or q["date"] >= max(hist, default="")):
-            hist[q["date"]] = q["close"]
-        s["closes"] = [[d, hist[d]] for d in sorted(hist)][-KEEP_DAYS:]
-        time.sleep(0.4)
+def day_path(date, mk):
+    return os.path.join(DATA, "day", "%s.%s.json" % (date, mk))
+
+
+def save_day(date, mk, obj):
+    os.makedirs(os.path.join(DATA, "day"), exist_ok=True)
+    with open(day_path(date, mk), "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def load_day(date, mk):
     try:
-        prices["taiex"] = yahoo("^TWII")[-KEEP_DAYS:]
-    except Exception as e:
-        log("加權指數讀取失敗：", e)
+        with open(day_path(date, mk), encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return None
+
+
+def fetch_twse(date):
+    j = json.loads(get("https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=%s&type=ALLBUT0999&response=json" % date.replace("-", "")))
+    close, sectors, taiex = {}, [], None
+    for t in j.get("tables", []):
+        for r in rows_of(t):
+            if "證券代號" in r:
+                c = num(r.get("收盤價"))
+                if c and re.fullmatch(r"\d{4}", r["證券代號"].strip()):
+                    close[r["證券代號"].strip()] = c
+            elif "指數" in r and r.get("收盤指數"):
+                n = r["指數"].strip()
+                if n == "發行量加權股價指數":
+                    taiex = num(r["收盤指數"])
+                elif n.endswith("類指數"):
+                    v = num(r.get("漲跌百分比(%)"))
+                    if v is not None:
+                        neg = "-" in re.sub(r"<[^>]+>", "", str(r.get("漲跌(+/-)", "")))
+                        sectors.append([n.replace("類指數", ""), -abs(v) if neg else v])
+    return {"close": close, "taiex": taiex, "sectors": sorted(sectors, key=lambda x: -x[1])} if close else {}
+
+
+def fetch_tpex(date):
+    j = json.loads(get("https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=%s&id=&response=json" % date.replace("-", "%2F")))
+    close = {}
+    for t in j.get("tables", []):
+        if t.get("date") and roc(t["date"]) != date:      # 非交易日可能回傳別天的資料
+            continue
+        for r in rows_of(t):
+            c = num(r.get("收盤", r.get("收盤價")))
+            if c and re.fullmatch(r"\d{4}", str(r.get("代號", "")).strip()):
+                close[r["代號"].strip()] = c
+    return {"close": close} if close else {}
+
+
+def update_days(quotes):
+    """補齊近 40 天的官方收盤檔。每個交易日每個市場只抓一次。"""
+    today = dt.datetime.now(TZ)
+    for mk, fn in (("tw", fetch_twse), ("two", fetch_tpex)):
+        fails = 0
+        for n in range(41):
+            d = today - dt.timedelta(days=n)
+            date = d.strftime("%Y-%m-%d")
+            if d.weekday() > 4 or os.path.exists(day_path(date, mk)) or (n == 0 and today.strftime("%H%M") < "1400"):
+                continue
+            try:
+                obj = fn(date)
+                fails = 0
+                if obj or n > 3:                  # 超過三天仍空白，視為休市日
+                    save_day(date, mk, obj)
+            except Exception as e:
+                fails += 1
+                log("收盤檔", mk, date, "失敗：", e)
+                if fails >= 3:
+                    break
+            time.sleep(4)
+    # 備援：每日收盤檔抓不到時，用 OpenAPI 的最近一日
+    for mk, m in (("tw", "TW"), ("two", "TWO")):
+        q = {c: x for c, x in quotes.items() if x["market"] == m and x["close"] and x["date"] and len(c) == 4}
+        dates = {x["date"] for x in q.values()}
+        if len(dates) == 1 and not load_day(min(dates), mk):
+            save_day(min(dates), mk, {"close": {c: x["close"] for c, x in q.items()}})
+
+
+def update_prices(codes, quotes, prices, market):
+    stocks = prices.setdefault("stocks", {})
+    files = sorted(os.listdir(os.path.join(DATA, "day"))) if os.path.isdir(os.path.join(DATA, "day")) else []
+    for old in files[:-160]:
+        os.remove(os.path.join(DATA, "day", old))
+    files = files[-160:]
+    days = [(f[:10], load_day(f[:10], f[11:-5]) or {}) for f in files]
+    taiex = {d: v for d, v in prices.get("taiex", [])}
+    for d, o in days:
+        if o.get("taiex"):
+            taiex[d] = o["taiex"]
+        if o.get("sectors"):
+            market.setdefault("sectors", {})[d] = o["sectors"]
+    for d in sorted(market.get("sectors", {}))[:-60]:
+        del market["sectors"][d]
+    prices["taiex"] = [[d, taiex[d]] for d in sorted(taiex)][-KEEP_DAYS:]
+    for code in sorted(codes):
+        s = stocks.setdefault(code, {"name": code, "market": "", "closes": []})
+        if code in quotes:
+            s["name"], s["market"] = quotes[code]["name"], quotes[code]["market"]
+        hist = {d: c for d, c in s["closes"]}
+        for d, o in days:
+            if code in o.get("close", {}):
+                hist[d] = o["close"][code]
+        s["closes"] = [[d, hist[d]] for d in sorted(hist)][-KEEP_DAYS:]
 
 
 # ---------- Gemini 看影片 ----------
@@ -355,27 +428,6 @@ def analyse(v, quotes, checkpoint):
 
 
 # ---------- 產業 ----------
-def update_sectors(market):
-    rows = json.loads(get("https://openapi.twse.com.tw/v1/exchangeReport/MI_INDEX"))
-    out, date = [], None
-    for r in rows:
-        name = r.get("指數", "")
-        if not name.endswith("類指數") or "報酬" in name:
-            continue
-        pct = num(r.get("漲跌百分比"))
-        if pct is None:
-            continue
-        if r.get("漲跌") == "-":
-            pct = -abs(pct)
-        date = roc(r.get("日期", "")) or date
-        out.append([name.replace("類指數", ""), pct])
-    if out and date:
-        h = market.setdefault("sectors", {})
-        h[date] = sorted(out, key=lambda x: -x[1])
-        for d in sorted(h)[:-60]:
-            del h[d]
-
-
 def update_news(market, themes):
     news = market.setdefault("news", {})
     for t in themes:
@@ -447,14 +499,11 @@ def main():
     save("videos.json", videos)
 
     codes = {s["code"] for v in videos for s in v["stocks"]} | {c for t in themes for c in t["codes"]}
-    update_prices(codes, quotes, prices)
+    update_days(quotes)
+    update_prices(codes, quotes, prices, market)
     prices["updated"] = status["run"]
     save("prices.json", prices)
 
-    try:
-        update_sectors(market)
-    except Exception as e:
-        log("類股指數失敗：", e)
     update_news(market, themes)
     market["status"] = status
     save("market.json", market)
