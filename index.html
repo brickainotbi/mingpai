@@ -99,7 +99,8 @@ main>section{padding:28px 0 56px}
 <section id="v-timeline">
  <div id="mine" hidden></div>
  <div id="today" hidden></div>
- <div class="head"><div><h2 id="mt">每場直播出現的股票</h2><p class="sub">數字是當天收盤價，點一下看他當天怎麼說。符號意思寫在表格下方。</p></div><div class="chips" id="mf"></div></div>
+ <div class="head"><div><h2 id="mt">每場直播出現的股票</h2><p class="sub">點日期跳到那天的內容，點數字看他當天怎麼說。數字是當天收盤價，符號意思在表格下方。</p></div><div class="chips" id="mf"></div></div>
+ <div id="pg"></div>
  <div class="scroll"><table id="matrix"></table></div>
  <ul class="key-note" aria-label="符號說明">
   <li><i class="k1"></i><span><b>紅圈</b>：他當天看好這檔，或在直播中特別標示</span></li>
@@ -108,6 +109,7 @@ main>section{padding:28px 0 56px}
   <li><i>123</i><span><b>只有數字</b>：有提到，但沒有明確看好或保守</span></li>
   <li><i></i><span><b>空白</b>：當天沒提到</span></li>
  </ul>
+ <h2 class="ih">每一天的內容</h2><p class="sub">點日期那一列展開或收合。</p>
  <div class="days" id="days"></div>
 </section>
 <style>
@@ -172,8 +174,12 @@ main>section{padding:28px 0 56px}
 .tg{margin-top:26px}.tg>h3{font-size:20px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:0}.tg>h3 span{font-size:14px;font-weight:400;color:var(--sub);margin-left:10px}
 .tp{border-bottom:1px solid var(--line)}.tp summary{cursor:pointer;padding:12px 28px 12px 0;list-style:none;position:relative;display:grid;gap:2px}.tp summary::-webkit-details-marker{display:none}.tp summary::after{content:"＋";position:absolute;right:2px;top:12px;color:var(--sub)}.tp[open] summary::after{content:"－"}.tp summary b{font-size:17px}.tp summary span{font-size:15px}.tp summary small{color:var(--sub);font-size:13px}
 .tp>div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:start;padding-bottom:16px}.tp figure{margin:0;background:var(--soft)}.tp svg{display:block;width:100%;height:auto}.tp h4{margin:10px 0 2px;font-size:15px}.tp ul{margin:0;padding-left:1.2em;font-size:15px}
-#mine{margin-bottom:20px}#mine h2{font-size:20px;margin:0 0 6px}.al{border:3px solid var(--red);border-radius:6px;padding:10px 12px;margin:0 0 10px}.al.bear{border-color:var(--green);border-style:dashed}.al p{margin:4px 0;font-size:15px}.al .nm{font-weight:700;font-size:17px}.al .ok{min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;background:none;cursor:pointer;font-size:15px}
+#mine{margin-bottom:20px}#mine h2{font-size:20px;margin:0 0 6px}#mine .chips{margin-bottom:10px}.fold{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border-bottom:2px solid var(--ink)}.fold:focus-visible{outline:3px solid var(--ma2)}.fold span{font-size:14px;font-weight:400;color:var(--sub)}.fold i{margin-left:auto;font-style:normal;font-weight:400;padding:0 6px}.al{border:3px solid var(--red);border-radius:6px;padding:10px 12px;margin:0 0 10px}.al.bear{border-color:var(--green);border-style:dashed}.al p{margin:4px 0;font-size:15px}.al .nm{font-weight:700;font-size:17px}.al .ok{min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;background:none;cursor:pointer;font-size:15px}
 .mr2{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;min-height:44px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}.mr2:focus-visible,.al .ok:focus-visible{outline:3px solid var(--ma2)}
+.dj{all:unset;cursor:pointer;min-height:44px;line-height:1.5}.dj u{text-underline-offset:3px}.dj:focus-visible,.bk:focus-visible{outline:3px solid var(--ma2)}.bk{all:unset;cursor:pointer;font-size:13px;font-weight:400;color:var(--sub);text-decoration:underline;padding:12px 8px;margin-left:8px}
+#pg{display:flex;gap:8px;justify-content:space-between;margin:4px 0 8px}#pg button,#pg select{min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:0 12px;font-size:15px;cursor:pointer}#pg select{flex:0 1 170px;min-width:0;text-align:center}#pg button:disabled{opacity:.35;cursor:default}
+.dt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;font-size:15px;border-bottom:1px solid var(--line)}.dt::after{content:'＋';color:var(--sub);padding:0 6px}.dt[aria-expanded=true]::after{content:'－'}.dt:focus-visible{outline:3px solid var(--ma2)}.db{padding-top:12px}
+.old summary{cursor:pointer;min-height:44px;line-height:44px;font-size:14px;color:var(--sub)}
 .ih{margin:30px 0 8px;font-size:20px}.zs{border-left:5px solid var(--mark);background:var(--soft);padding:8px 12px;margin:4px 0 10px}.zs h4{margin:0;font-size:14px}.zs p{margin:4px 0;font-size:15px}.zs summary,.ws summary{cursor:pointer;min-height:40px;line-height:40px;font-size:14px;color:var(--sub)}.ol p{padding:6px 0;margin:0;border-top:1px solid var(--line)}.ol p:first-child{border:0}.mem .nm{min-height:40px}.mem .ot{color:var(--sub);font-weight:400}
 @media(max-width:600px){.tp>div{grid-template-columns:minmax(0,1fr)}.tp figure{max-width:260px}}
 .oth button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;width:100%;min-height:44px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}.oth button:focus-visible{outline:3px solid var(--ma2)}
@@ -231,34 +237,52 @@ function today(){
   el.onclick=e=>{const b=e.target.closest('.nm');if(b)say(b.dataset.c,b.dataset.v)};
 }
 /* 我的股票：他改變看法就提醒，按「知道了」才收起；已看過的只記在這台裝置 */
+const mv=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch{return ''}};
 function mine(){
-  const el=$('#mine'),my=[...new Set([...(SH?ls('wl'):[]),...star])],ok=ls('cat-ok'),nv=V.find(x=>x.stocks.length),near=V.slice(0,10);
-  const os=my.map(c=>S[c]).filter(Boolean),al=os.map(o=>({o,h:o.hits.filter(h=>SIDE.includes(h.s.stance)).at(-1)})).filter(x=>x.h?.turn&&near.includes(x.h.v)&&!ok.includes(x.o.code+x.h.v.id)).sort((a,b)=>b.h.v.date.localeCompare(a.h.v.date));
-  const td=os.map(o=>({o,h:o.hits.find(h=>h.v===nv)})).filter(x=>x.h&&!al.some(a=>a.o===x.o&&a.h===x.h)),nm=o=>`${ind(o.code)}<b>${E(o.name)}</b> <span class="sub">${E(o.code)}，${own(o.code)?'自選':'觀察'}</span>`;
-  el.hidden=!my.length||!nv;if(el.hidden)return;
-  el.innerHTML='<h2>我的股票</h2>'+al.map(({o,h})=>`<div class="al ${h.s.stance==='保守'?'bear':''}"><button type="button" class="nm" data-c="${E(o.code)}" data-v="${E(h.v.id)}">${nm(o)}</button><p>${tag(h)}${md(h.v.date)}：${E(h.s.reason||'')}</p><button type="button" class="ok" data-ok="${E(o.code+h.v.id)}">知道了</button></div>`).join('')+
-   (td.length?`<p class="sub">${md(nv.date)} 直播提到</p>`+td.map(({o,h})=>`<button type="button" class="mr2" data-c="${E(o.code)}" data-v="${E(h.v.id)}">${nm(o)}<br>${tag(h)}${E(h.s.reason||'')}</button>`).join(''):al.length?'':`<p class="sub">${md(nv.date)} 直播沒有提到你自選或觀察的股票。</p>`);
-  el.onclick=e=>{const k=e.target.closest('[data-ok]'),b=e.target.closest('[data-c]');if(k){try{localStorage.setItem('cat-ok',JSON.stringify([...ls('cat-ok'),k.dataset.ok].slice(-300)))}catch{}mine()}else if(b)say(b.dataset.c,b.dataset.v)};
+  const el=$('#mine'),wl=SH?ls('wl'):[],every=[...new Set([...wl,...star])],two=wl.length&&star.length,pick=two?mv('cat-mv')||'all':'all',shut=mv('cat-shut')==='1',my=pick==='wl'?wl:pick==='star'?star:every,ok=ls('cat-ok'),nv=V.find(x=>x.stocks.length),near=V.slice(0,10);
+  const os=my.map(c=>S[c]).filter(Boolean),al=every.map(c=>S[c]).filter(Boolean).map(o=>({o,h:o.hits.filter(h=>SIDE.includes(h.s.stance)).at(-1)})).filter(x=>x.h?.turn&&near.includes(x.h.v)&&!ok.includes(x.o.code+x.h.v.id)).sort((a,b)=>b.h.v.date.localeCompare(a.h.v.date));
+  const td=os.map(o=>({o,h:o.hits.find(h=>h.v===nv)})).filter(x=>x.h&&!al.some(a=>a.o===x.o&&a.h===x.h)),nm=o=>`${ind(o.code)}<b>${E(o.name)}</b> <span class="sub">${E(o.code)}，${[own(o.code)&&'自選',star.includes(o.code)&&'觀察'].filter(Boolean).join('、')}</span>`;
+  el.hidden=!every.length||!nv;if(el.hidden)return;
+  const cnt=l=>l.filter(c=>S[c]?.hits.some(h=>h.v===nv)).length;
+  el.innerHTML=`<h2><button type="button" class="fold" aria-expanded="${!shut}">我的股票<span>${al.length?`<b class="lv hit">${al.length} 檔改變看法</b> `:''}${shut?`${md(nv.date)} 提到 ${cnt(my)} 檔`:''}</span><i>${shut?'＋':'－'}</i></button></h2>`+(shut?'':(two?`<div class="chips">${[['all','全部',every],['wl','自選',wl],['star','觀察',star]].map(([k,t,l])=>`<button type="button" data-mv="${k}" aria-pressed="${pick===k}">${t} ${cnt(l)}</button>`).join('')}</div>`:'')+al.map(({o,h})=>`<div class="al ${h.s.stance==='保守'?'bear':''}"><button type="button" class="nm" data-c="${E(o.code)}" data-v="${E(h.v.id)}">${nm(o)}</button><p>${tag(h)}${md(h.v.date)}：${E(h.s.reason||'')}</p><button type="button" class="ok" data-ok="${E(o.code+h.v.id)}">知道了</button></div>`).join('')+
+   (td.length?`<p class="sub">${md(nv.date)} 直播提到</p>`+td.map(({o,h})=>`<button type="button" class="mr2" data-c="${E(o.code)}" data-v="${E(h.v.id)}">${nm(o)}<br>${tag(h)}${E(h.s.reason||'')}</button>`).join(''):al.length?'':`<p class="sub">${md(nv.date)} 直播沒有提到${pick==='wl'?'你自選的':pick==='star'?'你觀察的':'你自選或觀察的'}股票。</p>`));
+  el.onclick=e=>{if(e.target.closest('.fold')){mv('cat-shut',shut?'0':'1');mine();return}const p=e.target.closest('[data-mv]');if(p){mv('cat-mv',p.dataset.mv);mine();return}const k=e.target.closest('[data-ok]'),b=e.target.closest('[data-c]');if(k){try{localStorage.setItem('cat-ok',JSON.stringify([...ls('cat-ok'),k.dataset.ok].slice(-300)))}catch{}mine()}else if(b)say(b.dataset.c,b.dataset.v)};
 }
+/* 日期多了以後：表格一次看幾場，用較早／較新翻頁，或從選單選月份日期 */
+let vo=0;
+function pager(n,vs){
+  const el=$('#pg');if(!vs.length)return;const g=new Map();for(const v of V){const k=v.date.slice(0,7);g.set(k,[...(g.get(k)||[]),v])}
+  el.innerHTML=`<button type="button" data-p="1"${vo+n>=V.length?' disabled':''}>‹ 較早</button><select aria-label="選日期"><option value="">${md(vs[0].date)} 到 ${md(vs.at(-1).date)}</option>${[...g].map(([k,a])=>`<optgroup label="${k.slice(0,4)} 年 ${+k.slice(5)} 月">${a.map(v=>`<option value="${E(v.id)}">${md(v.date)} ${wk(v.date)}</option>`).join('')}</optgroup>`).join('')}</select><button type="button" data-p="-1"${vo?'':' disabled'}>較新 ›</button>`;
+  el.onclick=e=>{const b=e.target.closest('[data-p]');if(b){vo+=n*b.dataset.p;matrix()}};
+  el.querySelector('select').onchange=e=>{const id=e.target.value,i=V.findIndex(v=>v.id===id);if(i<0)return;vo=i;matrix();jump(id)};
+}
+const sum=v=>{const c=f=>v.stocks.filter(f).length,a=c(s=>KEY.includes(s.stance)),b=c(s=>s.stance==='保守'),t=c(s=>S[s.code]?.hits.find(h=>h.v===v)?.turn);return v.stocks.length?`<b class="up">看好 ${a}</b>　<b class="dn">保守 ${b}</b>${t?`　看法轉變 ${t}`:''}`:'尚未整理'};
+const od=new Set();let od0=0;
+function fold(id,on){const d=document.getElementById('d-'+id);if(!d)return;on?od.add(id):od.delete(id);d.querySelector('.db').hidden=!on;d.querySelector('.dt').setAttribute('aria-expanded',on)}
+/* 點日期跳到那一場；按返回鍵或「回表格」回到原位 */
+let jy=null;
+function jump(id){const i=V.findIndex(v=>v.id===id);if(i>=dn){dn=i+3;days()}fold(id,true);const d=document.getElementById('d-'+id);if(!d)return;if(jy==null)history.pushState({day:1},'');jy=scrollY;scrollTo(0,d.getBoundingClientRect().top+scrollY-document.querySelector('header').getBoundingClientRect().height-parseFloat(document.querySelector('header').style.top||0)-12)}
 function matrix(){
   chips($('#mf'),[['key','看好或標示'],['avoid','提醒保守'],['turn','看法轉變'],['multi','出現 3 場以上']],mode,k=>{mode=k;matrix()});
-  const vs=V.slice(0,innerWidth<600?3:8).reverse();
+  const pn=innerWidth<600?3:8;vo=Math.max(0,Math.min(vo,V.length-pn));const vs=V.slice(vo,vo+pn).reverse();pager(pn,vs);
   const rows=Object.values(S).filter(o=>(mode==='key'?o.key:mode==='avoid'?o.bear:mode==='turn'?o.hits.some(h=>h.turn):o.hits.length>2)&&o.hits.some(h=>vs.includes(h.v))).sort((a,b)=>(mode==='key'?b.key-a.key:0)||b.hits.length-a.hits.length||(b.chg??-99)-(a.chg??-99)).slice(0,mode==='turn'?40:14);
   const st=o=>mode==='key'?o.from:mode==='avoid'?o.bear:o.first,lab=mode==='key'?'看好後':mode==='avoid'?'提醒後':'首次出現後';
-  $('#matrix').innerHTML='<thead><tr><th class="in">產業</th><th style="text-align:left">個股</th>'+vs.map(v=>`<th>${md(v.date)}<br>${wk(v.date)}</th>`).join('')+'<th style="text-align:right">'+lab+'</th></tr></thead><tbody>'+rows.map((o,i)=>`<tr><td class="in">${ind2(o.code)}</td><th scope="row" style="text-align:left"><button type="button" data-c="${E(o.code)}">${E(o.name)}<span class="sub">${E(o.code)}</span></button></th>`+vs.map((v,j)=>{const h=o.hits.find(h=>h.v===v);return '<td>'+(h?`<button type="button" data-c="${E(o.code)}" data-v="${E(v.id)}" aria-label="${E(o.name)} ${md(v.date)} ${E(h.s.stance)}，看重點">${KEY.includes(h.s.stance)?ring(i+j):h.s.stance==='保守'?'<i class="av"></i>':''}${px(on(o.code,v.date))??''}${h.turn?'<span class="tn">轉</span>':''}</button>`:'')+'</td>'}).join('')+`<td class="${cls(since(o,st(o)))}">${pct(since(o,st(o)))}</td></tr>`).join('')+'</tbody>';
-  $('#matrix').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.v)say(b.dataset.c,b.dataset.v);else if(b)say(b.dataset.c)};
+  $('#matrix').innerHTML='<thead><tr><th class="in">產業</th><th style="text-align:left">個股</th>'+vs.map(v=>`<th><button type="button" class="dj" data-day="${E(v.id)}" aria-label="跳到 ${md(v.date)} 的內容"><u>${md(v.date)}</u><br>${wk(v.date)}</button></th>`).join('')+'<th style="text-align:right">'+lab+'</th></tr></thead><tbody>'+rows.map((o,i)=>`<tr><td class="in">${ind2(o.code)}</td><th scope="row" style="text-align:left"><button type="button" data-c="${E(o.code)}">${E(o.name)}<span class="sub">${E(o.code)}</span></button></th>`+vs.map((v,j)=>{const h=o.hits.find(h=>h.v===v);return '<td>'+(h?`<button type="button" data-c="${E(o.code)}" data-v="${E(v.id)}" aria-label="${E(o.name)} ${md(v.date)} ${E(h.s.stance)}，看重點">${KEY.includes(h.s.stance)?ring(i+j):h.s.stance==='保守'?'<i class="av"></i>':''}${px(on(o.code,v.date))??''}${h.turn?'<span class="tn">轉</span>':''}</button>`:'')+'</td>'}).join('')+`<td class="${cls(since(o,st(o)))}">${pct(since(o,st(o)))}</td></tr>`).join('')+'</tbody>';
+  $('#matrix').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.day)jump(b.dataset.day);else if(b&&b.dataset.v)say(b.dataset.c,b.dataset.v);else if(b)say(b.dataset.c)};
 }
 let dn=12;const more=(n,t)=>n>0?`<p class="chips" style="margin-top:20px"><button type="button" class="mr">再看更早的 ${t}（還有 ${n}）</button></p>`:'';
 function days(){
+  if(!od0&&V.length){od0=1;od.add(V[0].id)}
   $('#days').innerHTML=V.slice(0,dn).map(v=>{const chg=s=>{const b=on(s.code,v.date),n=last(s.code);return b&&n?(n/b-1)*100:null};
     const k=v.stocks.filter(s=>s.stance!=='畫面出現'),r=v.stocks.filter(s=>s.stance==='畫面出現');
-    return `<article class="day"><div class="when">${md(v.date)}<small>${wk(v.date)}</small></div><div><h3>${E(v.title)}</h3><p class="sub">${v.source==='ai'?'依影片聲音與畫面自動整理，可能有誤':v.source==='screen'?'依影片畫面整理，未含口述內容':v.gone?'影片在整理前已下架':'新影片，等待整理'}</p>${(v.highlights?.length?[]:v.summary).map(p=>`<p>${E(p)}</p>`).join('')}`+
+    return `<article class="day" id="d-${E(v.id)}"><div class="when">${md(v.date)}<small>${wk(v.date)}</small><button type="button" class="bk">回表格</button></div><div><button type="button" class="dt" data-f="${E(v.id)}" aria-expanded="${od.has(v.id)}"><span>${sum(v)}</span></button><div class="db"${od.has(v.id)?'':' hidden'}><h3>${E(v.title)}</h3><p class="sub">${v.source==='ai'?'依影片聲音與畫面自動整理，可能有誤':v.source==='screen'?'依影片畫面整理，未含口述內容':v.gone?'影片在整理前已下架':'新影片，等待整理'}</p>${(v.highlights?.length?[]:v.summary).map(p=>`<p>${E(p)}</p>`).join('')}`+
     (v.highlights?.length?`<details class="hl"${v===V[0]?' open':''}><summary>本場重點 ${v.highlights.length} 則</summary>${v.highlights.map(h=>`<div><h4>${E(h.title)}</h4><p>${E(h.text)}</p></div>`).join('')}</details>`:'')+
     (k.length?'<ul>'+k.map(s=>`<li class="key"><b>${ind(s.code)}<button type="button" class="nm" data-c="${E(s.code)}" data-v="${E(v.id)}">${KEY.includes(s.stance)?`<mark>${E(s.name)}</mark>`:E(s.name)}</button> <span class="sub">${E(s.code)}</span></b><span>${KEY.includes(s.stance)&&s.stance==='重點標示'?'':'<b>'+E(s.stance)+'</b>　'}${E(s.reason)}${s.check?'（代號待確認）':''}</span><b class="${cls(chg(s))}">${v.date===cl(s.code).at(-1)?.[0]?px(last(s.code))+' 元':pct(chg(s))}</b></li>`).join('')+'</ul>':'')+
-    (r.length?'<div class="rest"><span class="sub" style="padding:7px 0">也出現</span>'+r.map(s=>`<button type="button" class="nm" data-c="${E(s.code)}" data-v="${E(v.id)}">${E(s.name)} <span class="${v.date===cl(s.code).at(-1)?.[0]?'sub':cls(chg(s))}">${v.date===cl(s.code).at(-1)?.[0]?px(last(s.code)):pct(chg(s))}</span></button>`).join('')+'</div>':'')+'</div></article>'}).join('')+more(V.length-dn,'直播');
+    (r.length?'<div class="rest"><span class="sub" style="padding:7px 0">也出現</span>'+r.map(s=>`<button type="button" class="nm" data-c="${E(s.code)}" data-v="${E(v.id)}">${E(s.name)} <span class="${v.date===cl(s.code).at(-1)?.[0]?'sub':cls(chg(s))}">${v.date===cl(s.code).at(-1)?.[0]?px(last(s.code)):pct(chg(s))}</span></button>`).join('')+'</div>':'')+'</div></div></article>'}).join('')+more(V.length-dn,'直播');
 }
 const war=c=>'https://stock-dashboard-brick.pages.dev/?stock='+encodeURIComponent(c);
 const body=(v,s,o=S[s.code],h=o.hits.find(h=>h.s===s))=>(s.notes?.length?s.notes.map(n=>`<p>${E(n.text)}</p>`).join(''):`<p>${E(s.reason||'這場只在畫面上出現，沒有整理到他的說法。')}</p>`)+(s.levels?.length?`<h4>他提到的價位，對照最新收盤 ${px(o.now)} 元</h4><ul>${s.levels.map(l=>{const c=level(o,h,l);return `<li>${E(l)}${c?` <span class="lv ${c.k}">${c.t}</span>`:''}</li>`}).join('')}</ul>`:'')+(s.check?'<p class="dn">代號待確認：畫面股價和官方收盤價對不上，可能是同音股名。</p>':'');
+const few=(a,n)=>a.slice(0,n).join('')+(a.length>n?`<details class="old"><summary>更早的 ${a.length-n} 次</summary>${a.slice(n).join('')}</details>`:'');
 const tag=h=>`<span class="st ${KEY.includes(h.s.stance)?'bull':h.s.stance==='保守'?'bear':''}">${h.turn?h.turn+'轉':''}${E(h.s.stance)}</span>`;
 const wbtn=c=>star.includes(c)?'★ 觀察中，點一下移除':'☆ 加入觀察';
 function say(c,id){
@@ -266,15 +290,15 @@ function say(c,id){
   const top=`<form method="dialog"><button>‹ 返回</button></form><h3>${ind(c)}${E(nm)} <span class="sub">${E(c)}</span></h3>`,act=`<p class="act"><a class="kb" href="${war(c)}" target="_blank" rel="noopener">到戰情室看 K 線</a><button type="button" class="kb alt" data-w="${E(c)}">${wbtn(c)}</button></p>`;
   if(!h)d.innerHTML=top+'<p>他還沒在直播中提到這檔。</p>'+act;
   else{const {v,s}=h;d.innerHTML=top+`<p class="sub">最新收盤 ${px(o.now)} 元，${o.bull?md(o.bull)+' 看好後':md(o.first)+' 提到後'} <b class="${cls(o.chg)}">${pct(o.chg)}</b></p>${act}<h4 class="wh">${md(v.date)} ${wk(v.date)}他怎麼說 <span class="sub">當天收盤 ${px(on(c,v.date))} 元</span></h4><p class="big">${tag(h)}${E(s.reason||'')}</p>${h.turn?`<p><span class="lv hit">看法轉變</span> 上次是${h.turn}，這次改為${s.stance}。</p>`:''}${s.notes?.length||s.levels?.length||s.check||!s.reason?body(v,s):''}`+
-   (o.hits.length>1?`<h4>其他 ${o.hits.length-1} 場，點一下看內容</h4><div class="oth">${o.hits.filter(x=>x!==h).reverse().map(x=>`<button type="button" data-c="${E(c)}" data-v="${E(x.v.id)}"><b>${md(x.v.date)}</b><span>${tag(x)}${E(x.s.reason||'')}</span></button>`).join('')}</div>`:'')+`<p class="sub" style="font-size:13px">由程式依直播自動整理，可能有誤。</p>`}
+   (o.hits.length>1?`<h4>其他 ${o.hits.length-1} 場，點一下看內容</h4><div class="oth">${few(o.hits.filter(x=>x!==h).reverse().map(x=>`<button type="button" data-c="${E(c)}" data-v="${E(x.v.id)}"><b>${md(x.v.date)}</b><span>${tag(x)}${E(x.s.reason||'')}</span></button>`),6)}</div>`:'')+`<p class="sub" style="font-size:13px">由程式依直播自動整理，可能有誤。</p>`}
   if(!d.open){d.showModal();if(!history.state?.say)history.pushState({say:1},'')}d.scrollTop=0;
 }
 /* 手機的返回鍵：先關股票視窗，回到原本看到的位置 */
 if(history.state?.say)history.replaceState(null,'');
-addEventListener('popstate',()=>{if($('#say').open&&!history.state?.say)$('#say').close()});
+addEventListener('popstate',()=>{if(jy!=null&&!history.state?.day&&!history.state?.say){const y=jy;jy=null;scrollTo(0,y)}if($('#say').open&&!history.state?.say)$('#say').close()});
 $('#say').addEventListener('close',()=>{if(history.state?.say)history.back()});
 $('#say').onclick=e=>{const w=e.target.closest('[data-w]');if(w){flip(w.dataset.w);w.textContent=wbtn(w.dataset.w);list();return}const b=e.target.closest('[data-v]');if(b)say(b.dataset.c,b.dataset.v);else if(e.target===$('#say'))$('#say').close()};
-$('#days').onclick=e=>{if(e.target.closest('.mr')){dn+=12;days();return}const b=e.target.closest('.nm');if(b)say(b.dataset.c,b.dataset.v)};
+$('#days').onclick=e=>{const f=e.target.closest('.dt');if(f){fold(f.dataset.f,!od.has(f.dataset.f));return}if(e.target.closest('.bk')){if(jy!=null&&history.state?.day)history.back();else scrollTo(0,$('#mt').getBoundingClientRect().top+scrollY-80);return}if(e.target.closest('.mr')){dn+=12;days();return}const b=e.target.closest('.nm');if(b)say(b.dataset.c,b.dataset.v)};
 function spark(c,from){
   const h=cl(c).slice(-60);if(h.length<2)return '';const x0=Date.parse(h[0][0]),x1=Date.parse(h.at(-1)[0]),ys=h.map(a=>a[1]),lo=Math.min(...ys),hi=Math.max(...ys),X=d=>(Date.parse(d)-x0)/(x1-x0)*126+2,Y=v=>36-(v-lo)/((hi-lo)||1)*32,f=h.find(a=>a[0]>=from);
   return `<svg class="spark" viewBox="0 0 130 40" role="img" aria-label="收盤走勢"><polyline points="${h.map(a=>X(a[0]).toFixed(1)+','+Y(a[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>${f?`<circle cx="${X(f[0])}" cy="${Y(f[1])}" r="4" fill="var(--bg)" stroke="var(--red)" stroke-width="2"/>`:''}</svg>`;
@@ -356,10 +380,10 @@ function lessons(){
   const all=[...m.values()].sort((a,b)=>a.g==='有時效'?b.a[0].v.date.localeCompare(a.a[0].v.date):b.a.length-a.a.length),gs=GP.filter(g=>all.some(x=>x.g===g));if(cat!=='全部'&&!gs.includes(cat))cat='全部';
   chips($('#lf'),[['全部','全部 '+all.length],...gs.map(g=>[g,g+' '+all.filter(x=>x.g===g).length])],cat,k=>{cat=k;lessons()});
   const card=x=>{const n=x.a.length,d=x.a[0].v.date,day=Math.max(0,Math.round((Date.now()-Date.parse(d+'T00:00:00+08:00'))/864e5-.5));
-    return `<details class="tp" data-k="${E(x.k)}"${opened===x.k?' open':''}><summary><b>${E(x.t)}</b><span>${E(x.gist)}</span><small>${x.g==='有時效'?`${md(d)} 的看法，${day?day+' 天前':'今天'}`:`他講過 ${n} 次，最近 ${md(d)}`}</small></summary><div><figure><svg viewBox="0 0 220 150" role="img" aria-label="${E(x.t)}示意圖">${(DG[x.dg]||DG.none)()}</svg></figure><div>${x.a.map(l=>`<h4>${md(l.v.date)} ${E(l.title)}</h4><ul>${l.points.map(p=>`<li>${x.g!=='有時效'&&TPT.test(p)?'<span class="st">當時</span>':''}${E(p)}</li>`).join('')}</ul>`).join('')}</div></div></details>`};
+    return `<details class="tp" data-k="${E(x.k)}"${opened===x.k?' open':''}><summary><b>${E(x.t)}</b><span>${E(x.gist)}</span><small>${x.g==='有時效'?`${md(d)} 的看法，${day?day+' 天前':'今天'}`:`他講過 ${n} 次，最近 ${md(d)}`}</small></summary><div><figure><svg viewBox="0 0 220 150" role="img" aria-label="${E(x.t)}示意圖">${(DG[x.dg]||DG.none)()}</svg></figure><div>${few(x.a.map(l=>`<h4>${md(l.v.date)} ${E(l.title)}</h4><ul>${l.points.map(p=>`<li>${x.g!=='有時效'&&TPT.test(p)?'<span class="st">當時</span>':''}${E(p)}</li>`).join('')}</ul>`),4)}</div></div></details>`};
   $('#cards').innerHTML=gs.filter(g=>cat==='全部'||g===cat).map(g=>`<section class="tg"><h3>${g}<span>${GN[g]}</span></h3>${all.filter(x=>x.g===g).map(card).join('')}</section>`).join('')||'<p>目前沒有教學筆記，新影片整理後會出現在這裡。</p>';
 }
-$('#cards').addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(e.target.open)opened=k;else if(opened===k)opened=''},true);
+$('#cards').addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(!k)return;if(e.target.open)opened=k;else if(opened===k)opened=''},true);
 /* 產業觀察：張震說的和網站補充的分開 */
 const TK={memory:/記憶體/,machine:/工具機|機器人/,epaper:/電子紙/,ip:/高速傳輸|IC ?設計/,pcb:/CCL|PCB|ABF|銅箔/,optical:/光通訊|CPO|同博基/,network:/網通|資安/,facility:/廠務/,power:/電源|電池/,passive:/被動元件/,server:/伺服器/,grid:/重電|電網/};
 let iv='zs';
@@ -375,7 +399,7 @@ function industry(){
   const bar=(n,x)=>`<div class="pf"><span>${n}</span><div class="bar"><i class="${x>0?'u':''}" style="width:${Math.abs(x||0)/mx*50}%;${x>0?'left':'right'}:50%"></i></div><b class="${cls(x)}">${pct(x)}</b></div>`;
   const line=i=>`<p><b>${md(i.v.date)}</b> ${E(i.view)}</p>`,mem=t=>`<div class="mem">${t.cs.map(c=>`<button type="button" class="nm" data-c="${E(c)}">${E(name(c))} <b class="${cls(ago(c,7))}">${pct(ago(c,7))}</b></button>`).join('')}</div>`;
   const card=t=>{const nw=M.news?.[t.id]||[];
-   return `<article class="th"><div><h3>${E(t.name)}</h3>${t.cs.length?bar('近一週',t.w)+bar('近四週',t.m):''}</div><div>${zs?`<div class="zs">${line(t.said[0])}${t.said.length>1?`<details><summary>之前 ${t.said.length-1} 次怎麼說</summary>${t.said.slice(1).map(line).join('')}</details>`:''}</div>${t.cs.length?mem(t):''}`:mem(t)+`<p class="sub">可以留意：${E(t.why)}</p>`+(nw.length?'<ul class="news">'+nw.slice(0,3).map(n=>`<li><a href="${/^https:/.test(n.url)?E(n.url):'#industry'}" target="_blank" rel="noopener">${E(n.title)}</a> <span class="sub">${E(n.source)} ${E(n.time.slice(5))}</span></li>`).join('')+'</ul>':'')}</div></article>`};
+   return `<article class="th"><div><h3>${E(t.name)}</h3>${t.cs.length?bar('近一週',t.w)+bar('近四週',t.m):''}</div><div>${zs?`<div class="zs">${line(t.said[0])}${t.said.length>1?`<details><summary>之前 ${t.said.length-1} 次怎麼說</summary>${few(t.said.slice(1).map(line),6)}</details>`:''}</div>${t.cs.length?mem(t):''}`:mem(t)+`<p class="sub">可以留意：${E(t.why)}</p>`+(nw.length?'<ul class="news">'+nw.slice(0,3).map(n=>`<li><a href="${/^https:/.test(n.url)?E(n.url):'#industry'}" target="_blank" rel="noopener">${E(n.title)}</a> <span class="sub">${E(n.source)} ${E(n.time.slice(5))}</span></li>`).join('')+'</ul>':'')}</div></article>`};
   $('#themes').innerHTML=a.map(card).join('')+(zs&&oth.length?`<h2 class="ih">他也談到</h2><div class="zs ol">${oth.map(i=>`<p><b>${E(i.name)}</b> <span class="sub">${md(i.v.date)}</span><br>${E(i.view)}</p>`).join('')}</div>`:'');
   $('#themes').onclick=e=>{const b=e.target.closest('.nm');if(b)say(b.dataset.c)};
   const ds=Object.keys(M.sectors||{}).sort(),d=ds.at(-1);$('#sec').hidden=zs||!d;if(d){$('#sec .sub').textContent=md(d)+' 收盤，資料來自證券交易所';$('#sec .g').innerHTML=M.sectors[d].map(([n,x])=>`<p><span>${E(n)}</span><b class="${cls(x)}">${pct(x)}</b></p>`).join('')}
