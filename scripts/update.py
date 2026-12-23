@@ -605,6 +605,13 @@ def main():
     codes = {s["code"] for v in videos for s in v["stocks"]} | {c for t in themes for c in t["codes"]}
     update_days(quotes)
     update_prices(codes, quotes, prices, market)
+    for v in videos:                       # 當日收盤價跟著筆記永久保存，不受股價歷史保留長度影響
+        for x in v["stocks"]:
+            if "px" not in x:
+                c = dict(prices["stocks"].get(x["code"], {}).get("closes", [])).get(v["date"])
+                if c:
+                    x["px"] = c
+    save("videos.json", videos)
     prices["updated"] = status["run"]
     save("prices.json", prices)
 
