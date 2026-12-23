@@ -163,7 +163,7 @@ let V=[],P={},T=[],M={},S={},star=store.get(),mode='key',sf='all',cat='全部',o
 const md=d=>{const a=d.split('-');return +a[1]+'/'+ +a[2]},wk=d=>'週'+'日一二三四五六'[new Date(d+'T12:00:00').getDay()];
 const pct=x=>x==null||!isFinite(x)?'—':(x>0?'+':'')+x.toFixed(1)+'%',cls=x=>x>0?'up':x<0?'dn':'',px=x=>x==null?'—':x.toLocaleString('zh-TW',{maximumFractionDigits:2});
 const cl=c=>P.stocks?.[c]?.closes||[],last=c=>cl(c).at(-1)?.[1]??null;
-const on=(c,d)=>(cl(c).find(x=>x[0]>=d)||[])[1]??null;
+const PX={},on=(c,d)=>PX[c+d]??(cl(c)[0]?.[0]<=d?cl(c).find(x=>x[0]>=d)?.[1]:null)??null;
 const name=c=>P.stocks?.[c]?.name||S[c]?.name||c;
 const ago=(c,n)=>{const h=cl(c);if(!h.length)return null;const e=new Date(h.at(-1)[0]+'T00:00:00Z');e.setUTCDate(e.getUTCDate()-n);const k=e.toISOString().slice(0,10),b=h.filter(x=>x[0]<=k).at(-1);return b?(h.at(-1)[1]/b[1]-1)*100:null};
 const ring=n=>{const r=[['M8 22C5 8 25 2 38 5s16 15 8 23-30 9-38 1S9 7 27 4'],['M46 9C32 0 8 4 5 17s14 19 30 17 20-20 8-27S19 2 12 9'],['M12 6C28 0 50 6 49 19S32 36 18 33 1 20 7 10s18-9 26-8']][n%3];return '<svg viewBox="0 0 54 38" aria-hidden="true"><path d="'+r[0]+'"/></svg>'};
@@ -178,7 +178,7 @@ function level(o,h,t){
 }
 function build(){
   S={};
-  for(const v of [...V].reverse())for(const s of v.stocks){const o=S[s.code]??={code:s.code,name:s.name,hits:[],key:0};o.hits.push({v,s});if(KEY.includes(s.stance))o.key++}
+  for(const v of [...V].reverse())for(const s of v.stocks){if(s.px)PX[s.code+v.date]=s.px;const o=S[s.code]??={code:s.code,name:s.name,hits:[],key:0};o.hits.push({v,s});if(KEY.includes(s.stance))o.key++}
   for(const o of Object.values(S)){o.first=o.hits[0].v.date;o.lastd=o.hits.at(-1).v.date;o.now=last(o.code);
     o.bull=o.hits.find(h=>h.s.stance==='看好')?.v.date;o.bear=o.hits.find(h=>h.s.stance==='保守')?.v.date;
     o.from=o.bull||o.first;o.base=on(o.code,o.from);o.chg=since(o,o.from);
