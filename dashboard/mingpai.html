@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>明牌招財貓</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest?v=cat">
+<link rel="icon" href="icon-192.png?v=cat">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=cat">
+<style>:root{color-scheme:light dark}body{font:17px/1.6 system-ui,sans-serif;margin:0;padding:40px 20px;text-align:center}</style>
+</head>
+<body><p id="m">明牌招財貓開啟中</p>
+<script>
+/* 明牌招財貓的入口：網頁和資料都在 GitHub，這裡只負責讓它與股票戰情室使用同一個網址，共用這台裝置的觀察清單 */
+fetch('https://brickainotbi.github.io/mingpai/index.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{document.open();document.write(t);document.close()}).catch(()=>{document.getElementById('m').innerHTML='目前連不上資料，請檢查網路後<a href="">重新整理</a>。'});
+</script>
+</body>
+</html>
