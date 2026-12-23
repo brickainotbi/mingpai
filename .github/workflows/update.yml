@@ -1,14 +1,13 @@
 name: 每日更新
 on:
-  schedule:            # 以下為 UTC，台灣時間 = +8 小時
-    - cron: "47 4 * * 1-5"    # 台灣 12:47 直播結束後
-    - cron: "17 9 * * 1-5"    # 台灣 17:17 收盤後
-    - cron: "37 14 * * 1-5"   # 台灣 22:37 補抓未完成的影片
-    - cron: "23 23 * * 0-4"   # 台灣週一到週五 07:23 開盤前再補一次
-    - cron: "13 3 * * 6,0"    # 台灣週末 11:13 補抓週五影片
+  schedule:            # 以下為 UTC，台灣時間 = +8 小時。GitHub 偶爾會延遲或漏跑，所以每小時都排一次
+    - cron: "41 4-15 * * 1-5"    # 台灣週一到週五 12:41 到 23:41，每小時
+    - cron: "23 23 * * 0-4"      # 台灣週一到週五 07:23，含健康檢查
+    - cron: "13 3,7,11 * * 6,0"  # 台灣週末 11:13、15:13、19:13 補抓
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: update
   cancel-in-progress: false
@@ -18,17 +17,39 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python scripts/update.py
+      - name: 更新資料
+        continue-on-error: true
+        run: python3 scripts/update.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-      - name: 儲存更新
+      - name: 檢查並儲存
         if: always()
         run: |
+          python3 scripts/check.py protect
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          git diff --cached --quiet || (git commit -m "更新資料" && git pull --rebase && git push)
+          git add -A data
+          git diff --cached --quiet && exit 0
+          base=$(git rev-parse HEAD)
+          git commit -qm "更新資料"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            if ! git diff --quiet "$base" FETCH_HEAD -- data; then
+              echo "::notice::執行期間資料檔已被更新，保留線上版本，下一次排程再補"
+              exit 0
+            fi
+            git rebase -q FETCH_HEAD && git push -q origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 10))
+          done
+          exit 1
+      - name: 避免排程因長期無人操作而被停用
+        if: always()
+        continue-on-error: true
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: 健康檢查（異常時 GitHub 會寄信）
+        if: always() && (github.event.schedule == '23 23 * * 0-4' || github.event_name == 'workflow_dispatch')
+        run: python3 scripts/check.py health
