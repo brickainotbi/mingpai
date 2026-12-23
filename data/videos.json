@@ -431,7 +431,8 @@
   ],
   "length": 4085,
   "model": "gemini-3-flash-preview",
-  "analysed": "2026-12-23T21:46+08:00"
+  "analysed": "2026-12-23T21:46+08:00",
+  "redo": true
  },
  {
   "id": "CMbo5TWFwfg",
@@ -751,7 +752,8 @@
   ],
   "length": 3545,
   "model": "gemini-3-flash-preview",
-  "analysed": "2026-12-23T21:38+08:00"
+  "analysed": "2026-12-23T21:38+08:00",
+  "redo": true
  },
  {
   "id": "WZyz7bX-tac",
@@ -1070,7 +1072,8 @@
   ],
   "length": 3660,
   "model": "gemini-3.6-flash",
-  "analysed": "2026-12-23T21:32+08:00"
+  "analysed": "2026-12-23T21:32+08:00",
+  "redo": true
  },
  {
   "id": "GQFePnPdRe4",
@@ -1522,7 +1525,8 @@
   ],
   "model": "gemini-3-flash-preview",
   "analysed": "2026-12-23T21:51+08:00",
-  "length": 4110
+  "length": 4110,
+  "redo": true
  },
  {
   "id": "7bw9ETf79yc",
