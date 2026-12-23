@@ -413,7 +413,7 @@ def merge(parts, quotes, date):
     byname = {}
     for c, q in quotes.items():
         byname.setdefault(q["name"].rstrip("*"), c)
-    stocks, lessons, inds, dropped, highs = {}, [], {}, [], []
+    stocks, lessons, inds, dropped, highs, alias = {}, [], {}, [], [], {}
     closes = {**(load_day(date, "tw") or {}).get("close", {}), **(load_day(date, "two") or {}).get("close", {})}
     for a, b, r in parts:
         def at(t):
@@ -429,7 +429,11 @@ def merge(parts, quotes, date):
             q = quotes.get(code)
             if len(code) != 4 and name not in byname:     # ETF、權證不列入
                 continue
-            if not (q and (q["name"][:2] == name[:2] or name in q["name"])):
+            seen = num(s.get("price")) or 0
+            near = lambda c, tol: bool(seen and c in closes and abs(seen / closes[c] - 1) <= tol)
+            if q and name and not (q["name"][:2] == name[:2] or name in q["name"]) and (near(code, 0.11) or (q["name"][0] == name[0] and not near(byname.get(name), 0.11))):
+                alias[name] = q["name"].rstrip("*")          # 代號和畫面股價吻合，只是名字聽錯
+            elif not (q and (q["name"][:2] == name[:2] or name in q["name"])):
                 if name in byname:        # 代號看錯但名稱完全相符
                     code = byname[name]
                     q = quotes[code]
@@ -438,11 +442,16 @@ def merge(parts, quotes, date):
                     continue
             if not re.fullmatch(r"\d{4}", code):
                 continue
+            if seen and code in closes and not near(code, 0.13) and 0.1 < seen / closes[code] < 10:
+                same = [c for c, x in quotes.items() if x["name"][0] == q["name"][0] and c != code and near(c, 0.04)]
+                if len(same) == 1:        # 股價對不上，但同字頭只有一檔吻合：視為聽錯
+                    alias[q["name"].rstrip("*")] = quotes[same[0]]["name"].rstrip("*")
+                    code, q = same[0], quotes[same[0]]
             item = {"code": code, "name": q["name"], "t": at(s.get("t")),
                     "stance": s.get("stance") if s.get("stance") in STANCES else "觀察", "reason": clip(s.get("reason"), 60),
                     "notes": [{"t": at(s.get("t")), "text": clip(s["detail"], 260)}] if s.get("detail") else [],
                     "levels": [clip(x, 40) for x in s.get("levels") or []][:5]}
-            seen, ref = num(s.get("price")) or 0, closes.get(code) or q["close"]
+            ref = closes.get(code) or q["close"]
             if seen and ref and 0.1 < seen / ref < 10 and abs(seen / ref - 1) > (0.13 if code in closes else 0.25):
                 item["check"] = True              # 畫面股價和官方收盤差太多，可能是同音或看錯代號
                 log("股價對不上，標記待確認：", code, q["name"], seen, ref)
@@ -470,9 +479,17 @@ def merge(parts, quotes, date):
                            "codes": [c for c in i.get("codes", []) if c in quotes][:8]}
     if dropped:
         log("代號核對不符，未收錄：", "、".join(dropped))
-    return {"summary": [clip(r.get("summary"), 90) for _, _, r in parts if r.get("summary")],
+    kept = {x["name"].rstrip("*") for x in stocks.values()}
+    alias = {a: b for a, b in alias.items() if a not in kept and len(a) > 1}
+    if alias:
+        log("同音更正：", alias)
+    out = {"summary": [clip(r.get("summary"), 90) for _, _, r in parts if r.get("summary")],
             "highlights": sorted(highs, key=lambda h: h["t"]),
             "stocks": sorted(stocks.values(), key=lambda s: s["t"]), "lessons": lessons, "industries": list(inds.values())}
+    text = json.dumps(out, ensure_ascii=False)
+    for a, b in alias.items():
+        text = text.replace(a, b)
+    return json.loads(text)
 
 
 def analyse(v, quotes, checkpoint):
@@ -486,7 +503,7 @@ def analyse(v, quotes, checkpoint):
         b = min(a + SEGMENT, limit)
         log("Gemini 分析", v["title"], a, "-", b)
         try:
-            r, model = ask_gemini(v["id"], a, b, best=bool(v.get("redo")))
+            r, model = ask_gemini(v["id"], a, b, best=bool(v.get("redo") and v.get("highlights")))
             if "lite" in model:
                 v["lite"] = True
         except RangeError_:
@@ -502,9 +519,8 @@ def analyse(v, quotes, checkpoint):
         raise QuotaError("沒有任何段落完成")
     v.update(merge(parts, quotes, v["date"]))
     v.pop("parts", None)
-    if v.pop("redo", None):
-        v.pop("lite", None)
-    elif v.pop("lite", None):
+    v.pop("redo", None)
+    if v.pop("lite", None):
         v["redo"] = True                       # 用到簡易版，之後有額度再用好模型重做一次
     v.update(source="ai", model=model, analysed=dt.datetime.now(TZ).isoformat(timespec="minutes"))
 
@@ -566,7 +582,7 @@ def main():
         discover_models()
         todo = sorted((v for v in videos if v["source"] != "ai" and not v.get("gone")),
                       key=lambda v: (v.get("fails", 0) >= 4, v["date"]))   # 越舊越快被刪，先處理
-        todo += [v for v in sorted(videos, key=lambda v: v["date"]) if v.get("redo") and v["source"] == "ai" and not v.get("gone")]   # 重新整理，成功才取代舊筆記
+        todo += [v for v in sorted(videos, key=lambda v: (bool(v.get("highlights")), v["date"])) if v.get("redo") and v["source"] == "ai" and not v.get("gone")]   # 重新整理，成功才取代舊筆記
         for v in todo[:MAX_VIDEOS]:
             try:
                 analyse(v, quotes, lambda: save("videos.json", videos))
