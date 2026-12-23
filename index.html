@@ -53,6 +53,7 @@ main>section{padding:28px 0 56px}
 #matrix td:last-child{text-align:right;font-weight:700;padding-right:0}
 #matrix td a{display:inline-flex;width:58px;height:44px;align-items:center;justify-content:center;text-decoration:none;position:relative;font-size:14px}
 #matrix td a svg{position:absolute;inset:3px 2px;width:54px;height:38px;fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round}
+.av{position:absolute;inset:6px 4px;border:2px dashed var(--green);border-radius:4px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0 0}
 .days{margin-top:44px}
 .day{display:grid;grid-template-columns:130px minmax(0,1fr);gap:0 28px;position:relative;padding-bottom:34px}
@@ -69,7 +70,7 @@ main>section{padding:28px 0 56px}
 @media(max-width:600px){.day{grid-template-columns:minmax(0,1fr);padding-left:20px}.day::before{left:0}.when{text-align:left;margin-bottom:8px}.when::after{right:auto;left:-25px}.when small{display:inline;margin-left:10px}.key{grid-template-columns:minmax(0,1fr) auto}.key span{grid-column:1/-1;grid-row:2}#matrix tbody th .sub{display:none}#matrix thead th:last-child{white-space:normal;width:62px}#matrix td a{width:44px}#matrix td a svg{width:42px;inset:3px 1px}#matrix th,#matrix td{padding:0 2px}}
 </style>
 <section id="v-timeline">
- <div class="head"><div><h2 id="mt">每場直播出現的股票</h2><p class="sub">紅筆圈起代表影片中特別標示或明確看好，純數字為該日收盤價。點數字可跳到影片的那一分鐘。</p></div><div class="chips" id="mf"></div></div>
+ <div class="head"><div><h2 id="mt">每場直播出現的股票</h2><p class="sub">紅圈代表他看好或特別標示，綠色虛線框代表他提醒保守，數字為該日收盤價。點數字可跳到影片的那一分鐘。</p></div><div class="chips" id="mf"></div></div>
  <div class="scroll"><table id="matrix"></table></div>
  <div class="days" id="days"></div>
 </section>
@@ -147,16 +148,16 @@ function build(){
   for(const o of Object.values(S)){o.first=o.hits[0].v.date;o.lastd=o.hits.at(-1).v.date;o.base=on(o.code,o.first);o.now=last(o.code);o.chg=o.base&&o.now?(o.now/o.base-1)*100:null}
 }
 function matrix(){
-  chips($('#mf'),[['key','有標示重點'],['multi','出現 3 場以上']],mode,k=>{mode=k;matrix()});
+  chips($('#mf'),[['key','看好或標示'],['avoid','提醒保守'],['multi','出現 3 場以上']],mode,k=>{mode=k;matrix()});
   const vs=V.slice(0,innerWidth<600?4:8).reverse();
-  const rows=Object.values(S).filter(o=>(mode==='key'?o.key:o.hits.length>2)&&o.hits.some(h=>vs.includes(h.v))).sort((a,b)=>(mode==='key'?b.key-a.key:0)||b.hits.length-a.hits.length||(b.chg??-99)-(a.chg??-99)).slice(0,14);
-  $('#matrix').innerHTML='<thead><tr><th>個股</th>'+vs.map(v=>`<th>${md(v.date)}<br>${wk(v.date)}</th>`).join('')+'<th style="text-align:right">首次出現後</th></tr></thead><tbody>'+rows.map((o,i)=>`<tr><th scope="row"><button type="button" data-c="${E(o.code)}">${E(o.name)}<span class="sub">${E(o.code)}</span></button></th>`+vs.map((v,j)=>{const h=o.hits.find(h=>h.v===v);return '<td>'+(h?`<a ${yt(v,h.s.t)} aria-label="${px(on(o.code,v.date))}，${E(h.s.stance+(h.s.reason?'：'+h.s.reason:''))}">${KEY.includes(h.s.stance)?ring(i+j):''}${px(on(o.code,v.date))}</a>`:'')+'</td>'}).join('')+`<td class="${cls(o.chg)}">${pct(o.chg)}</td></tr>`).join('')+'</tbody>';
+  const rows=Object.values(S).filter(o=>(mode==='key'?o.key:mode==='avoid'?o.hits.some(h=>h.s.stance==='保守'):o.hits.length>2)&&o.hits.some(h=>vs.includes(h.v))).sort((a,b)=>(mode==='key'?b.key-a.key:0)||b.hits.length-a.hits.length||(b.chg??-99)-(a.chg??-99)).slice(0,14);
+  $('#matrix').innerHTML='<thead><tr><th>個股</th>'+vs.map(v=>`<th>${md(v.date)}<br>${wk(v.date)}</th>`).join('')+'<th style="text-align:right">首次出現後</th></tr></thead><tbody>'+rows.map((o,i)=>`<tr><th scope="row"><button type="button" data-c="${E(o.code)}">${E(o.name)}<span class="sub">${E(o.code)}</span></button></th>`+vs.map((v,j)=>{const h=o.hits.find(h=>h.v===v);return '<td>'+(h?`<a ${yt(v,h.s.t)} aria-label="${px(on(o.code,v.date))}，${E(h.s.stance+(h.s.reason?'：'+h.s.reason:''))}">${KEY.includes(h.s.stance)?ring(i+j):h.s.stance==='保守'?'<i class="av"></i>':''}${px(on(o.code,v.date))}</a>`:'')+'</td>'}).join('')+`<td class="${cls(o.chg)}">${pct(o.chg)}</td></tr>`).join('')+'</tbody>';
   $('#matrix').onclick=e=>{const b=e.target.closest('button');if(b){openCode=b.dataset.c;$('#q').value=openCode;sf='all';location.hash='stocks';list()}};
 }
 function days(){
   $('#days').innerHTML=V.map(v=>{const chg=s=>{const b=on(s.code,v.date),n=last(s.code);return b&&n?(n/b-1)*100:null};
     const k=v.stocks.filter(s=>s.stance!=='畫面出現'),r=v.stocks.filter(s=>s.stance==='畫面出現');
-    return `<article class="day"><div class="when">${md(v.date)}<small>${wk(v.date)}</small></div><div><h3><a ${yt(v,0)}>${E(v.title)}</a></h3><p class="sub">${v.source==='ai'?'依影片聲音與畫面自動整理':v.source==='screen'?'依影片畫面整理，未含口述內容':v.gone?'影片在整理前已下架':'新影片，等待整理'}${v.gone&&v.source!=='pending'?'。影片已下架，筆記保留':''}</p>${v.summary.map(p=>`<p>${E(p)}</p>`).join('')}`+
+    return `<article class="day"><div class="when">${md(v.date)}<small>${wk(v.date)}</small></div><div><h3><a ${yt(v,0)}>${E(v.title)}</a></h3><p class="sub">${v.source==='ai'?'依影片聲音與畫面自動整理，可能有誤':v.source==='screen'?'依影片畫面整理，未含口述內容':v.gone?'影片在整理前已下架':'新影片，等待整理'}${v.gone&&v.source!=='pending'?'。影片已下架，筆記保留':''}</p>${v.summary.map(p=>`<p>${E(p)}</p>`).join('')}`+
     (k.length?'<ul>'+k.map(s=>`<li class="key"><b><a ${yt(v,s.t)}>${KEY.includes(s.stance)?`<mark>${E(s.name)}</mark>`:E(s.name)}</a> <span class="sub">${E(s.code)}</span></b><span>${KEY.includes(s.stance)&&s.stance==='重點標示'?'':'<b>'+E(s.stance)+'</b>　'}${E(s.reason)}</span><b class="${cls(chg(s))}">${v.date===cl(s.code).at(-1)?.[0]?px(last(s.code))+' 元':pct(chg(s))}</b></li>`).join('')+'</ul>':'')+
     (r.length?'<div class="rest"><span class="sub" style="padding:7px 0">也出現</span>'+r.map(s=>`<a ${yt(v,s.t)}>${E(s.name)} <span class="${v.date===cl(s.code).at(-1)?.[0]?'sub':cls(chg(s))}">${v.date===cl(s.code).at(-1)?.[0]?hms(s.t):pct(chg(s))}</span></a>`).join('')+'</div>':'')+'</div></article>'}).join('');
 }
@@ -171,7 +172,7 @@ function list(){
   let a=Object.values(S).concat([...new Map(inT.map(o=>[o.code,o])).values()].filter(()=>q||sf==='star'));
   a=a.filter(o=>(!q||o.code.includes(q)||o.name.toLowerCase().includes(q))&&(sf==='all'||(sf==='key'?o.key:star.includes(o.code))));
   a.sort((x,y)=>so==='hi'?(y.chg??-999)-(x.chg??-999):so==='lo'?(x.chg??999)-(y.chg??999):so==='new'?(y.lastd||'').localeCompare(x.lastd||'')||y.hits.length-x.hits.length:y.hits.length-x.hits.length||y.key-x.key);
-  $('#list').innerHTML=a.map(o=>`<li><div class="row"><button type="button" class="star" data-s="${E(o.code)}" aria-pressed="${star.includes(o.code)}" aria-label="${E(o.name)}加入我的觀察"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/></svg></button><button type="button" class="open" data-o="${E(o.code)}" aria-expanded="${openCode===o.code}"><b>${E(o.name)}</b> <span class="sub">${E(o.code)}</span><small>${o.hits.length?`出現 ${o.hits.length} 場${o.key?'，重點 '+o.key+' 場':''}`:'產業觀察個股'}</small></button><span class="fi">${o.first?px(o.base)+`<small>${md(o.first)} 首次</small>`:''}</span><span class="sp">${spark(o.code,o.first||'9')}</span><span class="no">${px(o.now)}<small>最新收盤</small></span><span class="big ${cls(o.chg)}">${pct(o.chg)}</span></div>`+
+  $('#list').innerHTML=a.map(o=>`<li><div class="row"><button type="button" class="star" data-s="${E(o.code)}" aria-pressed="${star.includes(o.code)}" aria-label="${E(o.name)}加入我的觀察"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/></svg></button><button type="button" class="open" data-o="${E(o.code)}" aria-expanded="${openCode===o.code}"><b>${E(o.name)}</b> <span class="sub">${E(o.code)}</span><small>${o.hits.length?`出現 ${o.hits.length} 場${o.key?'，重點 '+o.key+' 場':''}，最近：${E(o.hits.at(-1).s.stance)}`:'產業觀察個股'}</small></button><span class="fi">${o.first?px(o.base)+`<small>${md(o.first)} 首次</small>`:''}</span><span class="sp">${spark(o.code,o.first||'9')}</span><span class="no">${px(o.now)}<small>最新收盤</small></span><span class="big ${cls(o.chg)}">${pct(o.chg)}</span></div>`+
    (openCode===o.code?`<div class="more">${[...o.hits].reverse().map(({v,s})=>`<p><a ${yt(v,s.t)}>${md(v.date)}</a><span>${E(s.stance)}${s.reason?'：'+E(s.reason):''}　<span class="sub">當日收盤 ${px(on(o.code,v.date))}，影片 ${hms(s.t)}</span></span></p>`).join('')||'<p><span></span><span>尚未在影片中出現。</span></p>'}</div>`:'')+'</li>').join('')||`<li style="padding:24px 0">${sf==='star'?'還沒有觀察個股。點個股左側的星號就會加入，清單只存在這台裝置。':'找不到符合的個股，請改用代號或較短的名稱。'}</li>`;
 }
 $('#list').onclick=e=>{const s=e.target.closest('.star'),o=e.target.closest('.open');if(s){const c=s.dataset.s;star=star.includes(c)?star.filter(x=>x!==c):[...star,c];store.set(star);list()}else if(o){openCode=openCode===o.dataset.o?'':o.dataset.o;list()}};
