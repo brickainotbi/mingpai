@@ -83,7 +83,7 @@ def err_text(e):
     raw = e.read()
     if raw[:2] == b"\x1f\x8b":
         raw = gzip.decompress(raw)
-    return re.sub(r"\s+", " ", raw.decode("utf-8", "replace"))[:400]
+    return re.sub(r"\s+", " ", raw.decode("utf-8", "replace"))
 
 
 def num(s):
@@ -355,7 +355,7 @@ class RangeError_(Exception):
     pass
 
 
-def ask_gemini(vid, a, b):
+def ask_gemini(vid, a, b, best=False):
     body = {
         "contents": [{"role": "user", "parts": [
             {"fileData": {"fileUri": "https://www.youtube.com/watch?v=" + vid},
@@ -364,10 +364,10 @@ def ask_gemini(vid, a, b):
         "generationConfig": {"responseMimeType": "application/json", "responseSchema": SCHEMA, "temperature": 0.2},
     }
     last = ""
-    for rnd in range(4):
+    for rnd in range(2 if best else 4):
         if rnd:
             time.sleep(65)                 # 全部都忙或達到每分鐘上限，等一分鐘再輪一次
-        for model in list(MODELS):
+        for model in [m for m in MODELS if not (best and "lite" in m)]:
             url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % model
             try:
                 r = json.loads(get(url, json.dumps(body).encode(), {"Content-Type": "application/json", "x-goog-api-key": KEY},
@@ -380,18 +380,19 @@ def ask_gemini(vid, a, b):
                 log("完成，使用", model)
                 return out, model
             except urllib.error.HTTPError as e:
-                last = "%s HTTP %s %s" % (model, e.code, err_text(e))
+                msg = err_text(e)
+                last = "%s HTTP %s %s" % (model, e.code, msg[:160])
                 log(last)
                 if e.code == 400 and "API key" in last:
                     raise QuotaError(last)
                 if e.code == 400 and a >= 2700:
                     raise RangeError_(last)
-                if e.code in (400, 403, 404) or "limit: 0" in last:
-                    MODELS.remove(model)   # 這把金鑰不能用的模型，本次不再嘗試
+                if e.code in (400, 403, 404) or "limit: 0" in msg or "PerDay" in msg:
+                    MODELS.remove(model)   # 不能用或今天額度用完的模型，本次不再嘗試
             except (KeyError, IndexError, ValueError, OSError, http.client.HTTPException) as e:
                 last = "%s %r" % (model, e)
                 log("回覆無法解析，換下一個模型：", last)
-        if not MODELS:
+        if not [m for m in MODELS if not (best and "lite" in m)]:
             break
     raise QuotaError(last)
 
@@ -442,7 +443,7 @@ def merge(parts, quotes, date):
                     "notes": [{"t": at(s.get("t")), "text": clip(s["detail"], 260)}] if s.get("detail") else [],
                     "levels": [clip(x, 40) for x in s.get("levels") or []][:5]}
             seen, ref = num(s.get("price")) or 0, closes.get(code) or q["close"]
-            if seen and ref and abs(seen / ref - 1) > (0.13 if code in closes else 0.25):
+            if seen and ref and 0.1 < seen / ref < 10 and abs(seen / ref - 1) > (0.13 if code in closes else 0.25):
                 item["check"] = True              # 畫面股價和官方收盤差太多，可能是同音或看錯代號
                 log("股價對不上，標記待確認：", code, q["name"], seen, ref)
             old = stocks.get(code)
@@ -485,7 +486,9 @@ def analyse(v, quotes, checkpoint):
         b = min(a + SEGMENT, limit)
         log("Gemini 分析", v["title"], a, "-", b)
         try:
-            r, model = ask_gemini(v["id"], a, b)
+            r, model = ask_gemini(v["id"], a, b, best=bool(v.get("redo")))
+            if "lite" in model:
+                v["lite"] = True
         except RangeError_:
             if length or a < 2700:         # 太早出錯，不是片尾
                 raise
@@ -499,7 +502,10 @@ def analyse(v, quotes, checkpoint):
         raise QuotaError("沒有任何段落完成")
     v.update(merge(parts, quotes, v["date"]))
     v.pop("parts", None)
-    v.pop("redo", None)
+    if v.pop("redo", None):
+        v.pop("lite", None)
+    elif v.pop("lite", None):
+        v["redo"] = True                       # 用到簡易版，之後有額度再用好模型重做一次
     v.update(source="ai", model=model, analysed=dt.datetime.now(TZ).isoformat(timespec="minutes"))
 
 
@@ -567,8 +573,9 @@ def main():
                 v.pop("fails", None)
                 save("videos.json", videos)
             except Exception as e:
-                v["fails"] = v.get("fails", 0) + 1
-                status["ai"] = "上次分析未完成，會自動再試"
+                if v["source"] != "ai":
+                    v["fails"] = v.get("fails", 0) + 1
+                    status["ai"] = "上次分析未完成，會自動再試"
                 log("分析失敗：", v["title"], e)
     elif KEY:
         status["ai"] = "代號表讀取失敗，暫緩分析"
