@@ -10,6 +10,8 @@
 """
 import datetime as dt
 import email.utils
+import gzip
+import http.client
 import json
 import os
 import re
@@ -59,16 +61,19 @@ def save(name, obj):
     os.replace(path + ".tmp", path)
 
 
-def get(url, body=None, headers=None, timeout=60, tries=3, enc="utf-8"):
+def get(url, body=None, headers=None, timeout=60, tries=4, enc="utf-8"):
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, data=body, headers={**UA, **(headers or {})})
+            req = urllib.request.Request(url, data=body, headers={"Accept-Encoding": "gzip", **UA, **(headers or {})})
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read().decode(enc, "replace")
+                raw = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    raw = gzip.decompress(raw)
+                return raw.decode(enc, "replace")
         except urllib.error.HTTPError as e:
             if e.code in (400, 401, 403, 404) or i == tries - 1:
                 raise
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):
             if i == tries - 1:
                 raise
         time.sleep(3 * (i + 1))
@@ -217,8 +222,11 @@ def update_days(quotes):
     """補齊近 40 天的官方收盤檔。每個交易日每個市場只抓一次。"""
     today = dt.datetime.now(TZ)
     for mk, fn in (("tw", fetch_twse), ("two", fetch_tpex)):
-        fails = 0
+        fails, start = 0, time.time()
         for n in range(41):
+            if time.time() - start > 600:         # 每個市場最多補 10 分鐘，其餘下次再補
+                log("收盤檔", mk, "其餘日期下次再補")
+                break
             d = today - dt.timedelta(days=n)
             date = d.strftime("%Y-%m-%d")
             if d.weekday() > 4 or os.path.exists(day_path(date, mk)) or (n == 0 and today.strftime("%H%M") < "1400"):
