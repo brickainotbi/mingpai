@@ -33,7 +33,7 @@ KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "").strip(), "gemini-3.5-flash",
                       "gemini-2.5-flash", "gemini-flash-latest", "gemini-3.1-flash-lite"] if m]
 SEGMENT = 900          # 每段 15 分鐘
-MAX_VIDEOS = 2         # 每次最多分析幾支影片，避免超過免費額度
+MAX_VIDEOS = 3         # 每次最多分析幾支影片，避免超過免費額度
 KEEP_DAYS = 260        # 股價最多保留的交易日數
 
 CATEGORIES = ["均線與扣抵", "背離與指標", "量能與爆量", "型態與缺口", "大盤判讀", "籌碼與法人", "資金與風險", "產業與基本面"]
@@ -289,11 +289,15 @@ SCHEMA = {
     "type": "OBJECT",
     "properties": {
         "summary": {"type": "STRING"},
+        "highlights": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
+            "title": {"type": "STRING"}, "text": {"type": "STRING"}, "t": {"type": "STRING"}},
+            "required": ["title", "text", "t"]}},
         "stocks": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
             "code": {"type": "STRING"}, "name": {"type": "STRING"}, "t": {"type": "STRING"},
             "stance": {"type": "STRING", "enum": STANCES}, "reason": {"type": "STRING"},
-            "price": {"type": "NUMBER"}},
-            "required": ["code", "name", "t", "stance", "reason"]}},
+            "price": {"type": "NUMBER"}, "detail": {"type": "STRING"},
+            "levels": {"type": "ARRAY", "items": {"type": "STRING"}}},
+            "required": ["code", "name", "t", "stance", "reason", "detail", "levels"]}},
         "lessons": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
             "category": {"type": "STRING", "enum": CATEGORIES}, "title": {"type": "STRING"},
             "points": {"type": "ARRAY", "items": {"type": "STRING"}}, "t": {"type": "STRING"},
@@ -304,7 +308,7 @@ SCHEMA = {
             "codes": {"type": "ARRAY", "items": {"type": "STRING"}}, "t": {"type": "STRING"}},
             "required": ["name", "view", "codes", "t"]}},
     },
-    "required": ["summary", "stocks", "lessons", "industries"],
+    "required": ["summary", "highlights", "stocks", "lessons", "industries"],
 }
 
 PROMPT = """這是台股分析師張震盤中直播的其中一段（本段從整支影片第 {a} 秒開始）。請同時聽他說的話、看畫面上的看盤軟體，用繁體中文整理成 JSON。
@@ -313,8 +317,11 @@ PROMPT = """這是台股分析師張震盤中直播的其中一段（本段從�
   同音股名很多（例如力智 6719 與力致 3483），一定要用畫面上的代號確認，不可只憑聲音。
   price：畫面上該股當時的成交價；畫面沒出現就填 0。
   stance：他明確表示看好或會員布局＝看好；只說留意＝觀察；提醒風險或不宜追價＝保守；只拿來示範技術觀念＝教學舉例。分不清楚時用較保守的選項。
-  reason：他的理由，用你自己的話，40 字內。
-- lessons：他教的股票觀念（均線、扣抵、背離、量能、缺口、位階、資金控管等）。title 12 字內；points 2 到 4 點，每點 40 字內，用你自己的話，不要逐字稿。
+  reason：一句話結論，用你自己的話，40 字內。
+  detail：影片日後會下架，讀者只能靠這段了解他說了什麼。用你自己的話完整交代 80 到 160 字：他怎麼看這檔、依據是什麼（均線、量能、籌碼、基本面等）、建議怎麼做（進場或出場條件、要等什麼訊號、風險）。他沒講到的部分就不要寫，也不要補充自己的判斷。
+  levels：他提到這檔的關鍵價位，每項寫成「價位：意義」，例如「984 元：季線，反彈第一關」，最多 5 項，沒有就空陣列。
+- highlights：本段內容重點 3 到 6 則，依時間排列。title 14 字內；text 用你自己的話寫 60 到 120 字，讓沒看影片的人也能懂他的論點與結論，包含他提到的指數點位與條件。
+- lessons：他教的股票觀念（均線、扣抵、背離、量能、缺口、位階、資金控管等）。title 12 字內；points 3 到 5 點，每點 60 字內，寫清楚判斷方法、條件與該怎麼做，用你自己的話，不要逐字稿。
   diagram 從列舉中選最貼近的示意圖，沒有就填 none。
 - industries：他談到的產業或題材與看法，view 40 字內，codes 為相關台股代號。
 - t：該內容「首次」出現的時間，格式一律為 時:分:秒（例如 0:27:05），以整支影片從頭起算。每一項都要個別標示，不可全部填同一個時間。
@@ -405,7 +412,7 @@ def merge(parts, quotes, date):
     byname = {}
     for c, q in quotes.items():
         byname.setdefault(q["name"].rstrip("*"), c)
-    stocks, lessons, inds, dropped = {}, [], {}, []
+    stocks, lessons, inds, dropped, highs = {}, [], {}, [], []
     closes = {**(load_day(date, "tw") or {}).get("close", {}), **(load_day(date, "two") or {}).get("close", {})}
     for a, b, r in parts:
         def at(t):
@@ -413,6 +420,9 @@ def merge(parts, quotes, date):
             if t < a and t <= b - a:      # 模型有時會回傳段內秒數
                 t += a
             return max(a, min(t, b))
+        for h in r.get("highlights", []):
+            if h.get("title") and h.get("text"):
+                highs.append({"title": clip(h["title"], 24), "text": clip(h["text"], 200), "t": at(h.get("t"))})
         for s in r.get("stocks", []):
             code, name = str(s.get("code", "")).strip(), clip(s.get("name"), 12).rstrip("*")
             q = quotes.get(code)
@@ -428,12 +438,18 @@ def merge(parts, quotes, date):
             if not re.fullmatch(r"\d{4}", code):
                 continue
             item = {"code": code, "name": q["name"], "t": at(s.get("t")),
-                    "stance": s.get("stance") if s.get("stance") in STANCES else "觀察", "reason": clip(s.get("reason"), 60)}
+                    "stance": s.get("stance") if s.get("stance") in STANCES else "觀察", "reason": clip(s.get("reason"), 60),
+                    "notes": [{"t": at(s.get("t")), "text": clip(s["detail"], 260)}] if s.get("detail") else [],
+                    "levels": [clip(x, 40) for x in s.get("levels") or []][:5]}
             seen, ref = num(s.get("price")) or 0, closes.get(code) or q["close"]
             if seen and ref and abs(seen / ref - 1) > (0.13 if code in closes else 0.25):
                 item["check"] = True              # 畫面股價和官方收盤差太多，可能是同音或看錯代號
                 log("股價對不上，標記待確認：", code, q["name"], seen, ref)
             old = stocks.get(code)
+            if old:                                   # 同一檔在不同段落都談到，內容合併
+                item["notes"] = old["notes"] + item["notes"]
+                item["levels"] = list(dict.fromkeys(old["levels"] + item["levels"]))[:8]
+                old["notes"], old["levels"] = item["notes"], item["levels"]
             if not old:
                 stocks[code] = item
             elif STANCES.index(item["stance"]) < STANCES.index(old["stance"]):
@@ -444,7 +460,7 @@ def merge(parts, quotes, date):
                 if any(x["title"] == l["title"] for x in lessons):
                     continue
                 lessons.append({"category": l["category"], "title": clip(l["title"], 24), "t": at(l.get("t")),
-                                "points": [clip(p, 70) for p in l.get("points", [])][:4],
+                                "points": [clip(p, 100) for p in l.get("points", [])][:5],
                                 "diagram": l.get("diagram") if l.get("diagram") in DIAGRAMS else "none"})
         for i in r.get("industries", []):
             n = clip(i.get("name"), 16)
@@ -454,6 +470,7 @@ def merge(parts, quotes, date):
     if dropped:
         log("代號核對不符，未收錄：", "、".join(dropped))
     return {"summary": [clip(r.get("summary"), 90) for _, _, r in parts if r.get("summary")],
+            "highlights": sorted(highs, key=lambda h: h["t"]),
             "stocks": sorted(stocks.values(), key=lambda s: s["t"]), "lessons": lessons, "industries": list(inds.values())}
 
 
@@ -543,7 +560,7 @@ def main():
         discover_models()
         todo = sorted((v for v in videos if v["source"] != "ai" and not v.get("gone")),
                       key=lambda v: (v.get("fails", 0) >= 4, v["date"]))   # 越舊越快被刪，先處理
-        todo += [v for v in videos if v.get("redo") and v["source"] == "ai" and not v.get("gone")]   # 重新整理，成功才取代舊筆記
+        todo += [v for v in sorted(videos, key=lambda v: v["date"]) if v.get("redo") and v["source"] == "ai" and not v.get("gone")]   # 重新整理，成功才取代舊筆記
         for v in todo[:MAX_VIDEOS]:
             try:
                 analyse(v, quotes, lambda: save("videos.json", videos))
