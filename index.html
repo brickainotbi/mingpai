@@ -6,6 +6,13 @@
 <meta name="claude:search" content="台股選股筆記網站，追蹤分析師張震每場直播提到的個股。可看個股出現時間軸、首次出現後的漲跌、附示意圖的股票教學分類，以及產業題材強弱。白底紅筆圈註風格，類似看盤筆記本或選股追蹤儀表板。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme:dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="明牌站">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 /* 紅筆圈在看盤圖上：白紙、墨黑、紅筆，螢光黃只用來標重點。台股慣例：紅漲綠跌 */
@@ -217,6 +224,8 @@ function industry(){
    return `<article class="th"><div><h3>${E(t.name)}<span class="tag">${E(t.origin)}</span></h3>${bar('近一週',t.w)}${bar('近四週',t.m)}</div><div><p>${E(t.why)}</p>${said?`<p class="sub"><a ${yt(said.v,said.t)}>${md(said.v.date)} 影片</a>：${E(said.view)}</p>`:''}<div class="mem">${t.codes.map(c=>`<span>${E(name(c))} <b class="${cls(ago(c,7))}">${pct(ago(c,7))}</b></span>`).join('')}</div>${nw.length?'<ul class="news">'+nw.slice(0,3).map(n=>`<li><a href="${/^https:/.test(n.url)?E(n.url):'#industry'}">${E(n.title)}</a> <span class="sub">${E(n.source)} ${E(n.time.slice(5))}</span></li>`).join('')+'</ul>':''}</div></article>`}).join('');
   const ds=Object.keys(M.sectors||{}).sort(),d=ds.at(-1);$('#sec').hidden=!d;if(d){$('#sec .sub').textContent=md(d)+' 收盤';$('#sec .g').innerHTML=M.sectors[d].map(([n,x])=>`<p><span>${E(n)}</span><b class="${cls(x)}">${pct(x)}</b></p>`).join('')}
 }
+/* App 模式沒有重新整理鈕：離開超過 10 分鐘再回來就自動載入新資料 */
+let left=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)left=Date.now();else if(left&&Date.now()-left>6e5)location.reload()});
 const views=['timeline','stocks','lessons','industry'];
 function route(){const h=views.includes(location.hash.slice(1))?location.hash.slice(1):'timeline';views.forEach(v=>{$('#v-'+v).hidden=v!==h});document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',route);
