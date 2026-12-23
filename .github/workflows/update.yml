@@ -1,0 +1,34 @@
+name: 每日更新
+on:
+  schedule:            # 以下為 UTC，台灣時間 = +8 小時
+    - cron: "47 4 * * 1-5"    # 台灣 12:47 直播結束後
+    - cron: "17 9 * * 1-5"    # 台灣 17:17 收盤後
+    - cron: "37 14 * * 1-5"   # 台灣 22:37 補抓未完成的影片
+    - cron: "23 23 * * 0-4"   # 台灣週一到週五 07:23 開盤前再補一次
+    - cron: "13 3 * * 6,0"    # 台灣週末 11:13 補抓週五影片
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/update.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      - name: 儲存更新
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "更新資料" && git pull --rebase && git push)
