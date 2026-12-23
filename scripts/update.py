@@ -346,7 +346,7 @@ PROMPT = """這是台股分析師張震盤中直播的其中一段（本段從�
   detail：影片日後會下架，讀者只能靠這段了解他說了什麼。用你自己的話完整交代 80 到 160 字：他怎麼看這檔、依據是什麼（均線、量能、籌碼、基本面等）、建議怎麼做（進場或出場條件、要等什麼訊號、風險）。他沒講到的部分就不要寫，也不要補充自己的判斷。
   levels：他提到這檔的關鍵價位，每項寫成「價位：意義」，例如「984 元：季線，反彈第一關」，最多 5 項，沒有就空陣列。只列均線、支撐、壓力、成本、目標、停損等有操作意義的價位，不要列當下成交價、漲跌停價。
 - highlights：本段內容重點 3 到 6 則，依時間排列。title 14 字內；text 用你自己的話寫 60 到 120 字，讓沒看影片的人也能懂他的論點與結論，包含他提到的指數點位與條件。
-- lessons：他教的股票觀念（均線、扣抵、背離、量能、缺口、位階、資金控管等）。title 12 字內；points 3 到 5 點，每點 60 字內，寫清楚判斷方法、條件與該怎麼做，用你自己的話，不要逐字稿。
+- lessons：他教的股票觀念（均線、扣抵、背離、量能、缺口、位階、資金控管等）。title 12 字內；points 3 到 5 點，每點 60 字內，寫清楚判斷方法、條件與該怎麼做，用你自己的話，不要逐字稿。只寫長期適用的方法；只適用當時的點位、族群名單、換股建議、事件時程放在 highlights 或 industries，不要放 lessons。同一個觀念只寫一則。
   diagram 從列舉中選最貼近的示意圖，沒有就填 none。
 - industries：他談到的產業或題材與看法，view 40 字內，codes 為相關台股代號。
 - t：該內容「首次」出現的時間，格式一律為 時:分:秒（例如 0:27:05），以整支影片從頭起算。每一項都要個別標示，不可全部填同一個時間。
@@ -554,6 +554,38 @@ def analyse(v, quotes, checkpoint):
 
 
 # ---------- 產業 ----------
+INDUSTRY = {"01": "水泥", "02": "食品", "03": "塑膠", "04": "紡織", "05": "電機", "06": "電器電纜", "08": "玻璃陶瓷", "09": "造紙",
+            "10": "鋼鐵", "11": "橡膠", "12": "汽車", "14": "建材營造", "15": "航運", "16": "觀光餐旅", "17": "金融", "18": "貿易百貨",
+            "20": "其他", "21": "化學", "22": "生技醫療", "23": "油電燃氣", "24": "半導體", "25": "電腦週邊", "26": "光電", "27": "網通",
+            "28": "零組件", "29": "電子通路", "30": "資訊服務", "31": "其他電子", "32": "文化創意", "33": "農業科技", "34": "電子商務",
+            "35": "綠能環保", "36": "數位雲端", "37": "運動休閒", "38": "居家生活"}
+
+
+def update_industry(codes):
+    """官方公司基本資料的產業別。每 7 天更新一次，或有股票查不到時（每天最多一次）更新；失敗就沿用舊的。"""
+    ind = load("industry.json", {"date": "", "map": {}})
+    today = dt.datetime.now(TZ).date()
+    age = (today - dt.date.fromisoformat(ind["date"])).days if ind["date"] else 99
+    if age < 7 and (age < 1 or not set(codes) - set(ind["map"])):
+        return
+    got = 0
+    for url, k, f in (("https://openapi.twse.com.tw/v1/opendata/t187ap03_L", "公司代號", "產業別"),
+                      ("https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O", "SecuritiesCompanyCode", "SecuritiesIndustryCode")):
+        try:
+            new = {str(x[k]).strip(): INDUSTRY.get(str(x[f]).strip().zfill(2)) for x in json.loads(get(url))}
+            new = {c: n for c, n in new.items() if n}
+            if len(new) > 300:
+                ind["map"].update(new)
+                got += 1
+            log("產業別", len(new), "檔")
+        except Exception as e:
+            log("產業別讀取失敗，沿用舊資料：", e)
+    if got == 2:
+        ind["date"] = today.isoformat()
+    ind["map"] = dict(sorted(ind["map"].items()))
+    save("industry.json", ind, compact=True)
+
+
 def update_news(market, themes):
     news = market.setdefault("news", {})
     for t in themes:
@@ -670,6 +702,7 @@ def main():
     prices["updated"] = status["run"]
     save("prices.json", prices, compact=True)
 
+    update_industry(codes)
     update_news(market, themes)
     market["status"] = status
     save("market.json", market)
