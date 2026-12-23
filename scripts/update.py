@@ -34,7 +34,8 @@ MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "").strip(), "gemini-3.5-fl
                       "gemini-2.5-flash", "gemini-flash-latest", "gemini-3.1-flash-lite"] if m]
 SEGMENT = 900          # 每段 15 分鐘
 MAX_VIDEOS = 3         # 每次最多分析幾支影片，避免超過免費額度
-KEEP_DAYS = 260        # 股價最多保留的交易日數
+KEEP_DAYS = 90         # 走勢圖用的交易日數；起算價另外跟著筆記永久保存
+RECENT = 40            # 主檔保留最近幾場，更早的移到 data/archive 依月份永久保存
 
 CATEGORIES = ["均線與扣抵", "背離與指標", "量能與爆量", "型態與缺口", "大盤判讀", "籌碼與法人", "資金與風險", "產業與基本面"]
 DIAGRAMS = ["ma_cross", "ma_deduct", "ma_resist", "ma_support", "bias", "divergence_low", "divergence_high", "volume_low",
@@ -54,10 +55,14 @@ def load(name, default):
         return default
 
 
-def save(name, obj):
+def save(name, obj, compact=False):
     path = os.path.join(DATA, name)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path + ".tmp", "w", encoding="utf-8") as f:
-        json.dump(obj, f, ensure_ascii=False, indent=1)
+        if compact:
+            json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+        else:
+            json.dump(obj, f, ensure_ascii=False, indent=1)
     os.replace(path + ".tmp", path)
 
 
@@ -108,12 +113,32 @@ def list_videos():
             return out
     except Exception as e:
         log("RSS 讀取失敗，改讀直播頁：", e)
-    html = get("https://www.youtube.com/channel/%s/streams" % CHANNEL)
+    return parse_streams(get("https://www.youtube.com/channel/%s/streams" % CHANNEL))
+
+
+def parse_streams(html):
+    m = re.search(r"var ytInitialData = (\{.*?\});</script>", html, re.S)
     out = {}
-    for m in re.finditer(r'"contentId":"([\w-]{11})"', html):
-        t = re.search(r'"title":\{"content":"(20\d\d/[^"]+)"', html[m.start() - 6000 if m.start() > 6000 else 0:m.start() + 6000])
-        if t:
-            out[m[1]] = t[1]
+
+    def walk(o):
+        if isinstance(o, list):
+            for x in o:
+                walk(x)
+        elif isinstance(o, dict):
+            v = o.get("lockupViewModel")
+            if v:
+                t = v.get("metadata", {}).get("lockupMetadataViewModel", {}).get("title", {}).get("content")
+                if t and v.get("contentId"):
+                    out[v["contentId"]] = t
+            v = o.get("videoRenderer")
+            if v and v.get("videoId"):
+                out[v["videoId"]] = "".join(x.get("text", "") for x in v.get("title", {}).get("runs", []))
+            for x in o.values():
+                walk(x)
+    if m:
+        walk(json.loads(m[1]))
+    if not out:
+        raise ValueError("直播頁解析不到影片")
     return list(out.items())
 
 
@@ -550,6 +575,27 @@ def update_news(market, themes):
             log("新聞", t["name"], "失敗：", e)
 
 
+# ---------- 封存 ----------
+def archive(videos, index):
+    """主檔只留最近 RECENT 場，其餘依月份移到 data/archive，永久保存。"""
+    videos.sort(key=lambda v: v["date"], reverse=True)
+    move = [v for v in videos[RECENT:] if v["source"] == "ai" or v.get("gone")]
+    if not move:
+        return videos
+    for m in sorted({v["date"][:7] for v in move}):
+        name = "archive/%s.json" % m
+        old = {v["id"]: v for v in load(name, [])}
+        old.update({v["id"]: v for v in move if v["date"].startswith(m)})
+        save(name, sorted(old.values(), key=lambda v: v["date"], reverse=True), compact=True)
+        if name not in index["files"]:
+            index["files"].append(name)
+    ids = {v["id"] for v in move}
+    index["ids"] = sorted(set(index["ids"]) | ids)
+    index["files"].sort(reverse=True)
+    save("archive/index.json", index)
+    return [v for v in videos if v["id"] not in ids]
+
+
 # ---------- 主程式 ----------
 def main():
     videos = load("videos.json", [])
@@ -558,13 +604,14 @@ def main():
     market = load("market.json", {})
     status = {"run": dt.datetime.now(TZ).isoformat(timespec="minutes"), "ai": "未設定金鑰" if not KEY else "正常"}
 
+    index = load("archive/index.json", {"files": [], "ids": []})
     known = {v["id"]: v for v in videos}
     listed = set()
     try:
         for vid, title in list_videos():
             listed.add(vid)
             d = title_date(title)
-            if d and d >= "2026-12-01" and vid not in known:
+            if d and d >= "2026-12-01" and vid not in known and vid not in index["ids"]:
                 v = {"id": vid, "date": d, "title": re.sub(r"\s+", " ", title), "source": "pending",
                      "summary": [], "stocks": [], "lessons": [], "industries": []}
                 videos.append(v)
@@ -602,7 +649,7 @@ def main():
     videos.sort(key=lambda v: v["date"], reverse=True)
     save("videos.json", videos)
 
-    codes = {s["code"] for v in videos for s in v["stocks"]} | {c for t in themes for c in t["codes"]}
+    codes = set(prices.get("stocks", {})) | {s["code"] for v in videos for s in v["stocks"]} | {c for t in themes for c in t["codes"]}
     update_days(quotes)
     update_prices(codes, quotes, prices, market)
     for v in videos:                       # 當日收盤價跟著筆記永久保存，不受股價歷史保留長度影響
@@ -611,9 +658,10 @@ def main():
                 c = dict(prices["stocks"].get(x["code"], {}).get("closes", [])).get(v["date"])
                 if c:
                     x["px"] = c
+    videos = archive(videos, index)
     save("videos.json", videos)
     prices["updated"] = status["run"]
-    save("prices.json", prices)
+    save("prices.json", prices, compact=True)
 
     update_news(market, themes)
     market["status"] = status
