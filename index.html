@@ -173,7 +173,7 @@ const SIDE=['看好','保守'],since=(o,d)=>{const b=d&&on(o.code,d),n=last(o.co
 /* 「984 元：季線」→ 和最新收盤比較 */
 function level(o,h,t){
   const m=String(t).match(/([\d,]+(?:\.\d+)?)\s*元/),n=o.now,p=m&&+m[1].replace(/,/g,''),was=on(o.code,h.v.date);
-  if(!p||!n||!was||p/n>4||p/n<.25)return null;
+  if(!p||!n||!was||p/n>4||p/n<.25||/成交|盤中|目前|漲停|跌停|前一日|今日|現價/.test(t))return null;
   return was<p&&n>=p?{k:'hit',t:'已站上'}:was>=p&&n<p?{k:'brk',t:'已跌破'}:{k:'',t:n<p?'還差 '+((p/n-1)*100).toFixed(1)+'%':'目前高出 '+((n/p-1)*100).toFixed(1)+'%'};
 }
 function build(){
