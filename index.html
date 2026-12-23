@@ -157,7 +157,7 @@ main>section{padding:28px 0 56px}
 @media(max-width:760px){.th{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="v-industry" hidden>
- <div class="head"><div><h2>產業觀察</h2><p class="sub">標黃線的「張震說」是他在直播中講的。漲跌是列出個股的平均，新聞和觀察重點是網站補充，不是他說的。灰色股名是網站補的同業。</p></div></div>
+ <div class="head"><div><h2>產業觀察</h2><p class="sub">標黃線的「張震說」才是他在直播中講的。灰色股名他沒提過，是一起列出來比較的同業。漲跌是列出個股的平均。</p></div></div>
  <div id="themes"></div><div id="sec" hidden><h2>證交所類股漲跌</h2><p class="sub"></p><div class="g"></div></div>
 </section>
 </main>
@@ -355,9 +355,9 @@ function industry(){
   const bar=(n,x)=>`<div class="pf"><span>${n}</span><div class="bar"><i class="${x>0?'u':''}" style="width:${Math.abs(x||0)/mx*50}%;${x>0?'left':'right'}:50%"></i></div><b class="${cls(x)}">${pct(x)}</b></div>`;
   const line=i=>`<p><b>${md(i.v.date)}</b> ${E(i.view)}</p>`;
   const card=t=>{const nw=M.news?.[t.id]||[];
-   return `<article class="th"><div><h3>${E(t.name)}</h3>${bar('近一週',t.w)}${bar('近四週',t.m)}</div><div>${t.said.length?`<div class="zs"><h4>張震說</h4>${line(t.said[0])}${t.said.length>1?`<details><summary>之前 ${t.said.length-1} 次</summary>${t.said.slice(1).map(line).join('')}</details>`:''}</div>`:`<p class="sub">${t.lv?'他沒有談過這個產業，只提過其中的個股。':'他沒有談過，是網站另外加入的。'}</p>`}<div class="mem">${t.codes.map(c=>`<button type="button" class="nm${S[c]?'':' ot'}" data-c="${E(c)}">${E(name(c))} <b class="${cls(ago(c,7))}">${pct(ago(c,7))}</b></button>`).join('')}</div><details class="ws"><summary>網站補充：觀察重點和新聞</summary><p>${E(t.why)}</p>${nw.length?'<ul class="news">'+nw.slice(0,3).map(n=>`<li><a href="${/^https:/.test(n.url)?E(n.url):'#industry'}">${E(n.title)}</a> <span class="sub">${E(n.source)} ${E(n.time.slice(5))}</span></li>`).join('')+'</ul>':''}</details></div></article>`};
+   return `<article class="th"><div><h3>${E(t.name)}</h3>${bar('近一週',t.w)}${bar('近四週',t.m)}</div><div>${t.said.length?`<div class="zs"><h4>張震說</h4>${line(t.said[0])}${t.said.length>1?`<details><summary>之前 ${t.said.length-1} 次</summary>${t.said.slice(1).map(line).join('')}</details>`:''}</div>`:`<p class="sub">${t.lv?'他沒談過這個產業，只提過下面的部分個股。':'他沒談過，是當初為了多觀察產業趨勢而加入的。'}</p>`}<div class="mem">${t.codes.map(c=>`<button type="button" class="nm${S[c]?'':' ot'}" data-c="${E(c)}">${E(name(c))} <b class="${cls(ago(c,7))}">${pct(ago(c,7))}</b></button>`).join('')}</div><details class="ws"><summary>相關新聞（不是張震說的）</summary><p class="sub">可以留意：${E(t.why)}</p>${nw.length?'<ul class="news">'+nw.slice(0,3).map(n=>`<li><a href="${/^https:/.test(n.url)?E(n.url):'#industry'}">${E(n.title)}</a> <span class="sub">${E(n.source)} ${E(n.time.slice(5))}</span></li>`).join('')+'</ul>':''}</details></div></article>`};
   const oth=[...inds.filter(i=>!used.has(i)).reduce((m,i)=>{const k=i.name.replace(/[ 業股]|金控/g,'');m.has(k)||m.set(k,i);return m},new Map()).values()];
-  $('#themes').innerHTML='<h2 class="ih">張震談過的產業</h2>'+a.filter(t=>t.lv===2).map(card).join('')+(oth.length?`<h2 class="ih">他也談到</h2><div class="zs ol">${oth.map(i=>`<p><b>${E(i.name)}</b> <span class="sub">${md(i.v.date)}</span><br>${E(i.view)}</p>`).join('')}</div>`:'')+(a.some(t=>t.lv<2)?'<h2 class="ih">網站另外整理的產業</h2>'+a.filter(t=>t.lv<2).map(card).join(''):'');
+  $('#themes').innerHTML='<h2 class="ih">張震談過的產業</h2>'+a.filter(t=>t.lv===2).map(card).join('')+(oth.length?`<h2 class="ih">他也談到</h2><div class="zs ol">${oth.map(i=>`<p><b>${E(i.name)}</b> <span class="sub">${md(i.v.date)}</span><br>${E(i.view)}</p>`).join('')}</div>`:'')+(a.some(t=>t.lv<2)?'<h2 class="ih">其他產業（張震沒談過）</h2>'+a.filter(t=>t.lv<2).map(card).join(''):'');
   $('#themes').onclick=e=>{const b=e.target.closest('.nm');if(b)say(b.dataset.c)};
   const ds=Object.keys(M.sectors||{}).sort(),d=ds.at(-1);$('#sec').hidden=!d;if(d){$('#sec .sub').textContent=md(d)+' 收盤，資料來自證券交易所';$('#sec .g').innerHTML=M.sectors[d].map(([n,x])=>`<p><span>${E(n)}</span><b class="${cls(x)}">${pct(x)}</b></p>`).join('')}
 }
