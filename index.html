@@ -6,9 +6,9 @@
 <meta name="claude:search" content="台股選股筆記網站，追蹤分析師張震每場直播提到的個股。可看個股出現時間軸、首次出現後的漲跌、附示意圖的股票教學分類，以及產業題材強弱。白底紅筆圈註風格，類似看盤筆記本或選股追蹤儀表板。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest?v=cat">
+<link rel="icon" href="icon-192.png?v=cat">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=cat">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#17191b" media="(prefers-color-scheme:dark)">
 <meta name="mobile-web-app-capable" content="yes">
@@ -80,8 +80,18 @@ main>section{padding:28px 0 56px}
 .rest a{text-decoration:none;padding:5px 0}.rest a:hover,.key a:hover{text-decoration:underline}
 @media(max-width:600px){.day{grid-template-columns:minmax(0,1fr);padding-left:20px}.day::before{left:0}.when{text-align:left;margin-bottom:8px}.when::after{right:auto;left:-25px}.when small{display:inline;margin-left:10px}.key{grid-template-columns:minmax(0,1fr) auto}.key span{grid-column:1/-1;grid-row:2}#matrix tbody th .sub{display:none}#matrix thead th:last-child{white-space:normal;width:62px}#matrix td button{width:44px}#matrix td button svg{width:42px;inset:3px 1px}#matrix th,#matrix td{padding:0 2px}}
 </style>
+<style>
+#today{border:3px solid var(--ink);padding:18px 20px;margin-bottom:36px}
+#today h2{margin-bottom:4px}#today dl{margin:12px 0 0;display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px}
+#today dt{font-weight:700;padding:9px 0;border-top:1px solid var(--line)}#today dd{margin:0;padding:4px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:0 18px}
+#today .nm{min-height:36px;line-height:28px}
+.tn{position:absolute;right:0;top:0;background:var(--mark);font-size:12px;line-height:17px;padding:0 3px;border-radius:3px;font-weight:700}
+.lv{white-space:nowrap;font-size:14px;color:var(--sub)}.lv.hit,.lv.brk{background:var(--mark);color:light-dark(#15181a,#fff);font-weight:700;padding:1px 5px}
+@media(max-width:600px){#today{padding:14px}#today dl{grid-template-columns:minmax(0,1fr)}#today dd{border:0;padding:0 0 8px}#today dt{padding:9px 0 0}}
+</style>
 <section id="v-timeline">
- <div class="head"><div><h2 id="mt">每場直播出現的股票</h2><p class="sub">紅圈代表他看好或特別標示，綠色虛線框代表他提醒保守，數字為該日收盤價。點數字看他當天怎麼說。</p></div><div class="chips" id="mf"></div></div>
+ <div id="today" hidden></div>
+ <div class="head"><div><h2 id="mt">每場直播出現的股票</h2><p class="sub">紅圈代表他看好或特別標示，綠色虛線框代表他提醒保守，黃色「轉」代表看法和上次相反，數字為該日收盤價。點數字看他當天怎麼說。</p></div><div class="chips" id="mf"></div></div>
  <div class="scroll"><table id="matrix"></table></div>
  <div class="days" id="days"></div>
 </section>
@@ -101,7 +111,7 @@ main>section{padding:28px 0 56px}
 @media(max-width:700px){.row{grid-template-columns:40px minmax(0,1fr) auto;gap:0 8px}.row .sp,.row .fi,.row .no{display:none}.more{padding-left:48px}}
 </style>
 <section id="v-stocks" hidden>
- <div class="head"><div><h2>首次出現後的漲跌</h2><p class="sub">以首次出現當日收盤價為基準，算到最新收盤，未計手續費、稅與股利。單位：新臺幣元。</p></div></div>
+ <div class="head"><div><h2>他看好後的漲跌</h2><p class="sub">從第一次看好當天的收盤價算到最新收盤；沒看好過的，改從首次出現算起。未計手續費、稅與股利。單位：新臺幣元。</p></div></div>
  <div class="tools"><input id="q" type="search" placeholder="輸入代號或名稱" aria-label="搜尋個股"><select id="sort" aria-label="排序"><option value="count">出現次數多到少</option><option value="hi">漲幅高到低</option><option value="lo">跌幅大到小</option><option value="new">最近出現</option></select><div class="chips" id="sf"></div></div>
  <ul id="list"></ul>
 </section>
@@ -137,6 +147,7 @@ main>section{padding:28px 0 56px}
 <style>
 #say{width:min(620px,calc(100vw - 24px));max-height:86vh;overflow:auto;border:3px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);padding:18px 20px 24px}
 #say::backdrop{background:rgb(0 0 0/.55)}#say p{margin:8px 0}#say ul{margin:4px 0;padding-left:1.2em}#say h3{font-size:24px}
+#say .kb{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;border-radius:4px;margin-top:8px}
 #say form{float:right}#say form button{all:unset;cursor:pointer;min-height:44px;padding:0 10px;line-height:44px;text-decoration:underline}
 </style>
 <dialog id="say" aria-label="他當天怎麼說"></dialog>
@@ -157,16 +168,37 @@ const ago=(c,n)=>{const h=cl(c);if(!h.length)return null;const e=new Date(h.at(-
 const ring=n=>{const r=[['M8 22C5 8 25 2 38 5s16 15 8 23-30 9-38 1S9 7 27 4'],['M46 9C32 0 8 4 5 17s14 19 30 17 20-20 8-27S19 2 12 9'],['M12 6C28 0 50 6 49 19S32 36 18 33 1 20 7 10s18-9 26-8']][n%3];return '<svg viewBox="0 0 54 38" aria-hidden="true"><path d="'+r[0]+'"/></svg>'};
 const chips=(el,arr,cur,fn)=>{el.innerHTML=arr.map(([k,t])=>`<button type="button" data-k="${E(k)}" aria-pressed="${k===cur}">${E(t)}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.k)}};
 
+const SIDE=['看好','保守'],since=(o,d)=>{const b=d&&on(o.code,d),n=last(o.code);return b&&n?(n/b-1)*100:null};
+/* 「984 元：季線」→ 和最新收盤比較 */
+function level(o,h,t){
+  const m=String(t).match(/([\d,]+(?:\.\d+)?)\s*元/),n=o.now,p=m&&+m[1].replace(/,/g,''),was=on(o.code,h.v.date);
+  if(!p||!n||!was||p/n>4||p/n<.25)return null;
+  return was<p&&n>=p?{k:'hit',t:'已站上'}:was>=p&&n<p?{k:'brk',t:'已跌破'}:{k:'',t:n<p?'還差 '+((p/n-1)*100).toFixed(1)+'%':'目前高出 '+((n/p-1)*100).toFixed(1)+'%'};
+}
 function build(){
   S={};
   for(const v of [...V].reverse())for(const s of v.stocks){const o=S[s.code]??={code:s.code,name:s.name,hits:[],key:0};o.hits.push({v,s});if(KEY.includes(s.stance))o.key++}
-  for(const o of Object.values(S)){o.first=o.hits[0].v.date;o.lastd=o.hits.at(-1).v.date;o.base=on(o.code,o.first);o.now=last(o.code);o.chg=o.base&&o.now?(o.now/o.base-1)*100:null}
+  for(const o of Object.values(S)){o.first=o.hits[0].v.date;o.lastd=o.hits.at(-1).v.date;o.now=last(o.code);
+    o.bull=o.hits.find(h=>h.s.stance==='看好')?.v.date;o.bear=o.hits.find(h=>h.s.stance==='保守')?.v.date;
+    o.from=o.bull||o.first;o.base=on(o.code,o.from);o.chg=since(o,o.from);
+    let p='';for(const h of o.hits){if(!SIDE.includes(h.s.stance))continue;h.turn=p&&p!==h.s.stance?p:'';h.prev=p;p=h.s.stance}}
+}
+function today(){
+  const v=V.find(x=>x.stocks.length),el=$('#today');if(!v)return;
+  const hs=v.stocks.map(s=>({o:S[s.code],h:S[s.code].hits.find(h=>h.v===v)})).filter(x=>SIDE.includes(x.h.s.stance));
+  const nm=({o,h},x='')=>`<button type="button" class="nm" data-c="${E(o.code)}" data-v="${E(h.v.id)}">${E(o.name)}${x}</button>`;
+  const g=(f)=>hs.filter(f),lv=[];
+  for(const o of Object.values(S)){const h=[...o.hits].reverse().find(h=>h.s.levels?.length);if(h)for(const t of h.s.levels){const l=level(o,h,t);if(l?.k){lv.push([{o,h},` <span class="lv ${l.k}">${l.t} ${E(t.match(/[\d,.]+\s*元/)[0])}</span>`]);break}}}
+  const rows=[['看法轉變',g(x=>x.h.turn).map(x=>nm(x,` <span class="sub">${x.h.turn}轉${x.h.s.stance}</span>`))],['新看好',g(x=>x.h.s.stance==='看好'&&!x.h.prev).map(x=>nm(x))],['持續看好',g(x=>x.h.s.stance==='看好'&&x.h.prev==='看好').map(x=>nm(x))],['新提醒保守',g(x=>x.h.s.stance==='保守'&&!x.h.prev).map(x=>nm(x))],['關鍵價位',lv.map(a=>nm(...a))]].filter(x=>x[1].length);
+  el.hidden=!rows.length;el.innerHTML=`<h2>${md(v.date)} ${wk(v.date)}重點</h2><p class="sub">和前幾場直播相比的變化。點股票名稱看他怎麼說。</p><dl>${rows.map(([t,a])=>`<dt>${t}</dt><dd>${a.join('')}</dd>`).join('')}</dl>`;
+  el.onclick=e=>{const b=e.target.closest('.nm');if(b)say(b.dataset.c,b.dataset.v)};
 }
 function matrix(){
-  chips($('#mf'),[['key','看好或標示'],['avoid','提醒保守'],['multi','出現 3 場以上']],mode,k=>{mode=k;matrix()});
+  chips($('#mf'),[['key','看好或標示'],['avoid','提醒保守'],['turn','看法轉變'],['multi','出現 3 場以上']],mode,k=>{mode=k;matrix()});
   const vs=V.slice(0,innerWidth<600?4:8).reverse();
-  const rows=Object.values(S).filter(o=>(mode==='key'?o.key:mode==='avoid'?o.hits.some(h=>h.s.stance==='保守'):o.hits.length>2)&&o.hits.some(h=>vs.includes(h.v))).sort((a,b)=>(mode==='key'?b.key-a.key:0)||b.hits.length-a.hits.length||(b.chg??-99)-(a.chg??-99)).slice(0,14);
-  $('#matrix').innerHTML='<thead><tr><th>個股</th>'+vs.map(v=>`<th>${md(v.date)}<br>${wk(v.date)}</th>`).join('')+'<th style="text-align:right">首次出現後</th></tr></thead><tbody>'+rows.map((o,i)=>`<tr><th scope="row"><button type="button" data-c="${E(o.code)}">${E(o.name)}<span class="sub">${E(o.code)}</span></button></th>`+vs.map((v,j)=>{const h=o.hits.find(h=>h.v===v);return '<td>'+(h?`<button type="button" data-c="${E(o.code)}" data-v="${E(v.id)}" aria-label="${E(o.name)} ${md(v.date)} ${E(h.s.stance)}，看重點">${KEY.includes(h.s.stance)?ring(i+j):h.s.stance==='保守'?'<i class="av"></i>':''}${px(on(o.code,v.date))}</button>`:'')+'</td>'}).join('')+`<td class="${cls(o.chg)}">${pct(o.chg)}</td></tr>`).join('')+'</tbody>';
+  const rows=Object.values(S).filter(o=>(mode==='key'?o.key:mode==='avoid'?o.bear:mode==='turn'?o.hits.some(h=>h.turn):o.hits.length>2)&&o.hits.some(h=>vs.includes(h.v))).sort((a,b)=>(mode==='key'?b.key-a.key:0)||b.hits.length-a.hits.length||(b.chg??-99)-(a.chg??-99)).slice(0,mode==='turn'?40:14);
+  const st=o=>mode==='key'?o.from:mode==='avoid'?o.bear:o.first,lab=mode==='key'?'看好後':mode==='avoid'?'提醒後':'首次出現後';
+  $('#matrix').innerHTML='<thead><tr><th>個股</th>'+vs.map(v=>`<th>${md(v.date)}<br>${wk(v.date)}</th>`).join('')+'<th style="text-align:right">'+lab+'</th></tr></thead><tbody>'+rows.map((o,i)=>`<tr><th scope="row"><button type="button" data-c="${E(o.code)}">${E(o.name)}<span class="sub">${E(o.code)}</span></button></th>`+vs.map((v,j)=>{const h=o.hits.find(h=>h.v===v);return '<td>'+(h?`<button type="button" data-c="${E(o.code)}" data-v="${E(v.id)}" aria-label="${E(o.name)} ${md(v.date)} ${E(h.s.stance)}，看重點">${KEY.includes(h.s.stance)?ring(i+j):h.s.stance==='保守'?'<i class="av"></i>':''}${px(on(o.code,v.date))??''}${h.turn?'<span class="tn">轉</span>':''}</button>`:'')+'</td>'}).join('')+`<td class="${cls(since(o,st(o)))}">${pct(since(o,st(o)))}</td></tr>`).join('')+'</tbody>';
   $('#matrix').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.v)say(b.dataset.c,b.dataset.v);else if(b){openCode=b.dataset.c;$('#q').value=openCode;sf='all';location.hash='stocks';list()}};
 }
 function days(){
@@ -177,11 +209,11 @@ function days(){
     (k.length?'<ul>'+k.map(s=>`<li class="key"><b><button type="button" class="nm" data-c="${E(s.code)}" data-v="${E(v.id)}">${KEY.includes(s.stance)?`<mark>${E(s.name)}</mark>`:E(s.name)}</button> <span class="sub">${E(s.code)}</span></b><span>${KEY.includes(s.stance)&&s.stance==='重點標示'?'':'<b>'+E(s.stance)+'</b>　'}${E(s.reason)}${s.check?'（代號待確認）':''}</span><b class="${cls(chg(s))}">${v.date===cl(s.code).at(-1)?.[0]?px(last(s.code))+' 元':pct(chg(s))}</b></li>`).join('')+'</ul>':'')+
     (r.length?'<div class="rest"><span class="sub" style="padding:7px 0">也出現</span>'+r.map(s=>`<button type="button" class="nm" data-c="${E(s.code)}" data-v="${E(v.id)}">${E(s.name)} <span class="${v.date===cl(s.code).at(-1)?.[0]?'sub':cls(chg(s))}">${v.date===cl(s.code).at(-1)?.[0]?px(last(s.code)):pct(chg(s))}</span></button>`).join('')+'</div>':'')+'</div></article>'}).join('');
 }
-const body=(v,s)=>(s.notes?.length?s.notes.map(n=>`<p>${E(n.text)}</p>`).join(''):`<p>${E(s.reason||'這場只在畫面上出現，沒有整理到他的說法。')}</p>`)+(s.levels?.length?`<h4>他提到的價位</h4><ul>${s.levels.map(l=>`<li>${E(l)}</li>`).join('')}</ul>`:'')+(s.check?'<p class="dn">代號待確認：畫面股價和官方收盤價對不上，可能是同音股名。</p>':'');
+const body=(v,s,o=S[s.code],h=o.hits.find(h=>h.s===s))=>(s.notes?.length?s.notes.map(n=>`<p>${E(n.text)}</p>`).join(''):`<p>${E(s.reason||'這場只在畫面上出現，沒有整理到他的說法。')}</p>`)+(s.levels?.length?`<h4>他提到的價位，對照最新收盤 ${px(o.now)} 元</h4><ul>${s.levels.map(l=>{const c=level(o,h,l);return `<li>${E(l)}${c?` <span class="lv ${c.k}">${c.t}</span>`:''}</li>`}).join('')}</ul>`:'')+(s.check?'<p class="dn">代號待確認：畫面股價和官方收盤價對不上，可能是同音股名。</p>':'');
 function say(c,id){
   const o=S[c],h=o?.hits.find(h=>h.v.id===id);if(!h)return;const {v,s}=h,d=$('#say');
-  d.innerHTML=`<form method="dialog"><button aria-label="關閉">關閉</button></form><h3>${E(o.name)} <span class="sub">${E(c)}</span></h3><p class="sub">${md(v.date)} ${wk(v.date)}，當日收盤 ${px(on(c,v.date))} 元，首次出現後 <b class="${cls(o.chg)}">${pct(o.chg)}</b></p><p class="big">${E(s.stance)}${s.reason?'：'+E(s.reason):''}</p>${s.notes?.length||s.levels?.length||s.check||!s.reason?body(v,s):''}`+
-   (o.hits.length>1?`<h4>其他場次</h4><div class="chips">${o.hits.filter(x=>x!==h).reverse().map(x=>`<button type="button" data-c="${E(c)}" data-v="${E(x.v.id)}">${md(x.v.date)} ${E(x.s.stance)}</button>`).join('')}</div>`:'')+`<p class="sub">整理自 ${md(v.date)} 直播，由程式自動整理，可能有誤。</p>`;
+  d.innerHTML=`<form method="dialog"><button aria-label="關閉">關閉</button></form><h3>${E(o.name)} <span class="sub">${E(c)}</span></h3><p class="sub">${md(v.date)} ${wk(v.date)}，當日收盤 ${px(on(c,v.date))} 元，${o.bull?md(o.bull)+' 看好後':'首次出現後'} <b class="${cls(o.chg)}">${pct(o.chg)}</b></p><p class="big">${E(s.stance)}${s.reason?'：'+E(s.reason):''}</p>${h.turn?`<p><span class="lv hit">看法轉變</span> 上次是${h.turn}，這次改為${s.stance}。</p>`:''}${s.notes?.length||s.levels?.length||s.check||!s.reason?body(v,s):''}`+
+   (o.hits.length>1?`<h4>其他場次</h4><div class="chips">${o.hits.filter(x=>x!==h).reverse().map(x=>`<button type="button" data-c="${E(c)}" data-v="${E(x.v.id)}">${md(x.v.date)} ${E(x.s.stance)}</button>`).join('')}</div>`:'')+`<p><a class="kb" href="https://stock-dashboard-brick.pages.dev/?stock=${encodeURIComponent(c)}" target="_blank" rel="noopener">在看盤儀表板看 ${E(o.name)}</a></p><p class="sub">整理自 ${md(v.date)} 直播，由程式自動整理，可能有誤。</p>`;
   if(!d.open)d.showModal();d.scrollTop=0;
 }
 $('#say').onclick=e=>{const b=e.target.closest('[data-v]');if(b)say(b.dataset.c,b.dataset.v);else if(e.target===$('#say'))$('#say').close()};
@@ -197,7 +229,7 @@ function list(){
   let a=Object.values(S).concat([...new Map(inT.map(o=>[o.code,o])).values()].filter(()=>q||sf==='star'));
   a=a.filter(o=>(!q||o.code.includes(q)||o.name.toLowerCase().includes(q))&&(sf==='all'||(sf==='key'?o.key:star.includes(o.code))));
   a.sort((x,y)=>so==='hi'?(y.chg??-999)-(x.chg??-999):so==='lo'?(x.chg??999)-(y.chg??999):so==='new'?(y.lastd||'').localeCompare(x.lastd||'')||y.hits.length-x.hits.length:y.hits.length-x.hits.length||y.key-x.key);
-  $('#list').innerHTML=a.map(o=>`<li><div class="row"><button type="button" class="star" data-s="${E(o.code)}" aria-pressed="${star.includes(o.code)}" aria-label="${E(o.name)}加入我的觀察"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/></svg></button><button type="button" class="open" data-o="${E(o.code)}" aria-expanded="${openCode===o.code}"><b>${E(o.name)}</b> <span class="sub">${E(o.code)}</span><small>${o.hits.length?`出現 ${o.hits.length} 場${o.key?'，重點 '+o.key+' 場':''}，最近：${E(o.hits.at(-1).s.stance)}`:'產業觀察個股'}</small></button><span class="fi">${o.first?px(o.base)+`<small>${md(o.first)} 首次</small>`:''}</span><span class="sp">${spark(o.code,o.first||'9')}</span><span class="no">${px(o.now)}<small>最新收盤</small></span><span class="big ${cls(o.chg)}">${pct(o.chg)}</span></div>`+
+  $('#list').innerHTML=a.map(o=>`<li><div class="row"><button type="button" class="star" data-s="${E(o.code)}" aria-pressed="${star.includes(o.code)}" aria-label="${E(o.name)}加入我的觀察"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/></svg></button><button type="button" class="open" data-o="${E(o.code)}" aria-expanded="${openCode===o.code}"><b>${E(o.name)}</b> <span class="sub">${E(o.code)}</span><small>${o.hits.length?`出現 ${o.hits.length} 場${o.key?'，重點 '+o.key+' 場':''}，最近：${E(o.hits.at(-1).s.stance)}${o.hits.at(-1).turn?'（由'+o.hits.at(-1).turn+'轉來）':''}`:'產業觀察個股'}</small></button><span class="fi">${o.first?px(o.base)+`<small>${md(o.from)} ${o.bull?'看好':'首次出現'}</small>`:''}</span><span class="sp">${spark(o.code,o.from||'9')}</span><span class="no">${px(o.now)}<small>最新收盤</small></span><span class="big ${cls(o.chg)}">${pct(o.chg)}</span></div>`+
    (openCode===o.code?`<div class="more">${[...o.hits].reverse().map(({v,s})=>`<div class="ent"><b>${md(v.date)}</b><div><b>${E(s.stance)}${s.reason?'：'+E(s.reason):''}</b>${s.notes?.length||s.levels?.length||s.check?body(v,s):''}<p class="sub">當日收盤 ${px(on(o.code,v.date))} 元</p></div></div>`).join('')||'<p>尚未在影片中出現。</p>'}</div>`:'')+'</li>').join('')||`<li style="padding:24px 0">${sf==='star'?'還沒有觀察個股。點個股左側的星號就會加入，清單只存在這台裝置。':'找不到符合的個股，請改用代號或較短的名稱。'}</li>`;
 }
 $('#list').onclick=e=>{const s=e.target.closest('.star'),o=e.target.closest('.open');if(s){const c=s.dataset.s;star=star.includes(c)?star.filter(x=>x!==c):[...star,c];store.set(star);list()}else if(o){openCode=openCode===o.dataset.o?'':o.dataset.o;list()}};
@@ -254,7 +286,7 @@ Promise.all(['videos','prices','themes','market'].map(f=>fetch('data/'+f+'.json'
   const up=(P.updated||'').slice(5,16).replace('-','/').replace('T',' ');$('#status').textContent=`${V.length} 場直播，股價更新 ${up}`+(ld?`，加權 ${Math.round(ld[1]).toLocaleString()}`:'');
   const s=M.status||{},w=V.filter(x=>x.source!=='ai'&&!x.gone).length;
   if(w&&s.ai){$('#notice').hidden=false;$('#notice p').textContent=s.ai==='未設定金鑰'?`目前 ${w} 場依影片畫面整理，還沒聽口述內容，紅圈不等於推薦。設定免費的 Gemini 金鑰後會自動補上。`:`還有 ${w} 場尚未完成口述整理，會在下次更新時接續。`}
-  matrix();days();list();lessons();industry();route();
+  today();matrix();days();list();lessons();industry();route();
 }).catch(e=>{$('#status').textContent='資料讀取失敗，請重新整理。若持續發生，請到 GitHub 的 Actions 頁查看更新紀錄。';console.error(e)});
 }
 </script>
