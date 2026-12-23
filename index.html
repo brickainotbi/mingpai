@@ -153,7 +153,7 @@ main>section{padding:28px 0 56px}
 </style>
 <dialog id="say" aria-label="他當天怎麼說"></dialog>
 <style>footer{background:var(--soft);padding:24px 0 40px;font-size:14px}footer p{max-width:80ch;margin-top:6px}</style>
-<footer><div class="w"><p>本站為個人學習筆記，與張震先生、信誠環球投顧無關，也非其官方網站。內容由影片整理，可能有誤，請以他本人的直播為準。</p><p>個股與題材不構成投資建議，過去漲跌不代表未來表現。股價為證券交易所與櫃買中心的每日收盤價。</p></div></footer>
+<footer><div class="w"><p>本站為個人學習筆記，與張震先生、信誠環球投顧無關，也非其官方網站。內容由影片整理，可能有誤，請以他本人的直播為準。</p><p>個股與題材不構成投資建議，過去漲跌不代表未來表現。全部筆記可以<a href="data/videos.json" download="明牌招財貓備份.json">下載備份</a>。股價為證券交易所與櫃買中心的每日收盤價。</p></div></footer>
 <script>
 {
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -202,13 +202,14 @@ function matrix(){
   $('#matrix').innerHTML='<thead><tr><th>個股</th>'+vs.map(v=>`<th>${md(v.date)}<br>${wk(v.date)}</th>`).join('')+'<th style="text-align:right">'+lab+'</th></tr></thead><tbody>'+rows.map((o,i)=>`<tr><th scope="row"><button type="button" data-c="${E(o.code)}">${E(o.name)}<span class="sub">${E(o.code)}</span></button></th>`+vs.map((v,j)=>{const h=o.hits.find(h=>h.v===v);return '<td>'+(h?`<button type="button" data-c="${E(o.code)}" data-v="${E(v.id)}" aria-label="${E(o.name)} ${md(v.date)} ${E(h.s.stance)}，看重點">${KEY.includes(h.s.stance)?ring(i+j):h.s.stance==='保守'?'<i class="av"></i>':''}${px(on(o.code,v.date))??''}${h.turn?'<span class="tn">轉</span>':''}</button>`:'')+'</td>'}).join('')+`<td class="${cls(since(o,st(o)))}">${pct(since(o,st(o)))}</td></tr>`).join('')+'</tbody>';
   $('#matrix').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.v)say(b.dataset.c,b.dataset.v);else if(b){openCode=b.dataset.c;$('#q').value=openCode;sf='all';location.hash='stocks';list()}};
 }
+let dn=12,ln=30;const more=(n,t)=>n>0?`<p class="chips" style="margin-top:20px"><button type="button" class="mr">再看更早的 ${t}（還有 ${n}）</button></p>`:'';
 function days(){
-  $('#days').innerHTML=V.map(v=>{const chg=s=>{const b=on(s.code,v.date),n=last(s.code);return b&&n?(n/b-1)*100:null};
+  $('#days').innerHTML=V.slice(0,dn).map(v=>{const chg=s=>{const b=on(s.code,v.date),n=last(s.code);return b&&n?(n/b-1)*100:null};
     const k=v.stocks.filter(s=>s.stance!=='畫面出現'),r=v.stocks.filter(s=>s.stance==='畫面出現');
     return `<article class="day"><div class="when">${md(v.date)}<small>${wk(v.date)}</small></div><div><h3>${E(v.title)}</h3><p class="sub">${v.source==='ai'?'依影片聲音與畫面自動整理，可能有誤':v.source==='screen'?'依影片畫面整理，未含口述內容':v.gone?'影片在整理前已下架':'新影片，等待整理'}</p>${(v.highlights?.length?[]:v.summary).map(p=>`<p>${E(p)}</p>`).join('')}`+
     (v.highlights?.length?`<details class="hl"${v===V[0]?' open':''}><summary>本場重點 ${v.highlights.length} 則</summary>${v.highlights.map(h=>`<div><h4>${E(h.title)}</h4><p>${E(h.text)}</p></div>`).join('')}</details>`:'')+
     (k.length?'<ul>'+k.map(s=>`<li class="key"><b><button type="button" class="nm" data-c="${E(s.code)}" data-v="${E(v.id)}">${KEY.includes(s.stance)?`<mark>${E(s.name)}</mark>`:E(s.name)}</button> <span class="sub">${E(s.code)}</span></b><span>${KEY.includes(s.stance)&&s.stance==='重點標示'?'':'<b>'+E(s.stance)+'</b>　'}${E(s.reason)}${s.check?'（代號待確認）':''}</span><b class="${cls(chg(s))}">${v.date===cl(s.code).at(-1)?.[0]?px(last(s.code))+' 元':pct(chg(s))}</b></li>`).join('')+'</ul>':'')+
-    (r.length?'<div class="rest"><span class="sub" style="padding:7px 0">也出現</span>'+r.map(s=>`<button type="button" class="nm" data-c="${E(s.code)}" data-v="${E(v.id)}">${E(s.name)} <span class="${v.date===cl(s.code).at(-1)?.[0]?'sub':cls(chg(s))}">${v.date===cl(s.code).at(-1)?.[0]?px(last(s.code)):pct(chg(s))}</span></button>`).join('')+'</div>':'')+'</div></article>'}).join('');
+    (r.length?'<div class="rest"><span class="sub" style="padding:7px 0">也出現</span>'+r.map(s=>`<button type="button" class="nm" data-c="${E(s.code)}" data-v="${E(v.id)}">${E(s.name)} <span class="${v.date===cl(s.code).at(-1)?.[0]?'sub':cls(chg(s))}">${v.date===cl(s.code).at(-1)?.[0]?px(last(s.code)):pct(chg(s))}</span></button>`).join('')+'</div>':'')+'</div></article>'}).join('')+more(V.length-dn,'直播');
 }
 const body=(v,s,o=S[s.code],h=o.hits.find(h=>h.s===s))=>(s.notes?.length?s.notes.map(n=>`<p>${E(n.text)}</p>`).join(''):`<p>${E(s.reason||'這場只在畫面上出現，沒有整理到他的說法。')}</p>`)+(s.levels?.length?`<h4>他提到的價位，對照最新收盤 ${px(o.now)} 元</h4><ul>${s.levels.map(l=>{const c=level(o,h,l);return `<li>${E(l)}${c?` <span class="lv ${c.k}">${c.t}</span>`:''}</li>`}).join('')}</ul>`:'')+(s.check?'<p class="dn">代號待確認：畫面股價和官方收盤價對不上，可能是同音股名。</p>':'');
 function say(c,id){
@@ -218,7 +219,7 @@ function say(c,id){
   if(!d.open)d.showModal();d.scrollTop=0;
 }
 $('#say').onclick=e=>{const b=e.target.closest('[data-v]');if(b)say(b.dataset.c,b.dataset.v);else if(e.target===$('#say'))$('#say').close()};
-$('#days').onclick=e=>{const b=e.target.closest('.nm');if(b)say(b.dataset.c,b.dataset.v)};
+$('#days').onclick=e=>{if(e.target.closest('.mr')){dn+=12;days();return}const b=e.target.closest('.nm');if(b)say(b.dataset.c,b.dataset.v)};
 function spark(c,from){
   const h=cl(c).slice(-60);if(h.length<2)return '';const x0=Date.parse(h[0][0]),x1=Date.parse(h.at(-1)[0]),ys=h.map(a=>a[1]),lo=Math.min(...ys),hi=Math.max(...ys),X=d=>(Date.parse(d)-x0)/(x1-x0)*126+2,Y=v=>36-(v-lo)/((hi-lo)||1)*32,f=h.find(a=>a[0]>=from);
   return `<svg class="spark" viewBox="0 0 130 40" role="img" aria-label="收盤走勢"><polyline points="${h.map(a=>X(a[0]).toFixed(1)+','+Y(a[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>${f?`<circle cx="${X(f[0])}" cy="${Y(f[1])}" r="4" fill="var(--bg)" stroke="var(--red)" stroke-width="2"/>`:''}</svg>`;
@@ -264,8 +265,10 @@ const DG={
  none:()=>K(mk([50,58,54,66,72,68,80,86]))+tx(110,138,'詳見影片')};
 function lessons(){
   const all=V.flatMap(v=>v.lessons.map(l=>({...l,v}))),cs=[...new Set(all.map(l=>l.category))];
-  chips($('#lf'),[['全部','全部 '+all.length],...cs.map(c=>[c,c+' '+all.filter(l=>l.category===c).length])],cat,k=>{cat=k;lessons()});
-  $('#cards').innerHTML=all.filter(l=>cat==='全部'||l.category===cat).map(l=>`<article class="les"><figure><svg viewBox="0 0 220 150" role="img" aria-label="${E(l.title)}示意圖">${(DG[l.diagram]||DG.none)()}</svg></figure><div><h3>${E(l.title)}</h3><p class="sub">${E(l.category)}</p><ul>${l.points.map(p=>`<li>${E(p)}</li>`).join('')}</ul><p class="sub">整理自 ${md(l.v.date)} 直播</p></div></article>`).join('')||'<p>目前沒有教學筆記，新影片整理後會出現在這裡。</p>';
+  chips($('#lf'),[['全部','全部 '+all.length],...cs.map(c=>[c,c+' '+all.filter(l=>l.category===c).length])],cat,k=>{cat=k;ln=30;lessons()});
+  const pick=all.filter(l=>cat==='全部'||l.category===cat);
+  $('#cards').onclick=e=>{if(e.target.closest('.mr')){ln+=30;lessons()}};
+  $('#cards').innerHTML=pick.slice(0,ln).map(l=>`<article class="les"><figure><svg viewBox="0 0 220 150" role="img" aria-label="${E(l.title)}示意圖">${(DG[l.diagram]||DG.none)()}</svg></figure><div><h3>${E(l.title)}</h3><p class="sub">${E(l.category)}</p><ul>${l.points.map(p=>`<li>${E(p)}</li>`).join('')}</ul><p class="sub">整理自 ${md(l.v.date)} 直播</p></div></article>`).join('')+more(pick.length-ln,'教學')||'<p>目前沒有教學筆記，新影片整理後會出現在這裡。</p>';
 }
 function industry(){
   const avg=(t,n)=>{const a=t.codes.map(c=>ago(c,n)).filter(x=>x!=null);return a.length?a.reduce((x,y)=>x+y)/a.length:null};
@@ -282,12 +285,17 @@ function route(){const h=views.includes(location.hash.slice(1))?location.hash.sl
 addEventListener('hashchange',route);
 let ww=innerWidth<600;addEventListener('resize',()=>{if(ww!==innerWidth<600){ww=!ww;matrix()}});
 Promise.all(['videos','prices','themes','market'].map(f=>fetch('data/'+f+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.json()}))).then(([v,p,t,m])=>{
-  V=v.filter(x=>x.date).sort((a,b)=>b.date.localeCompare(a.date));P=p;T=t;M=m;build();
-  const ld=(P.taiex||[]).at(-1);$('#mt').textContent=`${V.length} 場直播，${Object.keys(S).length} 檔股票`;
-  const up=(P.updated||'').slice(5,16).replace('-','/').replace('T',' ');$('#status').textContent=`${V.length} 場直播，股價更新 ${up}`+(ld?`，加權 ${Math.round(ld[1]).toLocaleString()}`:'');
+  const sort=a=>[...new Map(a.filter(x=>x.date).map(x=>[x.id,x])).values()].sort((a,b)=>b.date.localeCompare(a.date));
+  V=sort(v);P=p;T=t;M=m;build();
+  const ld=(P.taiex||[]).at(-1);
+  const status=()=>{$('#mt').textContent=`${V.length} 場直播，${Object.keys(S).length} 檔股票`;const up=(P.updated||'').slice(5,16).replace('-','/').replace('T',' ');$('#status').textContent=`${V.length} 場直播，股價更新 ${up}`+(ld?`，加權 ${Math.round(ld[1]).toLocaleString()}`:'');};status();
   const s=M.status||{},w=V.filter(x=>x.source!=='ai'&&!x.gone).length;
   if(w&&s.ai){$('#notice').hidden=false;$('#notice p').textContent=s.ai==='未設定金鑰'?`目前 ${w} 場依影片畫面整理，還沒聽口述內容，紅圈不等於推薦。設定免費的 Gemini 金鑰後會自動補上。`:`還有 ${w} 場尚未完成口述整理，會在下次更新時接續。`}
-  today();matrix();days();list();lessons();industry();route();
+  const draw=()=>{today();matrix();days();list();lessons();industry()};draw();route();
+  const old=(Date.now()-Date.parse(s.run))/36e5;if(old>30){$('#notice').hidden=false;$('#notice p').textContent=`已經 ${Math.floor(old/24)||1} 天沒有自動更新，目前顯示的是較早的資料。請到 GitHub 的 Actions 頁查看。`}
+  /* 較早的場次分月封存，首頁顯示後再補進來 */
+  const J=f=>fetch('data/'+f,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  J('archive/index.json').then(async x=>{if(!x?.files?.length)return;const a=(await Promise.all(x.files.map(J))).filter(Boolean).flat();V=sort([...V,...a]);build();draw();status()});
 }).catch(e=>{$('#status').textContent='資料讀取失敗，請重新整理。若持續發生，請到 GitHub 的 Actions 頁查看更新紀錄。';console.error(e)});
 }
 </script>
