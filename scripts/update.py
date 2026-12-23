@@ -517,7 +517,10 @@ def analyse(v, quotes, checkpoint):
         time.sleep(30)                 # 避開免費層每分鐘 token 上限
     if not parts:
         raise QuotaError("沒有任何段落完成")
+    old = [x for x in v.get("stocks", []) if not x.get("check") and x.get("stance") in STANCES] if v.get("redo") else []
     v.update(merge(parts, quotes, v["date"]))
+    have = {x["code"] for x in v["stocks"]}
+    v["stocks"] = sorted(v["stocks"] + [x for x in old if x["code"] not in have], key=lambda x: x["t"])   # 重做時不遺漏先前整理過的個股
     v.pop("parts", None)
     v.pop("redo", None)
     if v.pop("lite", None):
