@@ -658,6 +658,13 @@ def main():
                 c = dict(prices["stocks"].get(x["code"], {}).get("closes", [])).get(v["date"])
                 if c:
                     x["px"] = c
+    trusted = {c for t in themes for c in t["codes"]}
+    for v in videos:
+        trusted |= {x["code"] for x in v["stocks"] if not x.get("check")}
+    for v in videos:                       # 其他場次確認過的股票，股價看錯不算代號錯，不必標示
+        for x in v["stocks"]:
+            if x.get("check") and x["code"] in trusted:
+                x.pop("check")
     videos = archive(videos, index)
     save("videos.json", videos)
     prices["updated"] = status["run"]
