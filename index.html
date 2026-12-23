@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>明牌站</title>
+<title>明牌招財貓</title>
 <meta name="claude:search" content="台股選股筆記網站，追蹤分析師張震每場直播提到的個股。可看個股出現時間軸、首次出現後的漲跌、附示意圖的股票教學分類，以及產業題材強弱。白底紅筆圈註風格，類似看盤筆記本或選股追蹤儀表板。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#17191b" media="(prefers-color-scheme:dark)">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="明牌站">
+<meta name="apple-mobile-web-app-title" content="明牌招財貓">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 /* 紅筆圈在看盤圖上：白紙、墨黑、紅筆，螢光黃只用來標重點。台股慣例：紅漲綠跌 */
@@ -36,7 +36,8 @@ button,input,select{font:inherit;color:inherit}
 <style>
 header{border-bottom:3px solid var(--ink)}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-top:12px;padding-bottom:0}
-.top h1{font-size:28px;font-weight:900;line-height:1.2;padding-bottom:10px}
+.top h1 img{border-radius:11px;flex:none}
+.top h1{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:900;line-height:1.2;padding-bottom:10px}
 nav{display:flex;gap:4px;overflow-x:auto}
 nav a{flex:none;text-decoration:none;padding:12px 14px;font-weight:700;border-bottom:5px solid transparent}
 nav a[aria-current=page]{border-color:var(--red)}
@@ -45,7 +46,7 @@ nav a[aria-current=page]{border-color:var(--red)}
 main>section{padding:28px 0 56px}
 @media(max-width:760px){#status{margin:0;order:2;width:100%;padding:0 0 4px}nav{order:3;width:calc(100% + 40px);margin:0 -20px;padding:0 8px}.top h1{padding:0}}
 </style>
-<header><div class="w top"><h1>明牌站</h1><nav aria-label="主選單"><a href="#timeline">時間軸</a><a href="#stocks">個股追蹤</a><a href="#lessons">教學筆記</a><a href="#industry">產業觀察</a></nav><p id="status" class="sub">讀取資料中</p></div></header>
+<header><div class="w top"><h1><img src="icon-192.png?v=cat" alt="" width="40" height="40">明牌招財貓</h1><nav aria-label="主選單"><a href="#timeline">時間軸</a><a href="#stocks">個股追蹤</a><a href="#lessons">教學筆記</a><a href="#industry">產業觀察</a></nav><p id="status" class="sub">讀取資料中</p></div></header>
 <div id="notice" hidden><div class="w"><p></p></div></div>
 <main class="w">
 <style>
