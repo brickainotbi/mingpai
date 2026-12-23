@@ -31,5 +31,5 @@
 
 ## 資料來源
 
-YouTube RSS、Gemini API 免費層、Yahoo 股市、證交所與櫃買中心 OpenAPI、Google 新聞 RSS。
+YouTube RSS、Gemini API 免費層、證交所與櫃買中心收盤資料、Google 新聞 RSS。
 免費層送出的內容可能被 Google 用於改善產品，這裡只送公開影片網址。
