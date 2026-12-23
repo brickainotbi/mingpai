@@ -291,7 +291,8 @@ SCHEMA = {
         "summary": {"type": "STRING"},
         "stocks": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
             "code": {"type": "STRING"}, "name": {"type": "STRING"}, "t": {"type": "STRING"},
-            "stance": {"type": "STRING", "enum": STANCES}, "reason": {"type": "STRING"}},
+            "stance": {"type": "STRING", "enum": STANCES}, "reason": {"type": "STRING"},
+            "price": {"type": "NUMBER"}},
             "required": ["code", "name", "t", "stance", "reason"]}},
         "lessons": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
             "category": {"type": "STRING", "enum": CATEGORIES}, "title": {"type": "STRING"},
@@ -309,6 +310,8 @@ SCHEMA = {
 PROMPT = """這是台股分析師張震盤中直播的其中一段（本段從整支影片第 {a} 秒開始）。請同時聽他說的話、看畫面上的看盤軟體，用繁體中文整理成 JSON。
 規則：
 - stocks：他實際談到的台股個股。code 以畫面左上角「名稱(代號)」為準，看不清楚就不要寫。大盤、美股、ETF 不列。
+  同音股名很多（例如力智 6719 與力致 3483），一定要用畫面上的代號確認，不可只憑聲音。
+  price：畫面上該股當時的成交價；畫面沒出現就填 0。
   stance：他明確表示看好或會員布局＝看好；只說留意＝觀察；提醒風險或不宜追價＝保守；只拿來示範技術觀念＝教學舉例。分不清楚時用較保守的選項。
   reason：他的理由，用你自己的話，40 字內。
 - lessons：他教的股票觀念（均線、扣抵、背離、量能、缺口、位階、資金控管等）。title 12 字內；points 2 到 4 點，每點 40 字內，用你自己的話，不要逐字稿。
@@ -397,12 +400,13 @@ def seconds(t):
     return sum(x * 60 ** i for i, x in enumerate(reversed(n)))
 
 
-def merge(parts, quotes, length):
+def merge(parts, quotes, date):
     """合併各段結果並核對代號。"""
     byname = {}
     for c, q in quotes.items():
         byname.setdefault(q["name"].rstrip("*"), c)
     stocks, lessons, inds, dropped = {}, [], {}, []
+    closes = {**(load_day(date, "tw") or {}).get("close", {}), **(load_day(date, "two") or {}).get("close", {})}
     for a, b, r in parts:
         def at(t):
             t = seconds(t)
@@ -425,6 +429,10 @@ def merge(parts, quotes, length):
                 continue
             item = {"code": code, "name": q["name"], "t": at(s.get("t")),
                     "stance": s.get("stance") if s.get("stance") in STANCES else "觀察", "reason": clip(s.get("reason"), 60)}
+            seen, ref = num(s.get("price")) or 0, closes.get(code) or q["close"]
+            if seen and ref and abs(seen / ref - 1) > (0.13 if code in closes else 0.25):
+                item["check"] = True              # 畫面股價和官方收盤差太多，可能是同音或看錯代號
+                log("股價對不上，標記待確認：", code, q["name"], seen, ref)
             old = stocks.get(code)
             if not old:
                 stocks[code] = item
@@ -472,7 +480,7 @@ def analyse(v, quotes, checkpoint):
         time.sleep(30)                 # 避開免費層每分鐘 token 上限
     if not parts:
         raise QuotaError("沒有任何段落完成")
-    v.update(merge(parts, quotes, length))
+    v.update(merge(parts, quotes, v["date"]))
     v.pop("parts", None)
     v.pop("redo", None)
     v.update(source="ai", model=model, analysed=dt.datetime.now(TZ).isoformat(timespec="minutes"))
