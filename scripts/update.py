@@ -328,7 +328,8 @@ SCHEMA = {
             "category": {"type": "STRING", "enum": CATEGORIES}, "title": {"type": "STRING"},
             "points": {"type": "ARRAY", "items": {"type": "STRING"}}, "t": {"type": "STRING"},
             "diagram": {"type": "STRING", "enum": DIAGRAMS}, "code": {"type": "STRING"},
-            "tf": {"type": "STRING", "enum": ["60", "D", "W", "M", "none"]}},
+            "tf": {"type": "STRING", "enum": ["60", "D", "W", "M", "none"]},
+            "look": {"type": "ARRAY", "items": {"type": "STRING", "enum": ["MA", "VOL", "MACD", "KD", "GAP", "K", "CHIP"]}}},
             "required": ["category", "title", "points", "t", "diagram"]}},
         "industries": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
             "name": {"type": "STRING"}, "view": {"type": "STRING"},
@@ -351,6 +352,7 @@ PROMPT = """這是台股分析師張震盤中直播的其中一段（本段從�
 - lessons：他教的股票觀念（均線、扣抵、背離、量能、缺口、位階、資金控管等）。title 12 字內；points 3 到 5 點，每點 60 字內，寫清楚判斷方法、條件與該怎麼做，用你自己的話，不要逐字稿。只寫長期適用的方法；只適用當時的點位、族群名單、換股建議、事件時程放在 highlights 或 industries，不要放 lessons。同一個觀念只寫一則。
   code：他講這個觀念時，畫面上用來舉例的那檔股票代號（四碼，看畫面左上角）；用大盤或加權指數舉例就填 TAIEX；沒有舉例或看不清楚就填空字串，不要猜。
   tf：他講這個觀念時看的 K 線週期（聽他說的，或看畫面上選的週期）：60 分 K 填 60、日 K 填 D、週 K 填 W、月 K 填 M；不確定就填 none，不要猜。若他明說是 60 分 K 或週 K，points 也要寫出來。
+  look：他講這段時實際指著或提到線圖的哪些地方，可複選：MA 均線、VOL 成交量、MACD、KD、GAP 缺口、K K 棒型態或高低點、CHIP 法人籌碼。只填他真的有看的；提到 MACD 或 KD 時，points 要寫出他看到什麼（例如柱狀體由綠轉紅、K 值在低檔交叉）。
   diagram 選一個意思真的相符的教學案例圖，沒有相符的就填 none，不要硬選：
     ma_cross 均線糾結後散開；three_ma 依序站上季線、半年線、年線；ma_deduct 扣抵值；ma_resist 跌破季線後反彈遇壓；ma_support 回測均線守住；guard 大盤跌破 35 日線；hold 沒跌破均線就續抱；bias 乖離過大；
     divergence_low 低檔背離；divergence_high 高檔背離；volume_low 大盤量能不足；volume_high 低檔爆量；volume_top 高檔爆量；volume_pull 拉高出貨、量大不漲；gap 缺口；breakout 突破後拉回量縮；double_bottom 雙底；head_top 頭部跌破；bad_news 利空不跌；
@@ -505,7 +507,8 @@ def merge(parts, quotes, date):
                                 "points": [clip(p, 100) for p in l.get("points", [])][:5],
                                 "diagram": l.get("diagram") if l.get("diagram") in DIAGRAMS else "none",
                                 **({"code": l["code"]} if l.get("code") == "TAIEX" or l.get("code") in quotes and len(l["code"]) == 4 else {}),
-                                **({"tf": {"60": "h"}.get(l["tf"], l["tf"])} if l.get("tf") in ("60", "D", "W", "M") else {})})
+                                **({"tf": {"60": "h"}.get(l["tf"], l["tf"])} if l.get("tf") in ("60", "D", "W", "M") else {}),
+                                **({"look": sorted(set(l["look"]))} if l.get("look") else {})})
         for i in r.get("industries", []):
             n = clip(i.get("name"), 16)
             if n and n not in inds:
@@ -616,7 +619,7 @@ def update_news(market, themes):
             log("新聞", t["name"], "失敗：", e)
 
 
-def finmind_k(code, days=420):
+def finmind_k(code, days=560):
     j = json.loads(get("https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=%s&start_date=%s" % (
         code, (dt.date.today() - dt.timedelta(days=days)).isoformat()), tries=2))
     return [[r["date"], r["open"], r["max"], r["min"], r["close"], r["Trading_Volume"]] for r in j["data"] if r["close"]]

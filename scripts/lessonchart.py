@@ -38,6 +38,18 @@ TF = [("h", r"60 ?分|60 ?[Kk]|小時(線|K)"), ("W", r"[周週] ?K|[周週]線"
 WORD = {"h": "60 分 K", "D": "日 K", "W": "週 K", "M": "月 K"}
 
 
+VER = 3            # 圖的格式改版時加一，舊圖會自動重畫
+LOOK = [("MA", r"均線|月線|季線|年線|扣抵|葛蘭碧|乖離|多頭排列|35 ?日"), ("VOL", r"成交量|量能|爆量|量縮|無量|大量|巨量|放量|帶量|均量|暴量"),
+        ("MACD", r"MACD|柱狀|DIF|背離"), ("KD", r"KD|[KD] ?值|隨機指標"), ("GAP", r"缺口|跳空"),
+        ("K", r"支撐|壓力|低點|高點|頭部|頸線|打底|築底|底部|下影線|長紅|長黑|位階|破底|前高|新低|新高|轉折"), ("CHIP", r"投信|法人|外資|籌碼|大戶|官股|國安")]
+
+
+def looks(lesson, said=""):
+    """他講這段時看線圖的哪些地方：整理文字提到的，加上 Gemini 從畫面記下的 look。"""
+    text = lesson["title"] + "。" + "。".join(lesson["points"]) + said
+    return [k for k, r in LOOK if re.search(r, text) or k in (lesson.get("look") or [])]
+
+
 def timeframe(lesson, said=""):
     """他說明時看的週期：先看教學文字，再看 Gemini 從畫面記下的 tf，最後看他對這檔的說明；都沒提就是日 K。"""
     text = lesson["title"] + "。" + "。".join(lesson["points"])
@@ -83,8 +95,25 @@ def ema(a, n):
     return out
 
 
+def kd(H, L, C, n=9):
+    k = d = 50.0
+    out = []
+    for i in range(len(C)):
+        a = max(0, i - n + 1)
+        hi, lo = max(H[a:i + 1]), min(L[a:i + 1])
+        r = (C[i] - lo) / (hi - lo) * 100 if hi > lo else 50
+        k = k * 2 / 3 + r / 3
+        d = d * 2 / 3 + k / 3
+        out.append((k, d))
+    return out
+
+
 def fmt(x):
     return "{:,.0f}".format(x) if x >= 100 else "{:,.1f}".format(x).replace(".0", "")
+
+
+def fmt2(x):
+    return "{:,.0f}".format(x) if abs(x) >= 100 else "{:,.2f}".format(x)
 
 
 def MD(d):
@@ -136,7 +165,7 @@ def pick(lesson, video):
     return (key, "TAIEX", "index", "") if INDEX.search(text) else None
 
 
-def chart(key, bars, date, name, index=False, said="", tf="D"):
+def chart(key, bars, date, name, index=False, said="", tf="D", look=()):
     bars = [b for b in bars if b[0][:10] <= date and b[5] > 0]
     if tf in "WM":
         bars = group(bars, tf)
@@ -146,15 +175,18 @@ def chart(key, bars, date, name, index=False, said="", tf="D"):
     O, H, L, C, V = ([b[i] for b in bars] for i in range(1, 6))
     a = max(0, n - (119 if tf == "h" else 89))
     u = "點" if index else "元"
-    ma = {"guard": (35, 60), "squeeze": (20, 60, 120) if len(bars) > 125 else (5, 20, 60)}.get(key, (20, 60))
+    ma = tuple(k for k in ((35, 60, 124, 248) if key == "guard" else (20, 60, 124, 248)) if len(bars) > k + 20)      # 和看盤軟體相同的均線
     if tf == "h":
-        ma = (35, 200)
+        ma = (5, 35, 200)
     elif tf in "WM":
         ma = (20, 60) if len(bars) > 70 else (5, 20)
     M = {k: sma(C, k) for k in set(ma) | {20, 60}}
     vm = sma(V, 20)
-    nm = {5: "5 日線", 20: "月線", 35: "35日線", 60: "季線", 120: "半年線"} if tf == "D" else {
-        k: "%d%s" % (k, {"h": "均線", "W": "週均線", "M": "月均線"}[tf]) for k in (5, 20, 35, 60, 120, 200)}
+    e = [x - y for x, y in zip(ema(C, 12), ema(C, 26))]
+    sg = ema(e, 9)
+    kk = kd(H, L, C)
+    nm = {5: "5 日線", 20: "月線", 35: "35日線", 60: "季線", 124: "半年線", 248: "年線"} if tf == "D" else {
+        k: "%d%s" % (k, {"h": "均線", "W": "週均線", "M": "月均線"}[tf]) for k in (5, 20, 35, 60, 124, 200, 248)}
     mid, big_ = (35, 200) if tf == "h" else (20, 60) if tf == "D" else ma      # 短、長均線
     md = (lambda x: "%d/%d %d時" % (int(x[5:7]), int(x[8:10]), int(x[11:13]))) if tf == "h" else MD
     st, mk, o = [], [], {}
@@ -226,9 +258,6 @@ def chart(key, bars, date, name, index=False, said="", tf="D"):
                 "%s 已經補完。" % md(d[f]) if f else "到 %s 還沒補完。" % MD(date)), i, "d" if w == "up" else "u")
         where(20)
     elif key == "macd":
-        e = [x - y for x, y in zip(ema(C, 12), ema(C, 26))]
-        sg = ema(e, 9)
-        o["macd"] = [[round(x, 2), round(y, 2)] for x, y in zip(e, sg)][a:]
         f = next((i for i in range(n, a, -1) if (e[i] > sg[i]) != (e[i - 1] > sg[i - 1])), None)
         red = e[n] > sg[n]
         if f:
@@ -236,9 +265,6 @@ def chart(key, bars, date, name, index=False, said="", tf="D"):
         add("到 %s，柱狀體是%s的，%s。" % (md(d[n]), "紅" if red else "綠", "短線力道轉強" if red else "但綠柱已經縮短，快要轉紅" if e[n] - sg[n] > e[n - 1] - sg[n - 1] else "還沒轉強，要等轉紅"), n, "m", -8)
         where(20)
     elif key == "div":
-        e = [x - y for x, y in zip(ema(C, 12), ema(C, 26))]
-        sg = ema(e, 9)
-        o["macd"] = [[round(x, 2), round(y, 2)] for x, y in zip(e, sg)][a:]
         lows = [i for i in range(a + 3, n + 1) if L[i] == min(L[max(a, i - 4):i + 5])]
         pair = next(((x, y) for y in reversed(lows) for x in reversed(lows) if 5 <= y - x <= 60 and L[y] < L[x] and L[y] == min(L[x:y + 1])), None)
         if not pair:
@@ -261,7 +287,7 @@ def chart(key, bars, date, name, index=False, said="", tf="D"):
                 return None
         if key == "volume" or not s:
             r = [i for i in range(n - 9, n + 1) if V[i] < vm[i]]
-            add("最近 10 個交易日，有 %d 天的量低於黃線（近 20 天平均量）。%s" % (len(r), "量能不足。" if len(r) >= 6 else "量能還可以。"), n - 5, "v")
+            add("最近 10 個交易日，有 %d 天的量低於白線（近 20 天平均量）。%s" % (len(r), "量能不足。" if len(r) >= 6 else "量能還可以。"), n - 5, "v")
         if s:
             r, i = s
             o["hot"] = [i - a]
@@ -299,8 +325,9 @@ def chart(key, bars, date, name, index=False, said="", tf="D"):
         add("最低 %s %s（%s），%s。" % (fmt(L[i]), u, md(d[i]), "剛在破底，還沒打底" if n - i <= 3 else "之後 %d 個交易日沒有再破底" % (n - i)), i, "d")
         where(60, -6)
     else:
-        ma_ = [k for k in ma if M[k][n] is not None]
-        for c, k in sorted((cross(k), k) for k in ma_[::-1][:2] if cross(k)):
+        pair_ = (35, 200) if tf == "h" else ma[:3] if key == "squeeze" else ma[:2]
+        ma_ = [k for k in pair_ if M[k][n] is not None]
+        for c, k in sorted((cross(k), k) for k in ma_[::-1][:3] if cross(k)):
             if c:
                 add("%s %s%s（收 %s %s）。" % (md(d[c[0]]), "站上" if c[1] else "跌破", nm[k], fmt(C[c[0]]), u), c[0], "d" if c[1] else "u")
         where(35 if key == "guard" and tf in "Dh" else 60, 6)
@@ -315,12 +342,23 @@ def chart(key, bars, date, name, index=False, said="", tf="D"):
         if lo * .93 <= x <= hi * 1.07 and all(abs(x / y - 1) > .04 for y in seen) and len(seen) < 2:
             seen.append(x)
             o.setdefault("ln", []).append([x, "他提到 " + fmt(x), "#ffffff", 0])
+    if "MACD" in look and key not in ("macd", "div"):
+        f = next((i for i in range(n, a, -1) if (e[i] > sg[i]) != (e[i - 1] > sg[i - 1])), None)
+        add("MACD 柱狀體是%s的%s，DIF %s、MACD %s。" % ("紅" if e[n] > sg[n] else "綠", "，%s 開始" % md(d[f]) if f else "", fmt2(e[n]), fmt2(sg[n])), n, "m", -8)
+    if "KD" in look or key == "div":
+        x, y = kk[n]
+        f = next((i for i in range(n, a, -1) if (kk[i][0] > kk[i][1]) != (kk[i - 1][0] > kk[i - 1][1])), None)
+        add("KD：K %.0f、D %.0f，%s%s。" % (x, y, "在高檔，留意過熱" if x > 80 else "在低檔，跌深" if x < 20 else "在中間區", "，%s %s交叉" % (md(d[f]), "黃金" if x > y else "死亡") if f else ""), n, "k", -8)
+    if "VOL" in look and key not in ("vtop", "vlow", "volume") and not any("成交量是" in t for t in st):
+        volume_now()
     if tf != "D":                                               # 說明裡的「天」改成「根」
         for x, y in (("近 20 天平均", "近 20 根平均"), ("個交易日", "根 K 棒"), ("60 天", "60 根"), (" 天的量", " 根的量"), ("那天", "那根"), ("當天低點", "那根低點"), ("季線", nm.get(60 if key == "deduct" else big_, "均線"))):
             st = [t.replace(x, y) for t in st]
     o["nm"] = {str(k): nm.get(k, "近 60 根平均成本") for k in ma} if tf != "D" else {}
     w = slice(a, n + 1)
-    o.update(tf=tf, key=key, name=name, ix=int(index), b=[[b[0]] + [round(x, 2) for x in b[1:5]] + [int(b[5])] for b in bars[w]],
+    v5, v10 = sma(V, 5), sma(V, 10)
+    o.update(ver=VER, look=list(look), macd=[[round(x, 2), round(y, 2)] for x, y in zip(e, sg)][a:], kd=[[round(x, 1), round(y, 1)] for x, y in kk][a:],
+             v5=[int(x or 0) or None for x in v5[w]], v10=[int(x or 0) or None for x in v10[w]], tf=tf, key=key, name=name, ix=int(index), b=[[b[0]] + [round(x, 2) for x in b[1:5]] + [int(b[5])] for b in bars[w]],
              ma={str(k): M[k][w] for k in ma}, vma=[round(x) if x else None for x in vm[w]], steps=st, mk=mk, end=d[n][:10])
     return o
 
@@ -382,8 +420,8 @@ def update(videos, data, names, fetch, log, limit=40, get=None):
         gap = next((i for i in range(len(ds), 0, -1) if ds[i - 1] not in db), 0)      # 只用連續不缺日的部分
         return [b for x in ds[gap:] if x in ok for b in db[x]]
 
-    def bars(code, date, days=420):
-        if days > 420 and (code, days) not in cache:
+    def bars(code, date, days=560):
+        if days > 560 and (code, days) not in cache:
             cache[code, days] = True
             try:
                 b = [x for x in fetch(code, days) if x[5] > 0]
@@ -429,14 +467,14 @@ def update(videos, data, names, fetch, log, limit=40, get=None):
                     continue
                 key, code, src, said = p
                 x = old.get(l["title"])
-                want = timeframe(l, said)
+                want, look = timeframe(l, said), looks(l, said)
                 tf = "D" if want == "h" and (code != "TAIEX" or not get) else want
-                if not (x and x.get("want", "D") == want and (x.get("tf", "D") == tf) and x.get("code") == code and x["key"] == key and x.get("said") == said and (x["end"] >= v["date"] or not fresh)):
+                if not (x and x.get("ver") == VER and x.get("look") == look and x.get("want", "D") == want and (x.get("tf", "D") == tf) and x.get("code") == code and x["key"] == key and x.get("said") == said and (x["end"] >= v["date"] or not fresh)):
                     title = "加權指數" if code == "TAIEX" else "%s %s" % (names.get(code, code).strip("*"), code)
                     x = None
                     for t in dict.fromkeys((tf, "D")):                   # 該週期資料不足時退回日 K，網頁會註明
-                        q = hours(v["date"]) if t == "h" else bars(code, v["date"], {"W": 1000, "M": 2700}.get(t, 420))
-                        x = chart(key if t != "D" or key != "macd" else "ma", q, v["date"], title, code == "TAIEX", said, t)
+                        q = hours(v["date"]) if t == "h" else bars(code, v["date"], {"W": 1000, "M": 2700}.get(t, 560))
+                        x = chart(key if t != "D" or key != "macd" else "ma", q, v["date"], title, code == "TAIEX", said, t, look)
                         if x:
                             x["want"] = want
                             break
