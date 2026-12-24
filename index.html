@@ -502,17 +502,25 @@ function ident(texts){const X=texts.filter(Boolean);
   const pool=[...new Set([...ls(WK),...star])].map(find).filter(Boolean),score=(s,n)=>{const a=s.name.replace(/-KY$/i,'');let c=0,p=0;for(const ch of new Set(n))if(a.includes(ch))c++;for(let i=0;i<Math.min(a.length,n.length);i++)if(a[i]===n[i])p++;return{c,v:c*10+p*3-Math.abs(a.length-n.length)*4}};
   let best=null;for(const P of [pool,INFO])for(const s of P)for(const n of nms){const r=score(s,n);if(r.c>=Math.max(1,Math.ceil(n.length/2))&&(!best||r.v>best.v+(P===pool?0:4)))best={s,v:r.v}}
   return best?{s:best.s,sure:false}:null}
-async function run(files){const msg=t=>{$('#st-imsg').textContent=t},raw=[];rows=[];out();
-  try{const w=await worker(msg);let k=0;for(const f of files){k++;const pre=files.length>1?`第 ${k}/${files.length} 張：`:'',im=await load(f);
-    msg(pre+'辨識中（1/3）');await w.setParameters({tessedit_pageseg_mode:'3'});const a=await w.recognize(prep(im,1,false));
-    msg(pre+'辨識中（2/3）');await w.setParameters({tessedit_pageseg_mode:'6'});const b=await w.recognize(prep(im,2,true));
-    const rs=merge(lines(a.data.lines,1),lines(b.data.lines,2));if(!rs.length)continue;
-    const kxs=rs.map(r=>r.kx).filter(v=>v>20).sort((a,b)=>a-b),kx=kxs.length?kxs[kxs.length>>1]:0,gaps=rs.slice(1).map((r,i)=>r.cy-rs[i].cy).sort((a,b)=>a-b),rowH=gaps.length?gaps[gaps.length>>1]:rs[0].h*3;let left=[];
-    if(kx>30){msg(pre+'辨識中（3/3）');const y0=Math.max(0,rs[0].cy-rowH),y1=Math.min(im.naturalHeight,rs.at(-1).cy+rowH),cr={x:0,y:Math.round(y0),w:Math.round(kx-4),h:Math.round(y1-y0)},c=await w.recognize(prep(im,2,true,cr));left=c.data.lines.map(l=>({t:l.text.replace(/\s+/g,''),cy:cr.y+(l.bbox.y0+l.bbox.y1)/4}))}
-    for(const r of rs)raw.push([...left.filter(x=>Math.abs(x.cy-r.cy)<rowH*.5).map(x=>x.t),...r.heads]);URL.revokeObjectURL(im.src)}
+/* 直接找股票代號：代號附近的字要和股名對得上才算確定；左欄單獨出現的代號列為待確認 */
+function codes(L,left){const o=[];for(const l of L)for(const m of l.t.matchAll(/(?:^|[^\d,.\-])(\d{4}[A-Z]?|00\d{2,4}[A-Z]?)(?![\d,.\-])/g)){const s=find(m[1]);if(!s)continue;const n=s.name.replace(/-KY$|\*$/i,''),near=L.filter(x=>Math.abs(x.cy-l.cy)<l.h*2.4).map(x=>x.t).join(''),c=[...new Set(n)].filter(ch=>near.includes(ch)).length,ok=c>=Math.max(1,Math.ceil(n.length/2));if(ok||left)o.push({s,cy:l.cy,ok})}return o}
+async function run(files){const msg=t=>{$('#st-imsg').textContent=t},M=new Map(),small=[],dim=[];rows=[];out();
+  const add=(s,sure,raw)=>{const k=s?s.id:'?'+raw,o=M.get(k);if(!o)M.set(k,{id:s?.id||'',name:s?.name||'',sure:!!s&&sure,raw,on:!!s});else if(sure)o.sure=true};
+  try{const w=await worker(msg);let k=0;for(const f of files){k++;const pre=files.length>1?`第 ${k}/${files.length} 張：`:'',im=await load(f),IW=im.naturalWidth,IH=im.naturalHeight;if(IW<500)small.push(`${IW}×${IH}`);dim.push(`${IW}×${IH}`);
+    const z1=Math.min(4,Math.max(1,1080/IW)),z2=Math.min(5,Math.max(1.5,Math.min(2160/IW,Math.sqrt(1.4e7/(IW*IH))))),pick=(L,z,dy=0)=>L.map(l=>({t:cjk(l.text).replace(/\s+(?=[\u4e00-\u9fff])/g,''),cy:dy+(l.bbox.y0+l.bbox.y1)/2/z,h:(l.bbox.y1-l.bbox.y0)/z}));
+    msg(pre+'辨識中（1/4）');await w.setParameters({tessedit_pageseg_mode:'3',tessedit_char_whitelist:''});const a=await w.recognize(prep(im,z1,false));
+    msg(pre+'辨識中（2/4）');await w.setParameters({tessedit_pageseg_mode:'6'});const b=await w.recognize(prep(im,z2,true));
+    const rs=merge(lines(a.data.lines,z1),lines(b.data.lines,z2)),kxs=rs.map(r=>r.kx).filter(v=>v>20).sort((a,b)=>a-b),kx=kxs.length>1?kxs[kxs.length>>1]:0,gaps=rs.slice(1).map((r,i)=>r.cy-rs[i].cy).sort((a,b)=>a-b),rowH=gaps.length?gaps[gaps.length>>1]:(rs[0]?.h||20)*3;
+    const cw=Math.round(kx>IW*.08?kx-4:IW*.24),y0=rs.length>2?Math.max(0,Math.round(rs[0].cy-rowH*1.5)):0,y1=rs.length>2?Math.min(IH,Math.round(rs.at(-1).cy+rowH*2.5)):IH,cr={x:0,y:y0,w:cw,h:y1-y0},z3=Math.min(6,Math.max(2,Math.min(620/cw,Math.sqrt(1e7/(cw*(y1-y0))))));
+    msg(pre+'辨識中（3/4）');const c=await w.recognize(prep(im,z3,true,cr));msg(pre+'辨識中（4/4）');const d=await w.recognize(prep(im,z3,false,cr));
+    const left=pick(c.data.lines,z3,y0),left2=pick(d.data.lines,z3,y0),hit=[...codes([...pick(a.data.lines,z1),...left],false),...codes([...pick(b.data.lines,z2),...left2],false),...(rs.length>2?[...codes(left,true),...codes(left2,true)]:[])];
+    const all=[...hit.map(h=>({cy:h.cy,s:h.s,ok:h.ok}))];
+    for(const r of rs){const near=[...left,...left2].filter(x=>Math.abs(x.cy-r.cy)<rowH*.5).map(x=>x.t.replace(/\s+/g,'')),same=all.filter(h=>Math.abs(h.cy-r.cy)<rowH*.5);if(same.some(h=>h.ok))continue;const T=[...near,...r.heads],g=ident(T);if(g)all.push({cy:r.cy,s:g.s,ok:g.sure});else if(!same.length){const raw=(T.find(t=>/[\u4e00-\u9fff]{2}/.test(t))||'').slice(0,12);if(raw)all.push({cy:r.cy,raw})}}
+    /* 同一列只留一檔：對得上名稱的優先 */
+    all.sort((p,q)=>p.cy-q.cy);for(const h of all){if(h.s&&!h.ok&&all.some(x=>x!==h&&x.ok&&Math.abs(x.cy-h.cy)<rowH*.6))continue;add(h.s,!!h.ok,h.raw)}URL.revokeObjectURL(im.src)}
   }catch(e){msg('辨識失敗：'+(e?.message||e));return}
-  const M=new Map();for(const x of raw){const g=ident(x),key=g?g.s.id:'?'+x.join('|'),o=M.get(key);if(!o)M.set(key,{id:g?.s.id||'',name:g?.s.name||'',sure:!!g?.sure,raw:(x.find(t=>/[\u4e00-\u9fff]/.test(t))||x[0]||'').slice(0,12),on:!!g});else if(g?.sure)o.sure=true}
-  rows=[...M.values()];msg(rows.length?`辨識出 ${rows.length} 檔，請核對後按「匯入」。少了的可以在「批次加入」補上。`:'沒有辨識到持股資料，請確認截圖是庫存清單畫面（要看得到「現股」或「出借」等字）。');out()}
+  rows=[...M.values()];const n=rows.filter(r=>r.id).length,tip=small.length?`這張圖只有 ${small[0]}，太小了容易漏，請改用原始截圖（用 LINE 傳要選「原圖」，或先點開大圖再下載）。`:n<3?`（圖片大小 ${dim.join('、')}）`:'';
+  msg((rows.length?`辨識出 ${n} 檔，請核對後按「匯入」。少了的可以在「批次加入」補上。`:'沒有辨識到股票，請確認截圖是庫存清單，而且看得到股票名稱或代號。')+tip);out()}
 function out(){$('#st-out').innerHTML=rows.length?`<ul>${rows.map((r,i)=>`<li><input type="checkbox" data-ic="${i}" aria-label="匯入這檔"${r.on?' checked':''}${r.id?'':' disabled'}><span><input type="text" data-in="${i}" aria-label="股票代號或名稱" value="${E(r.id?r.id+' '+r.name:r.raw)}">${r.id?(r.sure?'':'<small>名稱不確定，請確認</small>'):'<small>找不到這檔，請輸入代號</small>'}</span></li>`).join('')}</ul><p class="act"><select id="st-to" aria-label="加入哪個清單"><option value="wl"${T==='wl'?' selected':''}>加入自選</option><option value="star"${T==='star'?' selected':''}>加入觀察</option></select><button type="button" class="kb" id="st-do">匯入勾選的 ${rows.filter(r=>r.on&&r.id).length} 檔</button></p>`:''}
 $('#st-out').onchange=e=>{const d=e.target.dataset;if(d.ic!=null)rows[+d.ic].on=e.target.checked;else if(d.in!=null){const r=rows[+d.in],v=e.target.value.trim(),s=resolve(v.split(/\s+/)[0])||resolve(v);if(s)Object.assign(r,{id:s.id,name:s.name,sure:true,on:true});else Object.assign(r,{id:'',on:false,raw:v})}else{if(e.target.id==='st-to')T=e.target.value,draw();return}out()};
 $('#gear').onclick=async()=>{draw();R.showModal();R.scrollTop=0;if(!history.state?.say)history.pushState({say:1},'');
