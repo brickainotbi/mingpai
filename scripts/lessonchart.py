@@ -420,7 +420,7 @@ def index_hours(data, get, days, log, budget=45):
     return db
 
 
-def update(videos, data, names, fetch, log, limit=40, get=None):
+def update(videos, data, names, fetch, log, limit=40, get=None, hfetch=None):
     """fetch(code) 回傳日 K；data 是資料夾。已完成且資料到當天的不重做。"""
     cache = {}
 
@@ -433,6 +433,19 @@ def update(videos, data, names, fetch, log, limit=40, get=None):
         ok = [x for x in ds if x in db]
         gap = next((i for i in range(len(ds), 0, -1) if ds[i - 1] not in db), 0)      # 只用連續不缺日的部分
         return [b for x in ds[gap:] if x in ok for b in db[x]]
+
+    def stock_hours(code):
+        """個股 60 分 K；同一檔一次執行只抓一次，連續失敗三檔就不再試"""
+        if (code, "h") not in cache:
+            cache[code, "h"] = []
+            if cache.get("hfails", 0) < 3:
+                try:
+                    cache[code, "h"] = hfetch(code)
+                    log("教學線圖", code, "60 分 K", len(cache[code, "h"]), "根")
+                except Exception as e:
+                    cache["hfails"] = cache.get("hfails", 0) + 1
+                    log("教學線圖", code, "60 分 K 讀取失敗：", type(e).__name__, getattr(e, "code", ""))      # 不印網址
+        return cache[code, "h"]
 
     def bars(code, date, days=560):
         if days > 560 and (code, days) not in cache:
@@ -482,16 +495,19 @@ def update(videos, data, names, fetch, log, limit=40, get=None):
                 key, code, src, said = p
                 x = old.get(l["title"])
                 want, look = timeframe(l, said), looks(l, said)
-                tf = "D" if want == "h" and (code != "TAIEX" or not get) else want
+                tf = "D" if want == "h" and not (get if code == "TAIEX" else hfetch) else want
                 if not (x and x.get("ver") == VER and x.get("look") == look and x.get("want", "D") == want and (x.get("tf", "D") == tf) and x.get("code") == code and x["key"] == key and x.get("said") == said and (x["end"] >= v["date"] or not fresh)):
                     title = "加權指數" if code == "TAIEX" else "%s %s" % (names.get(code, code).strip("*"), code)
                     x = None
-                    for t in dict.fromkeys((tf, "D")):                   # 該週期資料不足時退回日 K，網頁會註明
-                        q = hours(v["date"]) if t == "h" else bars(code, v["date"], {"W": 1000, "M": 2700}.get(t, 560))
-                        x = chart(key if t != "D" or key != "macd" else "ma", q, v["date"], title, code == "TAIEX", said, t, look)
+                    for t, kk_ in dict.fromkeys(((tf, key), (tf, "ma"), ("D", key))):                   # 該週期資料不足時退回日 K，網頁會註明
+                        q = (hours(v["date"]) if code == "TAIEX" else stock_hours(code)) if t == "h" else bars(code, v["date"], {"W": 1000, "M": 2700}.get(t, 560))
+                        x = chart(kk_ if t != "D" or key != "macd" else "ma", q, v["date"], title, code == "TAIEX", said, t, look)
                         if x:
-                            x["want"] = want
+                            x["want"], x["key"] = want, key
                             break
+                    q = old.get(l["title"])                       # 這次抓不到 60 分 K 時，保留先前畫好的
+                    if tf != "D" and (not x or x["tf"] == "D") and q and q.get("tf") == tf and q.get("code") == code and q.get("ver") == VER:
+                        x = q
                 if x:
                     x.update(code=code, src=src, said=said)
                     new[l["title"]] = x

@@ -619,6 +619,35 @@ def update_news(market, themes):
             log("新聞", t["name"], "失敗：", e)
 
 
+PROXY = os.environ.get("STOCK_PROXY", "").strip()      # 抓個股 60 分 K 用，網址放在 GitHub Secret，不寫進程式也不印出
+
+
+def stock_h60(code, market=""):
+    """個股 60 分 K（近六個月）。13:30 收盤那一筆併入 13 點；今天還沒收盤就不收今天。"""
+    now = dt.datetime.now(TZ)
+    for suf in ((".TWO", ".TW") if market == "TWO" else (".TW", ".TWO")):
+        u = "https://query1.finance.yahoo.com/v8/finance/chart/%s%s?interval=60m&range=6mo&includePrePost=false" % (code, suf)
+        x = ((json.loads(get(PROXY + urllib.parse.quote(u, safe=""), tries=2)).get("chart") or {}).get("result") or [None])[0]
+        if not x or not x.get("timestamp"):
+            continue
+        q, out = x["indicators"]["quote"][0], []
+        for t, o, h, l, c, v in zip(x["timestamp"], q["open"], q["high"], q["low"], q["close"], q["volume"]):
+            if None in (o, h, l, c):
+                continue
+            d = dt.datetime.fromtimestamp(t, TZ)
+            if d.date() == now.date() and now.strftime("%H%M") < "1400":
+                continue
+            k = d.strftime("%Y-%m-%d %H:00")
+            if out and out[-1][0] == k:
+                b = out[-1]
+                b[2], b[3], b[4], b[5] = max(b[2], h), min(b[3], l), c, b[5] + int(v or 0)
+            else:
+                out.append([k, o, h, l, c, max(int(v or 0), 1)])
+        if out:
+            return [[b[0]] + [round(y, 2) for y in b[1:5]] + [b[5]] for b in out]
+    raise ValueError("無資料")
+
+
 def finmind_k(code, days=560):
     j = json.loads(get("https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=%s&start_date=%s" % (
         code, (dt.date.today() - dt.timedelta(days=days)).isoformat()), tries=2))
@@ -726,7 +755,11 @@ def main():
 
     try:                                   # 教學配當日線圖；失敗不影響其他資料，下次再補
         import lessonchart
-        lessonchart.update(videos, DATA, load("names.json", {}), finmind_k, log, get=get)
+        lessonchart.update(videos, DATA, load("names.json", {}), finmind_k, log, get=get,
+                           hfetch=(lambda c: stock_h60(c, prices["stocks"].get(c, {}).get("market", ""))) if PROXY else None)
+        if PROXY and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":      # 手動執行時順便測試個股 60 分 K
+            b = stock_h60("5289", "TWO")
+            log("個股 60 分 K 測試：", len(b), "根，", b[0][0], "到", b[-1][0], b[-1][4])
     except Exception as e:
         log("教學線圖失敗：", repr(e))
     update_industry(codes)
