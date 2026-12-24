@@ -3,7 +3,7 @@
  "short_name": "明牌招財貓",
  "description": "張震直播個股時間軸、教學筆記與產業觀察",
  "lang": "zh-Hant",
- "id": "./",
+ "id": "/mingpai/",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
