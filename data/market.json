@@ -1,6 +1,6 @@
 {
  "status": {
-  "run": "2026-12-24T22:27+08:00",
+  "run": "2026-12-24T23:26+08:00",
   "ai": "正常"
  },
  "sectors": {
@@ -4484,12 +4484,6 @@
  "news": {
   "memory": [
    {
-    "title": "記憶體循環見頂了嗎？美光毛利率卡在87%，南亞科、華邦電2027 關鍵時程一次看｜產業熱話｜豐雲學堂2026 年 12 月",
-    "url": "https://news.google.com/rss/articles/CBMimwRBVV95cUxOOUp2ODVRZ3lWd2RfbnktZmk2dFk2R210ejh2OXg5STRNYWs5VXFfazlsSjRaTktXamU3VTZKM3FTUnVZTC1scXg4dDF2STBCRG9HZXFMRVlfcTd2cEkyZFV5dk5zTG5VSTlNS040Z1NBczh6cDh5WFRiSnhRNVVRZG9fZTlqUUw1NC1vcUpkc05tMEd3WENkZUozalMtM0hfeUV5ZGw2eHdiRzFKWVRxQjBZUzE3RDlKVHpfUmVvQUdzakItRmdkeDZmRnk1VlJ5TlR6My15WUZUaXpJZjVPbERpN3JRcXY4NlVLaDdFOFJ1eEJzejY4OGUxYXAtVU9Ob19NOXZ0UkVIUFZSQmFobGZnRDJtUFZZZENhT2JNRWF0SFVTQ3JMT1ZuM1lPcDJ0b1Y0ZmRlSkl5WnpEOWRTZ0dQYmhzOFAxSGxDM09aNjc4ZXl0ZFBvV3J1cm41Ql92cVBIVHQ2RzliN2xLbDBXc0JLU1NjRVV4V0JQeTdBNjQzbGgwY2hnLTdUUFVMYVYtc3FlcTA5czJsNnV5ZDNiclBza0RxdGlOQUU0S0g4ZzN5NzhDQldMd0pWS3gzTnNoVkplMnhjNUgySUFJREkyU1g1alZWVW1HRWlXUl8tVG1OakJ1eFFlYVpjNHFvX2RGS2dNcWNMOF9ORWRsNWkwWm1VRXEwM0NlZFEzV19rVHVGbEh6bDJpNW4xbw?oc=5",
-    "source": "永豐金證券",
-    "time": "2026-12-24 22:04"
-   },
-   {
     "title": "傳中國半導體龍頭砍記憶體長約！陸行之示警韓廠危機市場憂DRAM報價「這時」反轉下跌| 蕭宥宸 | 新聞",
     "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBZT1gwSjBFcERwek1tcG5ERU5rRXhwSnNSb2Q5bkV2aHBocmFsUzBldlVtNnVnREFGRVRHdXZYWkVsbDRCbTFiN19RU29sdw?oc=5",
     "source": "風傳媒",
@@ -4506,6 +4500,12 @@
     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE0zZHFzSkE4U0N5NFhPeWhIXzdyQnc1dDJIOGpkQ2NRNGZOSURtUksxYmJFVVNVenFNdnl2cDh6Y1ctWFk5SzBYb292OWNVWTQ?oc=5",
     "source": "TVBS新聞",
     "time": "2026-12-24 15:24"
+   },
+   {
+    "title": "全球DRAM供需前景現分歧 市調機構預估明年轉向供過於求3%",
+    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAxaGplUi1qZEJDeHpfeEs2OHZDdEsyUUMxMHRiQl92X3hLVlR5NmdfenB2dFdORnQ3U0RSUFdQZEJGTGtHTF9iZVFDWTNNUXNzUHc?oc=5",
+    "source": "蕃新聞",
+    "time": "2026-12-24 15:20"
    }
   ],
   "machine": [
@@ -4655,9 +4655,9 @@
   "facility": [
    {
     "title": "貿協示警 AI 投資三大風險 工程三雄手握1,691億現金最強",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBNcE9QTE5ieGVKc3NVSHFHcGVBQy1RWUNGR0pMZkNJRVZGLVQxeUNaWl9zQ0tsWHRiSlZ5d1BXM1JpUC1JYlJ5MlZneTVLeUlERGg5UTRR0gFWQVVfeXFMUE1wT1BMTmJ4ZUpzc1VIcUdwZUFDLVFZQ0ZHSkxmQ0lFVkYtVDF5Q1paX3NDS2xYdGJKVnl3UFczUmlQLUliUnkyVmd5NUt5SUREaDlRNFE?oc=5",
-    "source": "udn",
-    "time": "2026-12-23 23:35"
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBsNE05TFBtdTRNcWREVVJIa2NRNDU2WGotaHNNVmYzU051aXdLV2pNR0g1NURyYVRaakFHZzd6NGVHcmJoMG41OTNOVE1YZ0lfcGUtNFBWeEZJd9IBX0FVX3lxTE5RclFNekZXTEM0c3NxeHYtakVRd0Z6RG1zRUVlSGVQeTgyZEg3VWFuZUtmaDI2TVdCSDc3TXRJd2tOX2tJUWxpQ0pMMV9iNDlDVjFsVGF4OXRScU8yaDhB?oc=5",
+    "source": "經濟日報",
+    "time": "2026-12-23 11:00"
    },
    {
     "title": "德州晶圓廠大戰 台鏈搶建廠商機",
@@ -4693,12 +4693,6 @@
    }
   ],
   "passive": [
-   {
-    "title": "禾伸堂（3026）輝達帶動MLCC需求－熱門話題｜股市爆料同學會",
-    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE81SXVIa0h0TEFuUWtDNVJZY0Fxd015cW01TDd4a21TZzRjYUFYRnRYb2lSd2ZqNlBibDlrd2dlUzZjUWlHRi1NejR4bGZYLTNabzVVNmZlUlMxRjVsYVFmNl9LUFMzZVIybjBlTnhkcw?oc=5",
-    "source": "CMoney",
-    "time": "2026-12-23 02:30"
-   },
    {
     "title": "被動元件漲停變開板秀！禾伸堂領衝、國巨*續跌",
     "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE56bHJPcFVuQmlGbmphTFpyWHE3VUNlQWNVRWgweERWUHdLM1FtV2p0SXVWODRuVE4yZ0c0QnYxNE9TZUt2anZuUEdlMFc?oc=5",
