@@ -23,6 +23,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          STOCK_PROXY: ${{ secrets.STOCK_PROXY }}
       - name: 檢查並儲存
         if: always()
         run: |
