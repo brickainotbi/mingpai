@@ -1,6 +1,6 @@
 {
  "status": {
-  "run": "2026-12-24T14:15+08:00",
+  "run": "2026-12-24T14:56+08:00",
   "ai": "正常"
  },
  "sectors": {
@@ -4484,6 +4484,12 @@
  "news": {
   "memory": [
    {
+    "title": "華東法說會／看好明年營運更旺 DRAM 封測委外需求升溫、爭取調漲報價",
+    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBzdFYySjJsUmNTVTVfRVIxUkpoMGZTU294cFd1aHBMOFFCeGlhMTZnQmNOblBXZjFXdWZTRmR0YkdNdDMxcmtwamxiNHl6T21X0gFWQVVfeXFMT0Z6ZGhZenJCSXZRVkFwVGhoUV9qbGhYSkVzSk83WUNoeTlaSHZFTjhFUWR4Tk9Pc0hTNkxheEtiODhWSE45MnhRdUlDU1VPdlBtNWNrUmc?oc=5",
+    "source": "UDN",
+    "time": "2026-12-24 14:36"
+   },
+   {
     "title": "記憶體漲價行情變天！NAND Flash現貨兩週崩跌4成 DRAM難獨善其身",
     "url": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxPQlRjYXJ1OVItTG5BREotcmZKd3F6a0JYWkhVRktDVWktQjNmSkZVVWRFekdPSGFOT2g3RU9EM1BSa2ktODQ2bVhIZUFGZ183V2IxNDhhX0IyOG9qWmk5VzQ5U3JYdGV5cGl6dnpnaDJVSUlSVnVOY0tmUEJGcG1iSWFzLURFVm5sMGtwdnJ3Z1V3NjJ5VlVvby0zTjU4NzhTT1pNb3M1MVludUNCcl91bWlrZzY3VVdaZ1VLZGNBclpaT1BUWXpFU2g1UExBU0RYMDZKcG9rdUQwYTdqNzhfZ2F2dUQyWVVfU3Z1RDVzMkp0RnpoNEc0UlZsSTNPLVVLTUw1NVRGZHpMalVmdENMNmZzcWdUYjhqdjcyRUFUemVESmpnYk10NkVHZVZwMVkyOGF0eGREd3VFdUJQT1pQdmlydGx3YW1aMml1Y28tNzFuMVlLUHJob1hhQm51MFhxZHp3eUF4SG04X0tMcHNDY3c4d25EcWNw?oc=5",
     "source": "Yahoo股市",
@@ -4500,15 +4506,15 @@
     "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQSGN2R2hrRDhyOW9qNXltZ0tTYVJHblVHMUwtT0hoclpQcU05Rk4tZXZMU25iUnh2SGM2bFg4RnhCc2pkTVJqalZWdmVaNjBNc0xFcE1HNFNJaExaYXROd3J4d1BhTWtPNzFFcG53SWk3UjVZc0o0bUFnUlMydllVOFZyZUhYTFRaQjJJWGRQWEhEczl3RjNzZmEwMXhxUC1zVktNTk5yTlQzVjk3NmxNX2dkdkdHdGNnbURBUUtBU2VCTXFKOThJYTNhMzktSXFGSnRwenBYNERTMTRNa21SUVhDcFU1SFRJeXQ4dUtrNFd5czg?oc=5",
     "source": "Yahoo新聞",
     "time": "2026-12-24 07:50"
-   },
-   {
-    "title": "《DJ在線》記憶體Q1價撐量縮，短空長多格局未變 - 頭條新聞 - 新聞",
-    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTEpyS05LVXBBRDZONmF5eU1ONG9FU2xBeDB1TkM1djNIZ1otaU0tRTJFTlRCWGkwOTQ3eXU5Zy13ZGozZng4UjM2NFktd01ZRF9BY25WOEZjU1NGMG5qY3JKOUQ2MER2MFlLQkU2MXh5YkJMYjhkM2ZabFg1N0FyckliWmhVaU54bG1XUk9oTjRRQQ?oc=5",
-    "source": "MoneyDJ理財網",
-    "time": "2026-12-23 11:57"
    }
   ],
   "machine": [
+   {
+    "title": "上銀、大銀微、直得…工具機三雄找到AI新金礦！官股法人揭CPO測試商機：這檔明年獲利估增61％",
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9GN3dwcWRHS2FpNkxtQUFZVnY3cXhkWTlTUXU3X0REN2ZPZ3FnaFBra1JtamdGN1BEbUozTkVTdC16R1lsMmVvRVQyNTJ0aEdFWmRzUDFvZEc0NGpjQU9zSzI1VlVBZmFNOXc?oc=5",
+    "source": "旺得富理財網",
+    "time": "2026-12-24 14:38"
+   },
    {
     "title": "【13:24 即時新聞】上銀(2049)盤中走強，AI機器人概念延續聚焦",
     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOTzc1SjUtTHdqR1plZ1B2QklGbGtrUlJldnlCcGREOUE0dmhGUVc5NE5ZVk5pcmt0S2pvLXRKT3RCVW1EY2g1NlJQRjFBa2h3MG1KN3plM0I2bWd3S21OWGJBdVRucTZ6V284dWxVQlFDcFV4eUFoSEx4dWdrM2Ricmo2TEE4Y3QtLUxvSEZB?oc=5",
@@ -4526,12 +4532,6 @@
     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFA3NEIxQnZyNURnSHNubWswWDNyQ3l3Z01LaTA3cW1TeWI2NGRYMFVCbTlfRmJrMnpUMHNWa1hOalhyT2lvajdFSVJ1UQ?oc=5",
     "source": "三立新聞",
     "time": "2026-12-24 10:24"
-   },
-   {
-    "title": "開盤／台股漲逾600點 這些族群領軍反攻",
-    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE82UEdob19NN2tRdkNucUc5bms4Z21IMU1Xb0QyYWRpLUhCa3FkLWswOURQQnlwUnctam1ldkdsYTQ4OTU5Smw3M2pKZ2pTNWlqUjhPU2p5MlZ1bmJY?oc=5",
-    "source": "鏡週刊Mirror Media",
-    "time": "2026-12-24 09:07"
    }
   ],
   "epaper": [
@@ -4655,9 +4655,9 @@
   "facility": [
    {
     "title": "貿協示警 AI 投資三大風險 工程三雄手握1,691億現金最強",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBsNE05TFBtdTRNcWREVVJIa2NRNDU2WGotaHNNVmYzU051aXdLV2pNR0g1NURyYVRaakFHZzd6NGVHcmJoMG41OTNOVE1YZ0lfcGUtNFBWeEZJd9IBX0FVX3lxTE5RclFNekZXTEM0c3NxeHYtakVRd0Z6RG1zRUVlSGVQeTgyZEg3VWFuZUtmaDI2TVdCSDc3TXRJd2tOX2tJUWxpQ0pMMV9iNDlDVjFsVGF4OXRScU8yaDhB?oc=5",
-    "source": "經濟日報",
-    "time": "2026-12-23 11:00"
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBNcE9QTE5ieGVKc3NVSHFHcGVBQy1RWUNGR0pMZkNJRVZGLVQxeUNaWl9zQ0tsWHRiSlZ5d1BXM1JpUC1JYlJ5MlZneTVLeUlERGg5UTRR0gFWQVVfeXFMUE1wT1BMTmJ4ZUpzc1VIcUdwZUFDLVFZQ0ZHSkxmQ0lFVkYtVDF5Q1paX3NDS2xYdGJKVnl3UFczUmlQLUliUnkyVmd5NUt5SUREaDlRNFE?oc=5",
+    "source": "udn",
+    "time": "2026-12-23 23:35"
    },
    {
     "title": "德州晶圓廠大戰 台鏈搶建廠商機",
@@ -4693,18 +4693,6 @@
    }
   ],
   "passive": [
-   {
-    "title": "禾伸堂（3026）輝達帶動MLCC需求－熱門話題｜股市爆料同學會",
-    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE81SXVIa0h0TEFuUWtDNVJZY0Fxd015cW01TDd4a21TZzRjYUFYRnRYb2lSd2ZqNlBibDlrd2dlUzZjUWlHRi1NejR4bGZYLTNabzVVNmZlUlMxRjVsYVFmNl9LUFMzZVIybjBlTnhkcw?oc=5",
-    "source": "CMoney",
-    "time": "2026-12-23 02:30"
-   },
-   {
-    "title": "被動元件漲停變開板秀！禾伸堂領衝、國巨*續跌",
-    "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE56bHJPcFVuQmlGbmphTFpyWHE3VUNlQWNVRWgweERWUHdLM1FtV2p0SXVWODRuVE4yZ0c0QnYxNE9TZUt2anZuUEdlMFc?oc=5",
-    "source": "聚財網",
-    "time": "2026-12-22 17:44"
-   },
    {
     "title": "焦點股》國巨：爆網路資安攻擊 股價盤下震盪",
     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5abWkyZEFrVG5GV3JvSkdjb1BiU0xHV0pKWmJWMHJteDRibnB3aFd1TEpuM2szTG9BREZrUFl5MGE0azZOLTFEcVZlOGpOT1dWeEo4YS1yX2trN01uQkZV0gFkQVVfeXFMUDVFNjgwbGNPUFExdll2YWZCMTl1OXBmUWZvaHkyeTloTFFOWTN4X2dseGZHWnE1LVZJeWw3RmNZRFlFOUJzbUIyNWZmR2RLOFJkb0VGRVY4VVMyOXVFem9nVGNFRA?oc=5",
