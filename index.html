@@ -86,7 +86,7 @@ main>section{padding:28px 0 56px}
 #today{border:3px solid var(--ink);padding:18px 20px;margin-bottom:36px}
 #today h2{margin-bottom:4px}#today dl{margin:12px 0 0;display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px}
 #today dt{font-weight:700;padding:9px 0;border-top:1px solid var(--line)}#today dd{margin:0;padding:4px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:0 18px}
-#today .nm{min-height:36px;line-height:28px}
+#today .nm{min-height:36px;line-height:28px}#today dt small{display:block;font-weight:400;font-size:13px;line-height:1.5;color:var(--sub)}.lvs{width:100%}#today .lvs .nm{display:block;width:100%;box-sizing:border-box;text-align:left;border:0;border-bottom:1px solid var(--line);padding:8px 0;text-decoration:none}.lvs .nm small{display:block;font-size:13px;line-height:1.5;color:var(--sub)}
 .tn{position:absolute;right:0;top:0;background:var(--mark);font-size:12px;line-height:17px;padding:0 3px;border-radius:3px;font-weight:700}
 .lv{white-space:nowrap;font-size:14px;color:var(--sub)}.lv.hit,.lv.brk{background:var(--mark);color:light-dark(#15181a,#fff);font-weight:700;padding:1px 5px}
 @media(max-width:600px){#today{padding:14px}#today dl{grid-template-columns:minmax(0,1fr)}#today dd{border:0;padding:0 0 8px}#today dt{padding:9px 0 0}}
@@ -226,7 +226,7 @@ const SIDE=['看好','保守'],since=(o,d)=>{const b=d&&on(o.code,d),n=last(o.co
 function level(o,h,t){
   const m=String(t).match(/([\d,]+(?:\.\d+)?)\s*元/),n=o.now,p=m&&+m[1].replace(/,/g,''),was=on(o.code,h.v.date);
   if(!p||!n||!was||p/n>4||p/n<.25||/成交|盤中|目前|漲停|跌停|前一日|今日|現價/.test(t))return null;
-  return was<p&&n>=p?{k:'hit',t:'已站上'}:was>=p&&n<p?{k:'brk',t:'已跌破'}:{k:'',t:n<p?'還差 '+((p/n-1)*100).toFixed(1)+'%':'目前高出 '+((n/p-1)*100).toFixed(1)+'%'};
+  return was<p&&n>=p?{k:'hit',t:'已站上'}:was>=p&&n<p&&!/壓力|高點|前高|尚未突破|目標/.test(t)?{k:'brk',t:'已跌破'}:{k:'',t:n<p?'還差 '+((p/n-1)*100).toFixed(1)+'%':'目前高出 '+((n/p-1)*100).toFixed(1)+'%'};
 }
 function build(){
   S={};
@@ -236,14 +236,15 @@ function build(){
     o.from=o.bull||o.first;o.base=on(o.code,o.from);o.chg=since(o,o.from);
     let p='';for(const h of o.hits){if(!SIDE.includes(h.s.stance))continue;h.turn=p&&p!==h.s.stance?p:'';h.prev=p;p=h.s.stance}}
 }
+const TN={'看法轉變':'和他上次的看法相反','新看好':'第一次說看好','持續看好':'之前看好，這次還是看好','新提醒保守':'第一次提醒要小心','關鍵價位':'他提過的支撐、壓力或大戶成本價。他說完後，收盤漲過這個價叫「站上」，收盤跌破支撐或成本叫「跌破」'};
 function today(){
   const v=V.find(x=>x.stocks.length),el=$('#today');if(!v)return;
   const hs=v.stocks.map(s=>({o:S[s.code],h:S[s.code].hits.find(h=>h.v===v)})).filter(x=>SIDE.includes(x.h.s.stance));
   const nm=({o,h},x='')=>`<button type="button" class="nm" data-c="${E(o.code)}" data-v="${E(h.v.id)}">${E(o.name)}${x}</button>`;
   const g=(f)=>hs.filter(f),lv=[];
-  for(const o of Object.values(S)){const h=[...o.hits].reverse().find(h=>h.s.levels?.length);if(h)for(const t of h.s.levels){const l=level(o,h,t);if(l?.k){lv.push([{o,h},` <span class="lv ${l.k}">${l.t} ${E(t.match(/[\d,.]+\s*元/)[0])}</span>`]);break}}}
-  const rows=[['看法轉變',g(x=>x.h.turn).map(x=>nm(x,` <span class="sub">${x.h.turn}轉${x.h.s.stance}</span>`))],['新看好',g(x=>x.h.s.stance==='看好'&&!x.h.prev).map(x=>nm(x))],['持續看好',g(x=>x.h.s.stance==='看好'&&x.h.prev==='看好').map(x=>nm(x))],['新提醒保守',g(x=>x.h.s.stance==='保守'&&!x.h.prev).map(x=>nm(x))],['關鍵價位',lv.map(a=>nm(...a))]].filter(x=>x[1].length);
-  el.hidden=!rows.length;el.innerHTML=`<h2>${md(v.date)} ${wk(v.date)}重點</h2><p class="sub">和前幾場直播相比的變化。點股票名稱看他怎麼說。</p><dl>${rows.map(([t,a])=>`<dt>${t}</dt><dd>${a.join('')}</dd>`).join('')}</dl>`;
+  const rec=V.slice(0,10);for(const o of Object.values(S)){const h=[...o.hits].reverse().find(h=>h.s.levels?.length);if(h&&rec.includes(h.v))for(const t of h.s.levels){const l=level(o,h,t);if(l?.k){const why=t.replace(/[\d,.]+\s*元/,'').replace(/^[\s：:，,（(]+|[\s）)]+$/g,'');lv.push([{o,h},` <span class="lv ${l.k}">${l.t} ${px(+t.match(/([\d,.]+)\s*元/)[1].replace(/,/g,''))} 元</span><small>${md(h.v.date)} 他說的${E(why||'價位')}，最新收盤 ${px(o.now)}</small>`,h.v.date]);break}}}
+  const rows=[['看法轉變',g(x=>x.h.turn).map(x=>nm(x,` <span class="sub">${x.h.turn}轉${x.h.s.stance}</span>`))],['新看好',g(x=>x.h.s.stance==='看好'&&!x.h.prev).map(x=>nm(x))],['持續看好',g(x=>x.h.s.stance==='看好'&&x.h.prev==='看好').map(x=>nm(x))],['新提醒保守',g(x=>x.h.s.stance==='保守'&&!x.h.prev).map(x=>nm(x))],['關鍵價位',lv.length?['<div class="lvs">'+few(lv.sort((a,b)=>b[2].localeCompare(a[2])).map(a=>nm(a[0],a[1])),6,'檔')+'</div>']:[]]].filter(x=>x[1].length);
+  el.hidden=!rows.length;el.innerHTML=`<h2>${md(v.date)} ${wk(v.date)}重點</h2><p class="sub">和前幾場直播相比的變化。點股票名稱看他怎麼說。</p><dl>${rows.map(([t,a])=>`<dt>${t}<small>${TN[t]}</small></dt><dd>${a.join('')}</dd>`).join('')}</dl>`;
   el.onclick=e=>{const b=e.target.closest('.nm');if(b)say(b.dataset.c,b.dataset.v)};
 }
 /* 我的股票：他改變看法就提醒，按「知道了」才收起；已看過的只記在這台裝置 */
@@ -301,7 +302,7 @@ function days(){
 }
 const war=c=>SH?'/?stock='+encodeURIComponent(c):'https://tw.stock.yahoo.com/quote/'+encodeURIComponent(c)+'/technical-analysis';
 const body=(v,s,o=S[s.code],h=o.hits.find(h=>h.s===s))=>(s.notes?.length?s.notes.map(n=>`<p>${E(n.text)}</p>`).join(''):`<p>${E(s.reason||'這場只在畫面上出現，沒有整理到他的說法。')}</p>`)+(s.levels?.length?`<h4>他提到的價位，對照最新收盤 ${px(o.now)} 元</h4><ul>${s.levels.map(l=>{const c=level(o,h,l);return `<li>${E(l)}${c?` <span class="lv ${c.k}">${c.t}</span>`:''}</li>`}).join('')}</ul>`:'')+(s.check?'<p class="dn">代號待確認：畫面股價和官方收盤價對不上，可能是同音股名。</p>':'');
-const few=(a,n)=>a.slice(0,n).join('')+(a.length>n?`<details class="old"><summary>更早的 ${a.length-n} 次</summary>${a.slice(n).join('')}</details>`:'');
+const few=(a,n,w)=>a.slice(0,n).join('')+(a.length>n?`<details class="old"><summary>${w?`再看 ${a.length-n} ${w}`:`更早的 ${a.length-n} 次`}</summary>${a.slice(n).join('')}</details>`:'');
 const tag=h=>`<span class="st ${KEY.includes(h.s.stance)?'bull':h.s.stance==='保守'?'bear':''}">${h.turn?h.turn+'轉':''}${E(h.s.stance)}</span>`;
 $('#sh').onclick=async()=>{const url='https://brickainotbi.github.io/mingpai/';try{if(navigator.share)await navigator.share({title:'明牌招財貓',url});else{await navigator.clipboard.writeText(url);$('#shm').textContent='已複製網址'}}catch(e){if(e.name!=='AbortError')$('#shm').textContent=url}};
 const abtn=c=>own(c)?'★ 自選中，點一下移除':'☆ 加入自選';
