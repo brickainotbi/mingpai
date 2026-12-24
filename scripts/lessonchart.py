@@ -8,6 +8,7 @@ import datetime as dt
 import json
 import os
 import re
+import time
 
 # 觀念 -> (教學文字要出現的詞, 個股筆記要出現的詞)
 CONCEPT = [
@@ -33,6 +34,39 @@ INDEX = re.compile(r"大盤|指數|台股|加權|台指|\d{2},?\d{3} ?點")
 EX = re.compile(r"為例|範例|示範|舉例|教學")
 
 
+TF = [("h", r"60 ?分|60 ?[Kk]|小時(線|K)"), ("W", r"[周週] ?K|[周週]線"), ("M", r"月 ?K")]
+WORD = {"h": "60 分 K", "D": "日 K", "W": "週 K", "M": "月 K"}
+
+
+def timeframe(lesson, said=""):
+    """他說明時看的週期：先看教學文字，再看 Gemini 從畫面記下的 tf，最後看他對這檔的說明；都沒提就是日 K。"""
+    text = lesson["title"] + "。" + "。".join(lesson["points"])
+    for t in (text, None, said):
+        if t is None:
+            if lesson.get("tf") in WORD:
+                return lesson["tf"]
+            continue
+        for k, r in TF:
+            if re.search(r, t):
+                return k
+    return "D"
+
+
+def group(bars, tf):
+    """日 K 合成週 K 或月 K"""
+    out, last = [], None
+    for b in bars:
+        d = dt.date.fromisoformat(b[0])
+        k = d.isocalendar()[:2] if tf == "W" else (d.year, d.month)
+        if k != last:
+            out.append(list(b))
+            last = k
+        else:
+            o = out[-1]
+            o[0], o[2], o[3], o[4], o[5] = b[0], max(o[2], b[2]), min(o[3], b[3]), b[4], o[5] + b[5]
+    return out
+
+
 def sma(a, n):
     out, s = [], 0.0
     for i, x in enumerate(a):
@@ -53,7 +87,7 @@ def fmt(x):
     return "{:,.0f}".format(x) if x >= 100 else "{:,.1f}".format(x).replace(".0", "")
 
 
-def md(d):
+def MD(d):
     return "%d/%d" % (int(d[5:7]), int(d[8:10]))
 
 
@@ -66,6 +100,9 @@ def pick(lesson, video):
     if not hit:
         return None
     key, word = hit[0]
+    tf = timeframe(lesson)
+    if tf in "WM" and "MACD" in text:
+        key, word = "macd", r"MACD|K ?線指標|柱狀"
     notes = [(s, n) for s in video["stocks"] if not s.get("check") and re.fullmatch(r"\d{4}", s["code"]) for n in s.get("notes", [])]
 
     def near(code):
@@ -84,6 +121,8 @@ def pick(lesson, video):
     best = None
     for s, n in notes:
         m = len(re.findall(word, n["text"]))
+        if tf != "D" and timeframe({"title": "", "points": []}, n["text"]) == tf:      # 同樣提到週 K、60 分 K 的優先
+            m += 2
         gap = abs(n["t"] - lesson["t"])
         if not m:
             continue
@@ -97,18 +136,27 @@ def pick(lesson, video):
     return (key, "TAIEX", "index", "") if INDEX.search(text) else None
 
 
-def chart(key, bars, date, name, index=False, said=""):
-    bars = [b for b in bars if b[0] <= date and b[5] > 0]
-    if len(bars) < 80:
+def chart(key, bars, date, name, index=False, said="", tf="D"):
+    bars = [b for b in bars if b[0][:10] <= date and b[5] > 0]
+    if tf in "WM":
+        bars = group(bars, tf)
+    if len(bars) < (80 if tf in "Dh" else 45):
         return None
     n = len(bars) - 1
     O, H, L, C, V = ([b[i] for b in bars] for i in range(1, 6))
-    a = max(0, n - 89)
+    a = max(0, n - (119 if tf == "h" else 89))
     u = "點" if index else "元"
     ma = {"guard": (35, 60), "squeeze": (20, 60, 120) if len(bars) > 125 else (5, 20, 60)}.get(key, (20, 60))
+    if tf == "h":
+        ma = (35, 200)
+    elif tf in "WM":
+        ma = (20, 60) if len(bars) > 70 else (5, 20)
     M = {k: sma(C, k) for k in set(ma) | {20, 60}}
     vm = sma(V, 20)
-    nm = {5: "5 日線", 20: "月線", 35: "35日線", 60: "季線", 120: "半年線"}
+    nm = {5: "5 日線", 20: "月線", 35: "35日線", 60: "季線", 120: "半年線"} if tf == "D" else {
+        k: "%d%s" % (k, {"h": "均線", "W": "週均線", "M": "月均線"}[tf]) for k in (5, 20, 35, 60, 120, 200)}
+    mid, big_ = (35, 200) if tf == "h" else (20, 60) if tf == "D" else ma      # 短、長均線
+    md = (lambda x: "%d/%d %d時" % (int(x[5:7]), int(x[8:10]), int(x[11:13]))) if tf == "h" else MD
     st, mk, o = [], [], {}
     d = [b[0] for b in bars]
     pct = lambda x, y: round(abs(y / x - 1) * 100)
@@ -120,10 +168,13 @@ def chart(key, bars, date, name, index=False, said=""):
 
     def slope(k):
         m = M[k]
-        r = m[n] / m[n - 5] - 1 if m[n - 5] else 0
+        r = m[n] / m[n - 5] - 1 if n >= 5 and m[n - 5] else 0
         return "往上" if r > .003 else "往下" if r < -.003 else "走平"
 
     def where(k, dx=0):
+        k = mid if k == 20 else big_ if k == 60 else k
+        if M[k][n] is None:
+            k = 35 if tf == "h" else 20
         m = M[k][n]
         r = C[n] / m - 1
         pos = "幾乎貼著" if abs(r) < .01 else ("在%s之上，高出 %d%%" if r > 0 else "在%s之下，低了 %d%%") % (nm[k], round(abs(r) * 100))
@@ -134,6 +185,8 @@ def chart(key, bars, date, name, index=False, said=""):
     def cross(k):
         m = M[k]
         for i in range(n, max(a, k), -1):
+            if m[i - 1] is None:
+                return None
             if (C[i] > m[i]) != (C[i - 1] > m[i - 1]):
                 return i, C[i] > m[i]
         return None
@@ -144,9 +197,13 @@ def chart(key, bars, date, name, index=False, said=""):
         return c if c[0] >= need else None
 
     def volume_now():
+        if tf == "h":                                           # 每小時的量本來就不平均，不拿單根來比
+            return
         r = V[n] / vm[n]
         add("%s 成交量是近 20 天平均的 %d%%，%s。" % (md(d[n]), round(r * 100), "量能不足，漲跌先打折看" if r < .8 else "量有放大" if r > 1.2 else "和平常差不多"), n, "v", -6)
 
+    if key == "deduct" and n < 60 or key in ("cost", "chips") and n < 60:
+        key = "ma"
     top = max(range(a, n + 1), key=lambda i: H[i])
     bot = min(range(a, n + 1), key=lambda i: L[i])
     if key == "gap":
@@ -166,14 +223,24 @@ def chart(key, bars, date, name, index=False, said=""):
         for i, lo, hi, f, w in big:
             o["zn"].append([i - 1 - a, (f or n) - a, lo, hi])
             add("%s 向%s跳空，%s 到 %s %s沒有成交，是%s。%s" % (md(d[i]), "上" if w == "up" else "下", fmt(lo), fmt(hi), u, "支撐缺口" if w == "up" else "壓力缺口",
-                "%s 已經補完。" % md(d[f]) if f else "到 %s 還沒補完。" % md(date)), i, "d" if w == "up" else "u")
+                "%s 已經補完。" % md(d[f]) if f else "到 %s 還沒補完。" % MD(date)), i, "d" if w == "up" else "u")
+        where(20)
+    elif key == "macd":
+        e = [x - y for x, y in zip(ema(C, 12), ema(C, 26))]
+        sg = ema(e, 9)
+        o["macd"] = [[round(x, 2), round(y, 2)] for x, y in zip(e, sg)][a:]
+        f = next((i for i in range(n, a, -1) if (e[i] > sg[i]) != (e[i - 1] > sg[i - 1])), None)
+        red = e[n] > sg[n]
+        if f:
+            add("%s 那根，MACD 柱狀體由%s，股價收 %s %s。" % (md(d[f]), "綠轉紅" if red else "紅轉綠", fmt(C[f]), u), f, "m")
+        add("到 %s，柱狀體是%s的，%s。" % (md(d[n]), "紅" if red else "綠", "短線力道轉強" if red else "但綠柱已經縮短，快要轉紅" if e[n] - sg[n] > e[n - 1] - sg[n - 1] else "還沒轉強，要等轉紅"), n, "m", -8)
         where(20)
     elif key == "div":
         e = [x - y for x, y in zip(ema(C, 12), ema(C, 26))]
         sg = ema(e, 9)
         o["macd"] = [[round(x, 2), round(y, 2)] for x, y in zip(e, sg)][a:]
         lows = [i for i in range(a + 3, n + 1) if L[i] == min(L[max(a, i - 4):i + 5])]
-        pair = next(((x, y) for y in reversed(lows) for x in reversed(lows) if 5 <= y - x <= 45 and L[y] < L[x] and L[y] == min(L[x:y + 1])), None)
+        pair = next(((x, y) for y in reversed(lows) for x in reversed(lows) if 5 <= y - x <= 60 and L[y] < L[x] and L[y] == min(L[x:y + 1])), None)
         if not pair:
             return None
         x, y = pair
@@ -181,7 +248,7 @@ def chart(key, bars, date, name, index=False, said=""):
         o["tl"], o["ml"] = [[x - a, L[x], y - a, L[y]]], [[x - a, y - a]]
         add("%s 低點 %s %s。" % (md(d[x]), fmt(L[x]), u), x, "d", -8)
         add("%s 再破底，到 %s %s。" % (md(d[y]), fmt(L[y]), u), y, "d")
-        add("MACD 黃線的低點%s" % ("比前一次高，價格破底、指標沒破底，日 K 上就是低檔背離。" if ok else "也跟著破底，日 K 上還沒有背離。他看的是 60 分 K，時間較短，結果可能不同。"), y, "m")
+        add("MACD 黃線的低點%s" % ("比前一次高，價格破底、指標沒破底，%s 上就是低檔背離。" % WORD[tf] if ok else "也跟著破底，%s 上沒有背離。" % WORD[tf]), y, "m")
         where(20)
     elif key in ("vtop", "vlow", "volume"):
         s = spike(a, n)
@@ -205,7 +272,7 @@ def chart(key, bars, date, name, index=False, said=""):
             if i == n:
                 add("記住當天低點 %s %s，之後跌破就是轉弱。" % (fmt(L[i]), u))
             else:
-                add("當天低點 %s %s，%s" % (fmt(L[i]), u, ("%s 一度跌破，後來又站回。" % md(d[b]) if C[n] > L[i] else "%s 收盤跌破，爆量那天買的人套牢。" % md(d[b])) if b else "到 %s 都沒有收盤跌破，還守得住。" % md(date)), *((b, "d") if b else ()))
+                add("當天低點 %s %s，%s" % (fmt(L[i]), u, ("%s 一度跌破，後來又站回。" % md(d[b]) if C[n] > L[i] else "%s 收盤跌破，爆量那天買的人套牢。" % md(d[b])) if b else "到 %s 都沒有收盤跌破，還守得住。" % MD(date)), *((b, "d") if b else ()))
         volume_now() if key == "volume" else where(60)
     elif key == "deduct":
         k = n - 59
@@ -232,10 +299,11 @@ def chart(key, bars, date, name, index=False, said=""):
         add("最低 %s %s（%s），%s。" % (fmt(L[i]), u, md(d[i]), "剛在破底，還沒打底" if n - i <= 3 else "之後 %d 個交易日沒有再破底" % (n - i)), i, "d")
         where(60, -6)
     else:
-        for c, k in sorted((cross(k), k) for k in ma[::-1][:2] if cross(k)):
+        ma_ = [k for k in ma if M[k][n] is not None]
+        for c, k in sorted((cross(k), k) for k in ma_[::-1][:2] if cross(k)):
             if c:
                 add("%s %s%s（收 %s %s）。" % (md(d[c[0]]), "站上" if c[1] else "跌破", nm[k], fmt(C[c[0]]), u), c[0], "d" if c[1] else "u")
-        where(35 if key == "guard" else 60, 6)
+        where(35 if key == "guard" and tf in "Dh" else 60, 6)
         if key == "bias":
             r = C[n] / M[60][n] - 1
             add("離季線%s，%s。" % (("%d%%" % round(abs(r) * 100)), "偏離大，容易往季線靠" if abs(r) > .15 else "偏離不算大"))
@@ -247,17 +315,83 @@ def chart(key, bars, date, name, index=False, said=""):
         if lo * .93 <= x <= hi * 1.07 and all(abs(x / y - 1) > .04 for y in seen) and len(seen) < 2:
             seen.append(x)
             o.setdefault("ln", []).append([x, "他提到 " + fmt(x), "#ffffff", 0])
+    if tf != "D":                                               # 說明裡的「天」改成「根」
+        for x, y in (("近 20 天平均", "近 20 根平均"), ("個交易日", "根 K 棒"), ("60 天", "60 根"), (" 天的量", " 根的量"), ("那天", "那根"), ("當天低點", "那根低點"), ("季線", nm.get(60 if key == "deduct" else big_, "均線"))):
+            st = [t.replace(x, y) for t in st]
+    o["nm"] = {str(k): nm.get(k, "近 60 根平均成本") for k in ma} if tf != "D" else {}
     w = slice(a, n + 1)
-    o.update(key=key, name=name, ix=int(index), b=[[b[0]] + [round(x, 2) for x in b[1:5]] + [int(b[5])] for b in bars[w]],
-             ma={str(k): M[k][w] for k in ma}, vma=[round(x) if x else None for x in vm[w]], steps=st, mk=mk, end=d[n])
+    o.update(tf=tf, key=key, name=name, ix=int(index), b=[[b[0]] + [round(x, 2) for x in b[1:5]] + [int(b[5])] for b in bars[w]],
+             ma={str(k): M[k][w] for k in ma}, vma=[round(x) if x else None for x in vm[w]], steps=st, mk=mk, end=d[n][:10])
     return o
 
 
-def update(videos, data, names, fetch, log, limit=40):
+def index_hours(data, get, days, log, budget=45):
+    """大盤 60 分 K：用證交所官方每 5 秒指數與成交量合成，每天只抓一次，永久保存在 data/h60.json。"""
+    path = os.path.join(data, "h60.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            db = json.load(f)
+    except (OSError, ValueError):
+        db = {}
+    todo, fails = [x for x in days if x not in db][::-1][:budget], 0
+    for day in todo:
+        try:
+            j = json.loads(get("https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_INDEX?date=%s&response=json" % day.replace("-", "")))
+            col = next(i for i, x in enumerate(j["fields"]) if "發行量加權" in x)
+            px = [(r[0], float(r[col].replace(",", ""))) for r in j["data"] if r[0] > "09:00:00"]
+            time.sleep(3)
+            j = json.loads(get("https://www.twse.com.tw/rwd/zh/afterTrading/MI_5MINS?date=%s&response=json" % day.replace("-", "")))
+            col = next(i for i, x in enumerate(j["fields"]) if "累積成交數量" in x)
+            vol = [(r[0], float(r[col].replace(",", ""))) for r in j["data"]]
+            time.sleep(3)
+            out, base = [], 0
+            for h in range(9, 14):
+                p = [y for t, y in px if int(t[:2]) == h or h == 13 and int(t[:2]) > 13]
+                v = max([y for t, y in vol if int(t[:2]) <= h or h == 13] or [base])
+                if p:
+                    out.append(["%s %02d:00" % (day, h), p[0], max(p), min(p), p[-1], max(int((v - base) * 1000), 1)])      # 原單位為張
+                base = v
+            if len(out) == 5:
+                db[day] = out
+            fails = 0
+        except Exception as e:
+            fails += 1
+            log("大盤 60 分 K", day, "失敗：", repr(e)[:120])
+            if fails >= 3:
+                break
+            time.sleep(5)
+    if todo:
+        with open(path + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(dict(sorted(db.items())), f, separators=(",", ":"))
+        os.replace(path + ".tmp", path)
+        log("大盤 60 分 K 已有", len(db), "天")
+    return db
+
+
+def update(videos, data, names, fetch, log, limit=40, get=None):
     """fetch(code) 回傳日 K；data 是資料夾。已完成且資料到當天的不重做。"""
     cache = {}
 
-    def bars(code, date):
+    def hours(date):
+        ds = [b[0] for b in bars("TAIEX", date) if b[0] <= date][-64:]      # 200 均線加上圖的寬度
+        if "h60" not in cache or set(ds) - set(cache["h60"]) - cache["asked"]:
+            cache["h60"] = index_hours(data, get, ds, log)
+            cache["asked"] = cache.get("asked", set()) | set(ds)
+        db = cache["h60"]
+        ok = [x for x in ds if x in db]
+        gap = next((i for i in range(len(ds), 0, -1) if ds[i - 1] not in db), 0)      # 只用連續不缺日的部分
+        return [b for x in ds[gap:] if x in ok for b in db[x]]
+
+    def bars(code, date, days=420):
+        if days > 420 and (code, days) not in cache:
+            cache[code, days] = True
+            try:
+                b = [x for x in fetch(code, days) if x[5] > 0]
+                if len(b) > len(cache.get(code) or []):
+                    cache[code] = b
+                    cache[code, "net"] = True
+            except Exception as e:
+                log("教學線圖", code, "長期股價讀取失敗：", e)
         if code not in cache:
             try:
                 with open(os.path.join(data, "k", code + ".json"), encoding="utf-8") as f:
@@ -295,8 +429,17 @@ def update(videos, data, names, fetch, log, limit=40):
                     continue
                 key, code, src, said = p
                 x = old.get(l["title"])
-                if not (x and x.get("code") == code and x["key"] == key and x.get("said") == said and (x["end"] >= v["date"] or not fresh)):
-                    x = chart(key, bars(code, v["date"]), v["date"], "加權指數" if code == "TAIEX" else "%s %s" % (names.get(code, code).strip("*"), code), code == "TAIEX", said)
+                want = timeframe(l, said)
+                tf = "D" if want == "h" and (code != "TAIEX" or not get) else want
+                if not (x and x.get("want", "D") == want and (x.get("tf", "D") == tf) and x.get("code") == code and x["key"] == key and x.get("said") == said and (x["end"] >= v["date"] or not fresh)):
+                    title = "加權指數" if code == "TAIEX" else "%s %s" % (names.get(code, code).strip("*"), code)
+                    x = None
+                    for t in dict.fromkeys((tf, "D")):                   # 該週期資料不足時退回日 K，網頁會註明
+                        q = hours(v["date"]) if t == "h" else bars(code, v["date"], {"W": 1000, "M": 2700}.get(t, 420))
+                        x = chart(key if t != "D" or key != "macd" else "ma", q, v["date"], title, code == "TAIEX", said, t)
+                        if x:
+                            x["want"] = want
+                            break
                 if x:
                     x.update(code=code, src=src, said=said)
                     new[l["title"]] = x
