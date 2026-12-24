@@ -38,7 +38,7 @@ TF = [("h", r"60 ?分|60 ?[Kk]|小時(線|K)"), ("W", r"[周週] ?K|[周週]線"
 WORD = {"h": "60 分 K", "D": "日 K", "W": "週 K", "M": "月 K"}
 
 
-VER = 3            # 圖的格式改版時加一，舊圖會自動重畫
+VER = 4            # 圖的格式改版時加一，舊圖會自動重畫
 LOOK = [("MA", r"均線|月線|季線|年線|扣抵|葛蘭碧|乖離|多頭排列|35 ?日"), ("VOL", r"成交量|量能|爆量|量縮|無量|大量|巨量|放量|帶量|均量|暴量"),
         ("MACD", r"MACD|柱狀|DIF|背離"), ("KD", r"KD|[KD] ?值|隨機指標"), ("GAP", r"缺口|跳空"),
         ("K", r"支撐|壓力|低點|高點|頭部|頸線|打底|築底|底部|下影線|長紅|長黑|位階|破底|前高|新低|新高|轉折"), ("CHIP", r"投信|法人|外資|籌碼|大戶|官股|國安")]
@@ -265,16 +265,30 @@ def chart(key, bars, date, name, index=False, said="", tf="D", look=()):
         add("到 %s，柱狀體是%s的，%s。" % (md(d[n]), "紅" if red else "綠", "短線力道轉強" if red else "但綠柱已經縮短，快要轉紅" if e[n] - sg[n] > e[n - 1] - sg[n - 1] else "還沒轉強，要等轉紅"), n, "m", -8)
         where(20)
     elif key == "div":
-        lows = [i for i in range(a + 3, n + 1) if L[i] == min(L[max(a, i - 4):i + 5])]
-        pair = next(((x, y) for y in reversed(lows) for x in reversed(lows) if 5 <= y - x <= 60 and L[y] < L[x] and L[y] == min(L[x:y + 1])), None)
-        if not pair:
+        g = 6 if tf == "h" else 4                               # 波段低點：前後各 g 根裡最低
+        lows = [i for i in range(a + 3, n + 1) if L[i] == min(L[max(a, i - g):i + g + 1])]
+        dif = lambda i: min(e[max(a, i - 2):i + 4])             # 指標的低點常晚一兩根，取附近最低
+        span = 110 if tf == "h" else 60
+        lower = lambda x, y: 5 <= y - x <= span and L[y] < L[x] and L[y] == min(L[x:y + 1])
+
+        def before(y):                                          # 往前找價格較高、指標卻較低的低點
+            c = [x for x in lows if lower(x, y) and dif(y) > dif(x)]
+            return min(c, key=dif) if c else None
+        ys = [y for y in reversed(lows) if any(lower(x, y) for x in lows)][:1]
+        if not ys:
             return None
-        x, y = pair
-        ok = e[y] > e[x]
-        o["tl"], o["ml"] = [[x - a, L[x], y - a, L[y]]], [[x - a, y - a]]
-        add("%s 低點 %s %s。" % (md(d[x]), fmt(L[x]), u), x, "d", -8)
-        add("%s 再破底，到 %s %s。" % (md(d[y]), fmt(L[y]), u), y, "d")
-        add("MACD 黃線的低點%s" % ("比前一次高，價格破底、指標沒破底，%s 上就是低檔背離。" % WORD[tf] if ok else "也跟著破底，%s 上沒有背離。" % WORD[tf]), y, "m")
+        y = ys[0]
+        x = before(y)
+        ok = x is not None
+        x = x if ok else max(x for x in lows if lower(x, y))
+        w = before(x) if ok else None
+        pts = ([w] if w is not None else []) + [x, y]
+        o["tl"] = [[p - a, L[p], q - a, L[q]] for p, q in zip(pts, pts[1:])]
+        o["ml"] = [[p - a, q - a] for p, q in zip(pts, pts[1:])]
+        for q, p in enumerate(pts):
+            add("%s%s %s %s。" % (md(d[p]), " 低點" if q == 0 else " 再破底，到", fmt(L[p]), u), p, "d", -8 if q == 0 else 0)
+        add(("MACD 黃線的低點卻%s高，價格破底、指標沒破底，%s 上%s。" % ("一次比一次" if w is not None else "比前一次", WORD[tf], "連續兩次，就是二度低檔背離" if w is not None else "就是低檔背離"))
+            if ok else "這段 %s 看不出明顯的 MACD 背離，他比較的低點可能不同。" % WORD[tf], y, "m")
         where(20)
     elif key in ("vtop", "vlow", "volume"):
         s = spike(a, n)
