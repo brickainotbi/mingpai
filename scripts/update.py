@@ -38,8 +38,9 @@ KEEP_DAYS = 90         # 走勢圖用的交易日數；起算價另外跟著筆�
 RECENT = 40            # 主檔保留最近幾場，更早的移到 data/archive 依月份永久保存
 
 CATEGORIES = ["均線與扣抵", "背離與指標", "量能與爆量", "型態與缺口", "大盤判讀", "籌碼與法人", "資金與風險", "產業與基本面"]
-DIAGRAMS = ["ma_cross", "ma_deduct", "ma_resist", "ma_support", "bias", "divergence_low", "divergence_high", "volume_low",
-            "volume_high", "gap", "breakout", "double_bottom", "head_top", "chips", "risk", "sector", "none"]
+DIAGRAMS = ["ma_cross", "three_ma", "ma_deduct", "ma_resist", "ma_support", "guard", "hold", "bias", "divergence_low", "divergence_high",
+            "volume_low", "volume_high", "volume_top", "volume_pull", "gap", "breakout", "double_bottom", "head_top", "bad_news",
+            "cost", "chips", "inst", "dump", "hot", "last_fall", "thin", "div", "five", "tsmc", "bank", "none"]   # 對應 data/cases.json 的教學案例
 STANCES = ["看好", "觀察", "保守", "教學舉例"]
 
 
@@ -347,7 +348,10 @@ PROMPT = """這是台股分析師張震盤中直播的其中一段（本段從�
   levels：他提到這檔的關鍵價位，每項寫成「價位：意義」，例如「984 元：季線，反彈第一關」，最多 5 項，沒有就空陣列。只列均線、支撐、壓力、成本、目標、停損等有操作意義的價位，不要列當下成交價、漲跌停價。
 - highlights：本段內容重點 3 到 6 則，依時間排列。title 14 字內；text 用你自己的話寫 60 到 120 字，讓沒看影片的人也能懂他的論點與結論，包含他提到的指數點位與條件。
 - lessons：他教的股票觀念（均線、扣抵、背離、量能、缺口、位階、資金控管等）。title 12 字內；points 3 到 5 點，每點 60 字內，寫清楚判斷方法、條件與該怎麼做，用你自己的話，不要逐字稿。只寫長期適用的方法；只適用當時的點位、族群名單、換股建議、事件時程放在 highlights 或 industries，不要放 lessons。同一個觀念只寫一則。
-  diagram 從列舉中選最貼近的示意圖，沒有就填 none。
+  diagram 選一個意思真的相符的教學案例圖，沒有相符的就填 none，不要硬選：
+    ma_cross 均線糾結後散開；three_ma 依序站上季線、半年線、年線；ma_deduct 扣抵值；ma_resist 跌破季線後反彈遇壓；ma_support 回測均線守住；guard 大盤跌破 35 日線；hold 沒跌破均線就續抱；bias 乖離過大；
+    divergence_low 低檔背離；divergence_high 高檔背離；volume_low 大盤量能不足；volume_high 低檔爆量；volume_top 高檔爆量；volume_pull 拉高出貨、量大不漲；gap 缺口；breakout 突破後拉回量縮；double_bottom 雙底；head_top 頭部跌破；bad_news 利空不跌；
+    cost 低於平均成本買進；chips 上方套牢量；inst 法人連買、抗跌；dump 年底投信換股棄守；hot 追高熱門股；last_fall 強勢股補跌；thin 成交量太小；div 高配息不等於賺錢；five 五大族群被倒貨；tsmc 台積電供應鏈；bank 金控帳面虧損。
 - industries：他談到的產業或題材與看法，view 40 字內，codes 為相關台股代號。
 - t：該內容「首次」出現的時間，格式一律為 時:分:秒（例如 0:27:05），以整支影片從頭起算。每一項都要個別標示，不可全部填同一個時間。
 - summary：本段重點，60 字內。
@@ -607,43 +611,6 @@ def update_news(market, themes):
             log("新聞", t["name"], "失敗：", e)
 
 
-# ---------- 教學圖用的真實 K 線（只抓一次） ----------
-def yahoo_k(sym, rng, step):
-    j = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=%s&interval=%s" % (urllib.parse.quote(sym), rng, step), tries=2))
-    r = j["chart"]["result"][0]
-    q = r["indicators"]["quote"][0]
-    fmt = "%Y-%m-%d" if step == "1d" else "%Y-%m-%d %H:%M"
-    return [[dt.datetime.fromtimestamp(t, TZ).strftime(fmt)] + [round(x, 2) for x in b[:4]] + [int(b[4] or 0)]
-            for t, *b in zip(r["timestamp"], q["open"], q["high"], q["low"], q["close"], q["volume"]) if None not in b[:4]]
-
-
-def finmind_k(code):
-    j = json.loads(get("https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=%s&start_date=2025-01-01" % code, tries=2))
-    return [[r["date"], r["open"], r["max"], r["min"], r["close"], r["Trading_Volume"]] for r in j["data"] if r["close"]]
-
-
-def fetch_k(codes, prices):
-    fails = 0
-    for code in ["TAIEX"] + sorted(codes):
-        if os.path.exists(os.path.join(DATA, "k", code + ".json")) or fails > 8:
-            continue
-        out = {}
-        sym = "^TWII" if code == "TAIEX" else code + (".TWO" if prices["stocks"].get(code, {}).get("market") == "TWO" else ".TW")
-        for key, fns in (("d", (lambda: yahoo_k(sym, "2y", "1d"), lambda: finmind_k(code))), ("h", (lambda: yahoo_k(sym, "6mo", "60m"),))):
-            for fn in fns:
-                try:
-                    out[key] = fn()
-                    break
-                except Exception as e:
-                    log("K 線", code, key, "失敗：", e)
-        if out.get("d"):
-            save("k/%s.json" % code, out, compact=True)
-            fails = 0
-        else:
-            fails += 1
-        time.sleep(1)
-
-
 # ---------- 封存 ----------
 def archive(videos, index):
     """主檔只留最近 RECENT 場，其餘依月份移到 data/archive，永久保存。"""
@@ -747,10 +714,6 @@ def main():
     update_news(market, themes)
     market["status"] = status
     save("market.json", market)
-    try:
-        fetch_k(codes, prices)
-    except Exception as e:
-        log("K 線失敗：", e)
     log("完成。影片", len(videos), "支，股票", len(codes), "檔")
 
 
