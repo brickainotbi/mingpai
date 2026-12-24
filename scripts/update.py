@@ -682,6 +682,10 @@ def main():
     save("videos.json", videos)
 
     codes = set(prices.get("stocks", {})) | {s["code"] for v in videos for s in v["stocks"]} | {c for t in themes for c in t["codes"]}
+    if ready:  # 所有上市櫃股票與 ETF 的名稱，給「設定」匯入清單時對照
+        names = load("names.json", {})
+        names.update({c: q["name"].strip() for c, q in quotes.items() if len(c) == 4 or c.startswith("00")})
+        save("names.json", dict(sorted(names.items())), compact=True)
     update_days(quotes)
     update_prices(codes, quotes, prices, market)
     for v in videos:                       # 當日收盤價跟著筆記永久保存，不受股價歷史保留長度影響
