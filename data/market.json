@@ -1,6 +1,6 @@
 {
  "status": {
-  "run": "2026-12-24T13:28+08:00",
+  "run": "2026-12-24T14:15+08:00",
   "ai": "正常"
  },
  "sectors": {
@@ -4333,10 +4333,162 @@
     "電子零組件",
     -6.96
    ]
+  ],
+  "2026-12-24": [
+   [
+    "橡膠",
+    4.62
+   ],
+   [
+    "電子通路",
+    4.62
+   ],
+   [
+    "電子零組件",
+    4.15
+   ],
+   [
+    "電腦及週邊設備",
+    3.5
+   ],
+   [
+    "電子工業",
+    2.42
+   ],
+   [
+    "機電",
+    2.4
+   ],
+   [
+    "其他電子",
+    2.27
+   ],
+   [
+    "半導體",
+    2.17
+   ],
+   [
+    "油電燃氣",
+    1.96
+   ],
+   [
+    "水泥",
+    1.93
+   ],
+   [
+    "電機機械",
+    1.89
+   ],
+   [
+    "居家生活",
+    1.79
+   ],
+   [
+    "通信網路",
+    1.52
+   ],
+   [
+    "水泥窯製",
+    1.32
+   ],
+   [
+    "建材營造",
+    0.96
+   ],
+   [
+    "化學",
+    0.88
+   ],
+   [
+    "金融保險",
+    0.83
+   ],
+   [
+    "電器電纜",
+    0.81
+   ],
+   [
+    "綠能環保",
+    0.72
+   ],
+   [
+    "貿易百貨",
+    0.67
+   ],
+   [
+    "塑膠化工",
+    0.58
+   ],
+   [
+    "其他",
+    0.58
+   ],
+   [
+    "造紙",
+    0.56
+   ],
+   [
+    "塑膠",
+    0.47
+   ],
+   [
+    "觀光餐旅",
+    0.39
+   ],
+   [
+    "汽車",
+    0.37
+   ],
+   [
+    "化學生技醫療",
+    0.29
+   ],
+   [
+    "紡織纖維",
+    0.28
+   ],
+   [
+    "光電",
+    0.21
+   ],
+   [
+    "運動休閒",
+    0.17
+   ],
+   [
+    "鋼鐵",
+    0.13
+   ],
+   [
+    "生技醫療",
+    0.1
+   ],
+   [
+    "玻璃陶瓷",
+    0.04
+   ],
+   [
+    "食品",
+    0.03
+   ],
+   [
+    "數位雲端",
+    -0.21
+   ],
+   [
+    "資訊服務",
+    -1.48
+   ]
   ]
  },
  "news": {
   "memory": [
+   {
+    "title": "記憶體漲價行情變天！NAND Flash現貨兩週崩跌4成 DRAM難獨善其身",
+    "url": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxPQlRjYXJ1OVItTG5BREotcmZKd3F6a0JYWkhVRktDVWktQjNmSkZVVWRFekdPSGFOT2g3RU9EM1BSa2ktODQ2bVhIZUFGZ183V2IxNDhhX0IyOG9qWmk5VzQ5U3JYdGV5cGl6dnpnaDJVSUlSVnVOY0tmUEJGcG1iSWFzLURFVm5sMGtwdnJ3Z1V3NjJ5VlVvby0zTjU4NzhTT1pNb3M1MVludUNCcl91bWlrZzY3VVdaZ1VLZGNBclpaT1BUWXpFU2g1UExBU0RYMDZKcG9rdUQwYTdqNzhfZ2F2dUQyWVVfU3Z1RDVzMkp0RnpoNEc0UlZsSTNPLVVLTUw1NVRGZHpMalVmdENMNmZzcWdUYjhqdjcyRUFUemVESmpnYk10NkVHZVZwMVkyOGF0eGREd3VFdUJQT1pQdmlydGx3YW1aMml1Y28tNzFuMVlLUHJob1hhQm51MFhxZHp3eUF4SG04X0tMcHNDY3c4d25EcWNw?oc=5",
+    "source": "Yahoo股市",
+    "time": "2026-12-24 13:10"
+   },
    {
     "title": "記憶體年底拋售潮！DDR5現貨價重挫16%、NAND晶圓初現落底跡象",
     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBwQXRyeDQxc0NpMnJ5bjEyZEM1WndNbkZrM25zWlltbHJpNWl4UmE1Z0JUUDB4VWNPc3RLdU1Pa1g5ZGVIczM3OVgwVE54cWFYRlNQNFNhV1h2ajQ3Smdkc2hKQkRPaDZTd2JYMHJQVQ?oc=5",
@@ -4354,15 +4506,15 @@
     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTEpyS05LVXBBRDZONmF5eU1ONG9FU2xBeDB1TkM1djNIZ1otaU0tRTJFTlRCWGkwOTQ3eXU5Zy13ZGozZng4UjM2NFktd01ZRF9BY25WOEZjU1NGMG5qY3JKOUQ2MER2MFlLQkU2MXh5YkJMYjhkM2ZabFg1N0FyckliWmhVaU54bG1XUk9oTjRRQQ?oc=5",
     "source": "MoneyDJ理財網",
     "time": "2026-12-23 11:57"
-   },
-   {
-    "title": "記憶體循環見頂了嗎？美光毛利率卡在87%，南亞科、華邦電2027 關鍵時程一次看｜產業熱話｜豐雲學堂2026 年 12 月",
-    "url": "https://news.google.com/rss/articles/CBMimwRBVV95cUxOOUp2ODVRZ3lWd2RfbnktZmk2dFk2R210ejh2OXg5STRNYWs5VXFfazlsSjRaTktXamU3VTZKM3FTUnVZTC1scXg4dDF2STBCRG9HZXFMRVlfcTd2cEkyZFV5dk5zTG5VSTlNS040Z1NBczh6cDh5WFRiSnhRNVVRZG9fZTlqUUw1NC1vcUpkc05tMEd3WENkZUozalMtM0hfeUV5ZGw2eHdiRzFKWVRxQjBZUzE3RDlKVHpfUmVvQUdzakItRmdkeDZmRnk1VlJ5TlR6My15WUZUaXpJZjVPbERpN3JRcXY4NlVLaDdFOFJ1eEJzejY4OGUxYXAtVU9Ob19NOXZ0UkVIUFZSQmFobGZnRDJtUFZZZENhT2JNRWF0SFVTQ3JMT1ZuM1lPcDJ0b1Y0ZmRlSkl5WnpEOWRTZ0dQYmhzOFAxSGxDM09aNjc4ZXl0ZFBvV3J1cm41Ql92cVBIVHQ2RzliN2xLbDBXc0JLU1NjRVV4V0JQeTdBNjQzbGgwY2hnLTdUUFVMYVYtc3FlcTA5czJsNnV5ZDNiclBza0RxdGlOQUU0S0g4ZzN5NzhDQldMd0pWS3gzTnNoVkplMnhjNUgySUFJREkyU1g1alZWVW1HRWlXUl8tVG1OakJ1eFFlYVpjNHFvX2RGS2dNcWNMOF9ORWRsNWkwWm1VRXEwM0NlZFEzV19rVHVGbEh6bDJpNW4xbw?oc=5",
-    "source": "永豐金證券",
-    "time": "2026-12-23 10:38"
    }
   ],
   "machine": [
+   {
+    "title": "【13:24 即時新聞】上銀(2049)盤中走強，AI機器人概念延續聚焦",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOTzc1SjUtTHdqR1plZ1B2QklGbGtrUlJldnlCcGREOUE0dmhGUVc5NE5ZVk5pcmt0S2pvLXRKT3RCVW1EY2g1NlJQRjFBa2h3MG1KN3plM0I2bWd3S21OWGJBdVRucTZ6V284dWxVQlFDcFV4eUFoSEx4dWdrM2Ricmo2TEE4Y3QtLUxvSEZB?oc=5",
+    "source": "CMoney投資網誌",
+    "time": "2026-12-24 13:28"
+   },
    {
     "title": "AI 機器人席捲全球！上銀、和大再上榜，六台廠躋身兆元市場？",
     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE42UF9maXlHemxoN19zS1BDNlptcWh0ZTJkb2xkWGpzd0phcWpyZE5NRnpUYkNCdVRLZnVmbDNXWjBSeFBhNFJSVnB5VDR4UFY4bUZXOE90MlNMZw?oc=5",
@@ -4380,12 +4532,6 @@
     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE82UEdob19NN2tRdkNucUc5bms4Z21IMU1Xb0QyYWRpLUhCa3FkLWswOURQQnlwUnctam1ldkdsYTQ4OTU5Smw3M2pKZ2pTNWlqUjhPU2p5MlZ1bmJY?oc=5",
     "source": "鏡週刊Mirror Media",
     "time": "2026-12-24 09:07"
-   },
-   {
-    "title": "大摩140頁機器人重磅報告 點名上銀、和大",
-    "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5ZZTQ5d3pQc25EYjhwcmRYTGFwUDhmQ0VabGsxdks5Y1RjbWljNVd1ZkowcTYwSzBvRjlSUk1TWmNRWk9BUmVHY0VJTWM?oc=5",
-    "source": "聚財網",
-    "time": "2026-12-23 23:39"
    }
   ],
   "epaper": [
@@ -4463,24 +4609,30 @@
    },
    {
     "title": "光通訊下一個爆紅題材是它？Google力推OCS，智邦、啟碁、光聖搶攻百億美元商機-股市最錢線-台股",
-    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9nUW1vT3h0NEdFaERXZFh5SHFUUmRzdi1yTHFDZlIwbGl0cDJuT0ZSTFc0bHpLdG83eURkdnRINVBhREkwRDhYQkxKb0VxeUFyUUxHVFNmN2xnMXJOSDBtelo5d2J3a3lKVWJXVHN6Wm9jenQ1UVpVYQ?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1oVVZGMmZnVUpENkVlV3kxODRWQzl0ekFka3NPTWdFM2FIeDNZMFFTdXZsNHVhZU1ONTV6QkFrN3VvQWI0c0xlOFc3X2RYeXVOenZPb01Gc3NDMXZmX1FqY3FVYndjd3N5eDJVT2FKUTFZb0x1UkE?oc=5",
     "source": "商周財富網",
     "time": "2026-12-24 10:04"
-   },
-   {
-    "title": "【09/16 產業即時新聞】電子中游-通訊設備族群大漲 3.63%：光通訊與CPO題材點火，多檔亮燈漲停引爆買氣",
-    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOTVBJZjVpb0VUTEZZM1hielVqY0piZGxod3ZSOGZUVEVwMzBsVTFrLUdoc25LYkpqdW1UUVBuZEVCYU95Wlg1Rk9aOVk4WElmdGRscGsyWGlqX25qTnE3ZXM2MFJpTlhPX0dVMjVyRmVhOG9sSFJveTlic2dZclV1YUhOTnc4elIxOERBaFdR?oc=5",
-    "source": "CMoney投資網誌",
-    "time": "2026-12-24 05:30"
    },
    {
     "title": "高明鐵擴大在陸布局",
     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBzYlJYamNJT0x3Y2t3RnZMWW5VdXE5V0NmcU1MTmkwekh4NElNa0VJd3lXMS1FLWI1b1lzdjhFN3NpbmFPcGF3SlJFSVJ3T0V0cWV4aGlURUdyUk3SAWBBVV95cUxQQnRlN29HQWR3LWFjS0Y4dTBDX3V6bXlFQU9FdjEzX0lka2haVy1XMzJiZV82azdZdTlNY2VvX2dxQ2g0UUFDZng1U1AzSUdvaUhyTk1VXzVKZEUzVTg5WDI?oc=5",
     "source": "經濟日報",
     "time": "2026-12-23 23:50"
+   },
+   {
+    "title": "竹科通過矽格入駐竹科 斥資10億元擴充AI ASIC CPO等測試布局",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA0cDlMaU1ycTdVVXBsdmtqY1ZtTk50ZzRBVnAxOF9FWmhMclJVYURab1o1YnBGQUctNThnQjZhMmx0M2ltaDl1SmZFWW1fTEhWMXEwa3dxZUg0d9IBX0FVX3lxTFB6ckR1enExbmVfOFlpdzVXSFFFRVJIVmFlcEduRFV3WHpHZVB3Z2ZZX0NZNm1xQTVtX3p0aWROeFQyZmVTdXNzZTk4VTJnWmJpYmp4cUg2Q0RhcF9pNkZB?oc=5",
+    "source": "經濟日報",
+    "time": "2026-12-23 18:25"
    }
   ],
   "network": [
+   {
+    "title": "盤中看盤重點| 陳學進的貼文",
+    "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBSZExiRE9JMWQ2NU4xdFhZS1NTSm9TQjB4NE8tU3FkNXhXV01rcTE2WnlNaUw4aGVhOTN5YU9aclFLVlhkQlNNYw?oc=5",
+    "source": "鉅亨號",
+    "time": "2026-12-23 13:29"
+   },
    {
     "title": "2345 智邦 - 思科創新高卻沒人敢追老AI？別再拿舊地圖找新大陸- 股市爆料同學會",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBwS19PSmpJdjNvVGhqRFlIUkNVM3dwQjBiNTNYemdqVDVLWkY4MTVYejRPcm5CUEotTTZ2TVp5NGhtSzR1YUVhUVdmRVVkNm03UVZnMmI0anQ?oc=5",
@@ -4498,12 +4650,6 @@
     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9nQUFiUzRjSzZscXBNYWxIaDFfeFBNZ0xNN09HVk44YzhjbktSM3VqQnAzNXYtQUhWQUVPSUlRZV90d2pGV1FjSEFxUEw3Tm1HTVHSAVBBVV95cUxPelNBS0pJS0lwNXFLcDFyNFpVbHctb1MtN3VnRU1icU9KVUJycHhRSUtoUGY1R0EzcHhWbXRFTzlHbTkzSk1tUEZaX3p0OERTaQ?oc=5",
     "source": "ETtoday財經雲",
     "time": "2026-12-22 10:58"
-   },
-   {
-    "title": "【焦點速報】PQC換機潮燒網通！精選８檔概念股誰是實力派？誰在跟漲？-起漲K線",
-    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPVVRJRURsR0pHbmUyUUtMT2xOcS1MMWxZRjdKZnlkLWN0RzJ3RnBfbkIyUFpTaWVxOF9weUZmckpnRE8wMG9xcHhZQ1J2V0Ewb1RrUy1OM3NBM3JDWEdIZ3R0LW1Da21xWVoxUWJlN3U2WHlORW13RERWek1WZ1llc3k4ZnU?oc=5",
-    "source": "CMoney投資網誌",
-    "time": "2026-12-22 10:17"
    }
   ],
   "facility": [
@@ -4547,6 +4693,12 @@
    }
   ],
   "passive": [
+   {
+    "title": "禾伸堂（3026）輝達帶動MLCC需求－熱門話題｜股市爆料同學會",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE81SXVIa0h0TEFuUWtDNVJZY0Fxd015cW01TDd4a21TZzRjYUFYRnRYb2lSd2ZqNlBibDlrd2dlUzZjUWlHRi1NejR4bGZYLTNabzVVNmZlUlMxRjVsYVFmNl9LUFMzZVIybjBlTnhkcw?oc=5",
+    "source": "CMoney",
+    "time": "2026-12-23 02:30"
+   },
    {
     "title": "被動元件漲停變開板秀！禾伸堂領衝、國巨*續跌",
     "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE56bHJPcFVuQmlGbmphTFpyWHE3VUNlQWNVRWgweERWUHdLM1FtV2p0SXVWODRuVE4yZ0c0QnYxNE9TZUt2anZuUEdlMFc?oc=5",
