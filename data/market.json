@@ -1,6 +1,6 @@
 {
  "status": {
-  "run": "2026-12-24T15:06+08:00",
+  "run": "2026-12-24T15:23+08:00",
   "ai": "正常"
  },
  "sectors": {
@@ -4484,6 +4484,18 @@
  "news": {
   "memory": [
    {
+    "title": "中國三大科技廠傳重談記憶體長約！陸行之示警：韓廠優勢首現裂縫",
+    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE0zZHFzSkE4U0N5NFhPeWhIXzdyQnc1dDJIOGpkQ2NRNGZOSURtUksxYmJFVVNVenFNdnl2cDh6Y1ctWFk5SzBYb292OWNVWTQ?oc=5",
+    "source": "TVBS新聞",
+    "time": "2026-12-24 15:24"
+   },
+   {
+    "title": "全球DRAM供需前景現分歧 市調機構預估明年轉向供過於求3%",
+    "url": "https://news.google.com/rss/articles/CBMi4wJBVV95cUxNTGRuZWVhM0UyQWVIem93Nko2azVfT0JPYS1RcjMtNmJ5elA2ejYxcVU3dVo2NTZxa1dlYWU4MXhxSjkzcDdJSVM2SkMxSDRNdWFCMHF3MGp2WndHd1Y1d20tT04zQzlYeTlXZlBjbG8zX2N5SG41YmtveHRvSDVtT1hicHlXZXp1N0FERWszQTlkODN3ek01TUdKZVpjWk84WkY4UDdXV3hKM2hwWF9pcTIzUXk0NGlyQWlLc1ZTWFhVVmRvN3Bud1N5dlVDVzhPUk5nbnpBU0FQaFdPb2VlOFFnZmpPeTJQbkFvOW1TdHczUzlVRmM4MDdkUDJHNW5vbWV4b3pnOFB1aVZ1Z1NPU0JlaDhfc0hKQlRRT0c3cHVCaWdQTGNuTXFpWVlUQjFRTXhHdm5qbTYtUGktQ00xb204TnZ5bjhnNFpfQ3dUMXpHT0thblliRTBNRFVuUURwRXBN?oc=5",
+    "source": "LIFE 生活網",
+    "time": "2026-12-24 15:20"
+   },
+   {
     "title": "華東法說會／看好明年營運更旺 DRAM封測委外需求升溫、爭取調漲報價",
     "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1kRHVFaDVGU0RSdzhKRUxkUFhwYURqdzBtVWEySV83WDJReEh1RzNlRzN2VDNVMGozOHVhajFHU21DVDNQZ3dCUDM1NmtrVlU50gFWQVVfeXFMUF9UOHpUXzcwaWYySGFCVzJjRkE2OEJGZ0ZXcGExYVBoSTBvQ0l6VE0tYm11TTVEZGpRNHBaSWlEVGpONkpiNFJVMDR6dWl4R2VBQXBqbmc?oc=5",
     "source": "UDN",
@@ -4494,18 +4506,6 @@
     "url": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxPQlRjYXJ1OVItTG5BREotcmZKd3F6a0JYWkhVRktDVWktQjNmSkZVVWRFekdPSGFOT2g3RU9EM1BSa2ktODQ2bVhIZUFGZ183V2IxNDhhX0IyOG9qWmk5VzQ5U3JYdGV5cGl6dnpnaDJVSUlSVnVOY0tmUEJGcG1iSWFzLURFVm5sMGtwdnJ3Z1V3NjJ5VlVvby0zTjU4NzhTT1pNb3M1MVludUNCcl91bWlrZzY3VVdaZ1VLZGNBclpaT1BUWXpFU2g1UExBU0RYMDZKcG9rdUQwYTdqNzhfZ2F2dUQyWVVfU3Z1RDVzMkp0RnpoNEc0UlZsSTNPLVVLTUw1NVRGZHpMalVmdENMNmZzcWdUYjhqdjcyRUFUemVESmpnYk10NkVHZVZwMVkyOGF0eGREd3VFdUJQT1pQdmlydGx3YW1aMml1Y28tNzFuMVlLUHJob1hhQm51MFhxZHp3eUF4SG04X0tMcHNDY3c4d25EcWNw?oc=5",
     "source": "Yahoo股市",
     "time": "2026-12-24 13:10"
-   },
-   {
-    "title": "記憶體年底拋售潮！DDR5現貨價重挫16%、NAND晶圓初現落底跡象",
-    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBwQXRyeDQxc0NpMnJ5bjEyZEM1WndNbkZrM25zWlltbHJpNWl4UmE1Z0JUUDB4VWNPc3RLdU1Pa1g5ZGVIczM3OVgwVE54cWFYRlNQNFNhV1h2ajQ3Smdkc2hKQkRPaDZTd2JYMHJQVQ?oc=5",
-    "source": "知新聞",
-    "time": "2026-12-24 10:49"
-   },
-   {
-    "title": "記憶體空頭來臨？ 台股18檔總分析",
-    "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQSGN2R2hrRDhyOW9qNXltZ0tTYVJHblVHMUwtT0hoclpQcU05Rk4tZXZMU25iUnh2SGM2bFg4RnhCc2pkTVJqalZWdmVaNjBNc0xFcE1HNFNJaExaYXROd3J4d1BhTWtPNzFFcG53SWk3UjVZc0o0bUFnUlMydllVOFZyZUhYTFRaQjJJWGRQWEhEczl3RjNzZmEwMXhxUC1zVktNTk5yTlQzVjk3NmxNX2dkdkdHdGNnbURBUUtBU2VCTXFKOThJYTNhMzktSXFGSnRwenBYNERTMTRNa21SUVhDcFU1SFRJeXQ4dUtrNFd5czg?oc=5",
-    "source": "Yahoo新聞",
-    "time": "2026-12-24 07:50"
    }
   ],
   "machine": [
@@ -4655,9 +4655,9 @@
   "facility": [
    {
     "title": "貿協示警 AI 投資三大風險 工程三雄手握1,691億現金最強",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBsNE05TFBtdTRNcWREVVJIa2NRNDU2WGotaHNNVmYzU051aXdLV2pNR0g1NURyYVRaakFHZzd6NGVHcmJoMG41OTNOVE1YZ0lfcGUtNFBWeEZJd9IBX0FVX3lxTE5RclFNekZXTEM0c3NxeHYtakVRd0Z6RG1zRUVlSGVQeTgyZEg3VWFuZUtmaDI2TVdCSDc3TXRJd2tOX2tJUWxpQ0pMMV9iNDlDVjFsVGF4OXRScU8yaDhB?oc=5",
-    "source": "經濟日報",
-    "time": "2026-12-23 11:00"
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBNcE9QTE5ieGVKc3NVSHFHcGVBQy1RWUNGR0pMZkNJRVZGLVQxeUNaWl9zQ0tsWHRiSlZ5d1BXM1JpUC1JYlJ5MlZneTVLeUlERGg5UTRR0gFWQVVfeXFMUE1wT1BMTmJ4ZUpzc1VIcUdwZUFDLVFZQ0ZHSkxmQ0lFVkYtVDF5Q1paX3NDS2xYdGJKVnl3UFczUmlQLUliUnkyVmd5NUt5SUREaDlRNFE?oc=5",
+    "source": "udn",
+    "time": "2026-12-23 23:35"
    },
    {
     "title": "德州晶圓廠大戰 台鏈搶建廠商機",
