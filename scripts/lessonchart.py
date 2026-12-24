@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""教學筆記的當日線圖：找出他講這個觀念時談到的股票，畫到直播當天為止，永久保存。
+
+輸出 data/lk/<影片代號>.json：{教學標題: 線圖與說明}。找不到對應股票的教學不輸出，網頁改用歷史案例並註明。
+說明文字全部由股價算出，不需要 AI。
+"""
+import datetime as dt
+import json
+import os
+import re
+
+# 觀念 -> (教學文字要出現的詞, 個股筆記要出現的詞)
+CONCEPT = [
+    ("bias", r"乖離|偏離均線|嚴重偏離|葛蘭碧", r"乖離|離季線|離均線|往季線|回測季線|季線"),
+    ("deduct", r"扣抵", r"扣抵"),
+    ("div", r"背離", r"背離"),
+    ("gap", r"缺口|跳空", r"缺口|跳空"),
+    ("vtop", r"高檔.{0,6}爆|頭部.{0,4}大量|爆巨量|高檔爆量", r"高檔.{0,8}(爆|大量|巨量)|爆.{0,4}巨量|頭部|高檔量"),
+    ("vlow", r"底部.{0,4}爆量|底部爆", r"(底部|低檔).{0,8}(爆|大量|放量)|爆量"),
+    ("cost", r"成本|國安基金|官股|吃貨|本益比", r"成本|均價|國安|官股"),
+    ("squeeze", r"糾結|均線發散|多頭排列|1-?2-?3|半年線", r"糾結|多頭排列|站上.{0,6}(季線|半年線|年線)|過季線|突破季線|半年線|年線"),
+    ("guard", r"35 ?日|續抱|防守", r"35 ?日|續抱|防守|守住"),
+    ("break60", r"破季線|季線下彎", r"跌破季線|季線下彎|破季線|反彈.{0,8}季線"),
+    ("ma", r"季線|月線|均線", r"季線|月線|均線"),
+    ("base", r"打底|底部|低位階|起漲點|歷史支撐|利空", r"打底|底部|低檔|位階|起漲|築底|利空"),
+    ("top", r"頭肩頂|頸線|熱門|追高|補跌", r"頭部|頸線|熱門|追高|追買|補跌|高檔"),
+    ("volume", r"成交量|量能|量縮|無量|月均量", r"量縮|量能|成交量|放量|爆量|無量"),
+    ("chips", r"倒貨|凌亂|棄守|結帳|汰弱|換股|ETF", r"(?:法人|投信|外資|ETF|主力).{0,14}(?:賣|砍|出清|倒|拋)|倒貨|拋售|結帳|換股|凌亂|棄守"),
+    ("chips", r"投信|法人|籌碼|大戶|套牢", r"買超|連續買|持股比例|大戶|沒有.{0,6}套牢|無套牢|布局"),
+]
+SKIP = re.compile(r"詐|配息|金控|匯率因素|理財群組")
+INDEX = re.compile(r"大盤|指數|台股|加權|台指|\d{2},?\d{3} ?點")
+EX = re.compile(r"為例|範例|示範|舉例|教學")
+
+
+def sma(a, n):
+    out, s = [], 0.0
+    for i, x in enumerate(a):
+        s += x - (a[i - n] if i >= n else 0)
+        out.append(round(s / n, 2) if i >= n - 1 else None)
+    return out
+
+
+def ema(a, n):
+    e, out = a[0], []
+    for x in a:
+        e += (x - e) * 2 / (n + 1)
+        out.append(e)
+    return out
+
+
+def fmt(x):
+    return "{:,.0f}".format(x) if x >= 100 else "{:,.1f}".format(x).replace(".0", "")
+
+
+def md(d):
+    return "%d/%d" % (int(d[5:7]), int(d[8:10]))
+
+
+def pick(lesson, video):
+    """回傳 (觀念, 代號, 來源, 他當時對這檔的說明)。來源：screen 他當時舉的例、same 同一段談到、day 當天談到、index 大盤"""
+    text = lesson["title"] + "。" + "。".join(lesson["points"])
+    if SKIP.search(lesson["title"]):
+        return None
+    hit = [(k, w) for k, r, w in CONCEPT if re.search(r, lesson["title"])] or [(k, w) for k, r, w in CONCEPT if re.search(r, text)]
+    if not hit:
+        return None
+    key, word = hit[0]
+    notes = [(s, n) for s in video["stocks"] if not s.get("check") and re.fullmatch(r"\d{4}", s["code"]) for n in s.get("notes", [])]
+
+    def near(code):
+        c = sorted((abs(n["t"] - lesson["t"]), n["text"]) for s, n in notes if s["code"] == code)
+        return c[0][1] if c else ""
+    if re.fullmatch(r"\d{4}", str(lesson.get("code") or "")):
+        return key, lesson["code"], "screen", near(lesson["code"])
+    if lesson.get("code") == "TAIEX":
+        return key, "TAIEX", "index", ""
+    for s in video["stocks"]:                                   # 教學文字直接點名
+        if len(s["name"]) >= 2 and s["name"] not in ("大量", "正文", "世界", "全新", "精華", "統一") and s["name"].split("-")[0] in text \
+                and re.fullmatch(r"\d{4}", s["code"]) and not s.get("check"):
+            return key, s["code"], "screen", near(s["code"])
+    if INDEX.search(lesson["title"]) or lesson["category"] == "大盤判讀" or key == "guard" and "指數" in text or re.search(r"60 ?分", lesson["title"]):
+        return key, "TAIEX", "index", ""
+    best = None
+    for s, n in notes:
+        m = len(re.findall(word, n["text"]))
+        gap = abs(n["t"] - lesson["t"])
+        if not m:
+            continue
+        if gap > 900 and m < 2 and not EX.search(n["text"]):      # 隔太久又只是順帶一提，不硬配
+            continue
+        score = min(m, 3) * 2 + (4 if gap <= 180 else 2 if gap <= 600 else 0) + (2 if EX.search(n["text"]) else 0) - gap / 3600
+        if best is None or score > best[0]:
+            best = (score, s["code"], "same" if gap <= 180 else "day", n["text"])
+    if best:
+        return key, best[1], best[2], best[3]
+    return (key, "TAIEX", "index", "") if INDEX.search(text) else None
+
+
+def chart(key, bars, date, name, index=False, said=""):
+    bars = [b for b in bars if b[0] <= date and b[5] > 0]
+    if len(bars) < 80:
+        return None
+    n = len(bars) - 1
+    O, H, L, C, V = ([b[i] for b in bars] for i in range(1, 6))
+    a = max(0, n - 89)
+    u = "點" if index else "元"
+    ma = {"guard": (35, 60), "squeeze": (20, 60, 120) if len(bars) > 125 else (5, 20, 60)}.get(key, (20, 60))
+    M = {k: sma(C, k) for k in set(ma) | {20, 60}}
+    vm = sma(V, 20)
+    nm = {5: "5 日線", 20: "月線", 35: "35日線", 60: "季線", 120: "半年線"}
+    st, mk, o = [], [], {}
+    d = [b[0] for b in bars]
+    pct = lambda x, y: round(abs(y / x - 1) * 100)
+
+    def add(t, *m):
+        st.append(t)
+        if m:
+            mk.append([m[0] - a, m[1], len(st)] + list(m[2:]))
+
+    def slope(k):
+        m = M[k]
+        r = m[n] / m[n - 5] - 1 if m[n - 5] else 0
+        return "往上" if r > .003 else "往下" if r < -.003 else "走平"
+
+    def where(k, dx=0):
+        m = M[k][n]
+        r = C[n] / m - 1
+        pos = "幾乎貼著" if abs(r) < .01 else ("在%s之上，高出 %d%%" if r > 0 else "在%s之下，低了 %d%%") % (nm[k], round(abs(r) * 100))
+        if abs(r) < .01:
+            pos += nm[k]
+        add("%s 收 %s %s，%s。%s約 %s %s，正%s。" % (md(d[n]), fmt(C[n]), u, pos, nm[k], fmt(m), u, slope(k)), n, "d" if r < 0 else "u", dx)
+
+    def cross(k):
+        m = M[k]
+        for i in range(n, max(a, k), -1):
+            if (C[i] > m[i]) != (C[i - 1] > m[i - 1]):
+                return i, C[i] > m[i]
+        return None
+
+    def spike(lo, hi, need=1.8):
+        c = [(V[i] / vm[i - 1], i) for i in range(max(lo, 21), hi + 1) if vm[i - 1]]
+        c = max(c) if c else (0, 0)
+        return c if c[0] >= need else None
+
+    def volume_now():
+        r = V[n] / vm[n]
+        add("%s 成交量是近 20 天平均的 %d%%，%s。" % (md(d[n]), round(r * 100), "量能不足，漲跌先打折看" if r < .8 else "量有放大" if r > 1.2 else "和平常差不多"), n, "v", -6)
+
+    top = max(range(a, n + 1), key=lambda i: H[i])
+    bot = min(range(a, n + 1), key=lambda i: L[i])
+    if key == "gap":
+        g = []
+        for i in range(a + 1, n + 1):
+            if L[i] > H[i - 1] * 1.005:
+                f = next((j for j in range(i + 1, n + 1) if L[j] <= H[i - 1]), None)
+                g.append((i, H[i - 1], L[i], f, "up"))
+            elif H[i] < L[i - 1] * .995:
+                f = next((j for j in range(i + 1, n + 1) if H[j] >= L[i - 1]), None)
+                g.append((i, H[i], L[i - 1], f, "dn"))
+        up = [x for x in g if x[4] == "up"]                     # 他講的多半是向上跳空，取最近兩個
+        big = up[-2:] or g[-2:]
+        if not big:
+            return None
+        o["zn"] = []
+        for i, lo, hi, f, w in big:
+            o["zn"].append([i - 1 - a, (f or n) - a, lo, hi])
+            add("%s 向%s跳空，%s 到 %s %s沒有成交，是%s。%s" % (md(d[i]), "上" if w == "up" else "下", fmt(lo), fmt(hi), u, "支撐缺口" if w == "up" else "壓力缺口",
+                "%s 已經補完。" % md(d[f]) if f else "到 %s 還沒補完。" % md(date)), i, "d" if w == "up" else "u")
+        where(20)
+    elif key == "div":
+        e = [x - y for x, y in zip(ema(C, 12), ema(C, 26))]
+        sg = ema(e, 9)
+        o["macd"] = [[round(x, 2), round(y, 2)] for x, y in zip(e, sg)][a:]
+        lows = [i for i in range(a + 3, n + 1) if L[i] == min(L[max(a, i - 4):i + 5])]
+        pair = next(((x, y) for y in reversed(lows) for x in reversed(lows) if 5 <= y - x <= 45 and L[y] < L[x] and L[y] == min(L[x:y + 1])), None)
+        if not pair:
+            return None
+        x, y = pair
+        ok = e[y] > e[x]
+        o["tl"], o["ml"] = [[x - a, L[x], y - a, L[y]]], [[x - a, y - a]]
+        add("%s 低點 %s %s。" % (md(d[x]), fmt(L[x]), u), x, "d", -8)
+        add("%s 再破底，到 %s %s。" % (md(d[y]), fmt(L[y]), u), y, "d")
+        add("MACD 黃線的低點%s" % ("比前一次高，價格破底、指標沒破底，日 K 上就是低檔背離。" if ok else "也跟著破底，日 K 上還沒有背離。他看的是 60 分 K，時間較短，結果可能不同。"), y, "m")
+        where(20)
+    elif key in ("vtop", "vlow", "volume"):
+        s = spike(a, n)
+        if key != "volume":                                     # 低檔找收紅的大量，高檔找靠近高點的大量
+            lo_, hi_ = min(L[a:]), max(H[a:])
+            c = [(V[i] / vm[i - 1], i) for i in range(max(a, 21), n + 1) if vm[i - 1] and V[i] / vm[i - 1] >= 1.8 and
+                 (C[i] >= O[i] and (C[i] - lo_) / (hi_ - lo_) < .5 if key == "vlow" else (H[i] - lo_) / (hi_ - lo_) > .6)]
+            s = max(c) if c else None
+            if not s:
+                return None
+        if key == "volume" or not s:
+            r = [i for i in range(n - 9, n + 1) if V[i] < vm[i]]
+            add("最近 10 個交易日，有 %d 天的量低於黃線（近 20 天平均量）。%s" % (len(r), "量能不足。" if len(r) >= 6 else "量能還可以。"), n - 5, "v")
+        if s:
+            r, i = s
+            o["hot"] = [i - a]
+            o["ln"] = [[L[i], "爆量低點 " + fmt(L[i]), "#ffd84d", i - a, "r"]]
+            pos = (C[i] - min(L[a:i + 1])) / max(max(H[a:i + 1]) - min(L[a:i + 1]), 1e-9)
+            add("%s 爆出平常 %.1f 倍的量，位置在這段走勢的%s。" % (md(d[i]), r, "高檔" if pos > .66 else "低檔" if pos < .34 else "中段"), i, "v")
+            b = next((j for j in range(i + 1, n + 1) if C[j] < L[i]), None)
+            if i == n:
+                add("記住當天低點 %s %s，之後跌破就是轉弱。" % (fmt(L[i]), u))
+            else:
+                add("當天低點 %s %s，%s" % (fmt(L[i]), u, ("%s 一度跌破，後來又站回。" % md(d[b]) if C[n] > L[i] else "%s 收盤跌破，爆量那天買的人套牢。" % md(d[b])) if b else "到 %s 都沒有收盤跌破，還守得住。" % md(date)), *((b, "d") if b else ()))
+        volume_now() if key == "volume" else where(60)
+    elif key == "deduct":
+        k = n - 59
+        o["ln"] = [[C[k], "扣抵值 " + fmt(C[k]), "#22e5ff", max(0, k - a), "r"]]
+        add("季線的扣抵值是 60 天前（%s）的 %s %s。" % (md(d[k]), fmt(C[k]), u), max(k, a), "u")
+        add("%s 收 %s %s，%s扣抵值，季線接下來會%s。" % (md(d[n]), fmt(C[n]), u, "高於" if C[n] > C[k] else "低於", "往上彎" if C[n] > C[k] else "往下彎"), n, "d")
+    elif key in ("cost", "chips"):
+        w = range(n - 59, n + 1)
+        cv = [None] * len(C)
+        for i in range(max(59, a), n + 1):
+            r = range(i - 59, i + 1)
+            cv[i] = round(sum((H[j] + L[j] + C[j]) / 3 * V[j] for j in r) / sum(V[j] for j in r), 2)
+        M = {61: cv}
+        ma = (61,)
+        ab = sum(V[i] for i in w if (H[i] + L[i] + C[i]) / 3 > C[n]) / sum(V[i] for i in w)
+        r = C[n] / cv[n] - 1
+        add("藍線是近 60 天全市場買進的平均成本，約 %s %s。" % (fmt(cv[n]), u), max(a, n - 40), cv[max(a, n - 40)] or C[n])
+        add("%s 收 %s %s，和平均成本差不多。" % (md(d[n]), fmt(C[n]), u) if abs(r) < .025 else "%s 收 %s %s，%s平均成本 %d%%，%s。" % (md(d[n]), fmt(C[n]), u, "高於" if r > 0 else "低於", round(abs(r) * 100), "多數人賺錢，套牢壓力較小" if r > 0 else "多數人套牢，漲回來會有賣壓"), n, "d" if r < 0 else "u")
+        add("近 60 天的成交量，有 %d%% 發生在比現在高的價位。" % round(ab * 100))
+    elif key in ("base", "top"):
+        i, j = bot, top
+        o["ln"] = [[L[i], "低點 " + fmt(L[i]), "#5fe07f", 0], [H[j], "高點 " + fmt(H[j]), "#ff9a3d", 0, "r"]]
+        add("這段期間最高 %s %s（%s）。%s 收 %s %s，%s。" % (fmt(H[j]), u, md(d[j]), md(d[n]), fmt(C[n]), u, "就在高點附近" if pct(H[j], C[n]) < 3 else "從高點跌了 %d%%" % pct(H[j], C[n])), j, "u")
+        add("最低 %s %s（%s），%s。" % (fmt(L[i]), u, md(d[i]), "剛在破底，還沒打底" if n - i <= 3 else "之後 %d 個交易日沒有再破底" % (n - i)), i, "d")
+        where(60, -6)
+    else:
+        for c, k in sorted((cross(k), k) for k in ma[::-1][:2] if cross(k)):
+            if c:
+                add("%s %s%s（收 %s %s）。" % (md(d[c[0]]), "站上" if c[1] else "跌破", nm[k], fmt(C[c[0]]), u), c[0], "d" if c[1] else "u")
+        where(35 if key == "guard" else 60, 6)
+        if key == "bias":
+            r = C[n] / M[60][n] - 1
+            add("離季線%s，%s。" % (("%d%%" % round(abs(r) * 100)), "偏離大，容易往季線靠" if abs(r) > .15 else "偏離不算大"))
+        volume_now()
+    lo, hi = min(L[a:]), max(H[a:])                             # 他提到的價位，落在圖的範圍內才畫
+    seen = []
+    for x in re.findall(r"(\d[\d,]*(?:\.\d+)?) ?元", said):
+        x = float(x.replace(",", ""))
+        if lo * .93 <= x <= hi * 1.07 and all(abs(x / y - 1) > .04 for y in seen) and len(seen) < 2:
+            seen.append(x)
+            o.setdefault("ln", []).append([x, "他提到 " + fmt(x), "#ffffff", 0])
+    w = slice(a, n + 1)
+    o.update(key=key, name=name, ix=int(index), b=[[b[0]] + [round(x, 2) for x in b[1:5]] + [int(b[5])] for b in bars[w]],
+             ma={str(k): M[k][w] for k in ma}, vma=[round(x) if x else None for x in vm[w]], steps=st, mk=mk, end=d[n])
+    return o
+
+
+def update(videos, data, names, fetch, log, limit=40):
+    """fetch(code) 回傳日 K；data 是資料夾。已完成且資料到當天的不重做。"""
+    cache = {}
+
+    def bars(code, date):
+        if code not in cache:
+            try:
+                with open(os.path.join(data, "k", code + ".json"), encoding="utf-8") as f:
+                    cache[code] = [b for b in json.load(f)["d"] if b[5] > 0]
+            except (OSError, ValueError, KeyError):
+                cache[code] = []
+            cache[code, "net"] = False
+        if (not cache[code] or cache[code][-1][0] < date) and not cache[code, "net"] and cache.get("fails", 0) < 6:
+            cache[code, "net"] = True
+            try:
+                b = [x for x in fetch(code) if x[5] > 0]
+                if b and (not cache[code] or b[-1][0] >= cache[code][-1][0]):
+                    cache[code] = b
+            except Exception as e:
+                cache["fails"] = cache.get("fails", 0) + 1
+                log("教學線圖", code, "股價讀取失敗：", e)
+        return cache[code]
+    os.makedirs(os.path.join(data, "lk"), exist_ok=True)
+    today = dt.date.today()
+    for v in videos[:limit]:
+        if v["source"] != "ai" or not v.get("lessons"):
+            continue
+        path = os.path.join(data, "lk", v["id"] + ".json")
+        try:
+            with open(path, encoding="utf-8") as f:
+                old = json.load(f)
+        except (OSError, ValueError):
+            old = {}
+        new = {}
+        fresh = (today - dt.date.fromisoformat(v["date"])).days <= 5
+        for l in v["lessons"]:
+            try:
+                p = pick(l, v)
+                if not p:
+                    continue
+                key, code, src, said = p
+                x = old.get(l["title"])
+                if not (x and x.get("code") == code and x["key"] == key and x.get("said") == said and (x["end"] >= v["date"] or not fresh)):
+                    x = chart(key, bars(code, v["date"]), v["date"], "加權指數" if code == "TAIEX" else "%s %s" % (names.get(code, code).strip("*"), code), code == "TAIEX", said)
+                if x:
+                    x.update(code=code, src=src, said=said)
+                    new[l["title"]] = x
+            except Exception as e:
+                log("教學線圖", v["date"], l.get("title"), "失敗：", repr(e))
+                if l["title"] in old:
+                    new[l["title"]] = old[l["title"]]
+        if new and new != old:
+            with open(path + ".tmp", "w", encoding="utf-8") as f:
+                json.dump(new, f, ensure_ascii=False, separators=(",", ":"))
+            os.replace(path + ".tmp", path)
+            log("教學線圖", v["date"], len(new), "/", len(v["lessons"]))

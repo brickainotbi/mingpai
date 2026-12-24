@@ -327,7 +327,7 @@ SCHEMA = {
         "lessons": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
             "category": {"type": "STRING", "enum": CATEGORIES}, "title": {"type": "STRING"},
             "points": {"type": "ARRAY", "items": {"type": "STRING"}}, "t": {"type": "STRING"},
-            "diagram": {"type": "STRING", "enum": DIAGRAMS}},
+            "diagram": {"type": "STRING", "enum": DIAGRAMS}, "code": {"type": "STRING"}},
             "required": ["category", "title", "points", "t", "diagram"]}},
         "industries": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
             "name": {"type": "STRING"}, "view": {"type": "STRING"},
@@ -348,6 +348,7 @@ PROMPT = """這是台股分析師張震盤中直播的其中一段（本段從�
   levels：他提到這檔的關鍵價位，每項寫成「價位：意義」，例如「984 元：季線，反彈第一關」，最多 5 項，沒有就空陣列。只列均線、支撐、壓力、成本、目標、停損等有操作意義的價位，不要列當下成交價、漲跌停價。
 - highlights：本段內容重點 3 到 6 則，依時間排列。title 14 字內；text 用你自己的話寫 60 到 120 字，讓沒看影片的人也能懂他的論點與結論，包含他提到的指數點位與條件。
 - lessons：他教的股票觀念（均線、扣抵、背離、量能、缺口、位階、資金控管等）。title 12 字內；points 3 到 5 點，每點 60 字內，寫清楚判斷方法、條件與該怎麼做，用你自己的話，不要逐字稿。只寫長期適用的方法；只適用當時的點位、族群名單、換股建議、事件時程放在 highlights 或 industries，不要放 lessons。同一個觀念只寫一則。
+  code：他講這個觀念時，畫面上用來舉例的那檔股票代號（四碼，看畫面左上角）；用大盤或加權指數舉例就填 TAIEX；沒有舉例或看不清楚就填空字串，不要猜。
   diagram 選一個意思真的相符的教學案例圖，沒有相符的就填 none，不要硬選：
     ma_cross 均線糾結後散開；three_ma 依序站上季線、半年線、年線；ma_deduct 扣抵值；ma_resist 跌破季線後反彈遇壓；ma_support 回測均線守住；guard 大盤跌破 35 日線；hold 沒跌破均線就續抱；bias 乖離過大；
     divergence_low 低檔背離；divergence_high 高檔背離；volume_low 大盤量能不足；volume_high 低檔爆量；volume_top 高檔爆量；volume_pull 拉高出貨、量大不漲；gap 缺口；breakout 突破後拉回量縮；double_bottom 雙底；head_top 頭部跌破；bad_news 利空不跌；
@@ -500,7 +501,8 @@ def merge(parts, quotes, date):
                     continue
                 lessons.append({"category": l["category"], "title": clip(l["title"], 24), "t": at(l.get("t")),
                                 "points": [clip(p, 100) for p in l.get("points", [])][:5],
-                                "diagram": l.get("diagram") if l.get("diagram") in DIAGRAMS else "none"})
+                                "diagram": l.get("diagram") if l.get("diagram") in DIAGRAMS else "none",
+                                **({"code": l["code"]} if l.get("code") == "TAIEX" or l.get("code") in quotes and len(l["code"]) == 4 else {})})
         for i in r.get("industries", []):
             n = clip(i.get("name"), 16)
             if n and n not in inds:
@@ -611,6 +613,12 @@ def update_news(market, themes):
             log("新聞", t["name"], "失敗：", e)
 
 
+def finmind_k(code):
+    j = json.loads(get("https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=%s&start_date=%s" % (
+        code, (dt.date.today() - dt.timedelta(days=420)).isoformat()), tries=2))
+    return [[r["date"], r["open"], r["max"], r["min"], r["close"], r["Trading_Volume"]] for r in j["data"] if r["close"]]
+
+
 # ---------- 封存 ----------
 def archive(videos, index):
     """主檔只留最近 RECENT 場，其餘依月份移到 data/archive，永久保存。"""
@@ -710,6 +718,11 @@ def main():
     prices["updated"] = status["run"]
     save("prices.json", prices, compact=True)
 
+    try:                                   # 教學配當日線圖；失敗不影響其他資料，下次再補
+        import lessonchart
+        lessonchart.update(videos, DATA, load("names.json", {}), finmind_k, log)
+    except Exception as e:
+        log("教學線圖失敗：", repr(e))
     update_industry(codes)
     update_news(market, themes)
     market["status"] = status
