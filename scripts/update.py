@@ -607,6 +607,43 @@ def update_news(market, themes):
             log("新聞", t["name"], "失敗：", e)
 
 
+# ---------- 教學圖用的真實 K 線（只抓一次） ----------
+def yahoo_k(sym, rng, step):
+    j = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=%s&interval=%s" % (urllib.parse.quote(sym), rng, step), tries=2))
+    r = j["chart"]["result"][0]
+    q = r["indicators"]["quote"][0]
+    fmt = "%Y-%m-%d" if step == "1d" else "%Y-%m-%d %H:%M"
+    return [[dt.datetime.fromtimestamp(t, TZ).strftime(fmt)] + [round(x, 2) for x in b[:4]] + [int(b[4] or 0)]
+            for t, *b in zip(r["timestamp"], q["open"], q["high"], q["low"], q["close"], q["volume"]) if None not in b[:4]]
+
+
+def finmind_k(code):
+    j = json.loads(get("https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=%s&start_date=2025-01-01" % code, tries=2))
+    return [[r["date"], r["open"], r["max"], r["min"], r["close"], r["Trading_Volume"]] for r in j["data"] if r["close"]]
+
+
+def fetch_k(codes, prices):
+    fails = 0
+    for code in ["TAIEX"] + sorted(codes):
+        if os.path.exists(os.path.join(DATA, "k", code + ".json")) or fails > 8:
+            continue
+        out = {}
+        sym = "^TWII" if code == "TAIEX" else code + (".TWO" if prices["stocks"].get(code, {}).get("market") == "TWO" else ".TW")
+        for key, fns in (("d", (lambda: yahoo_k(sym, "2y", "1d"), lambda: finmind_k(code))), ("h", (lambda: yahoo_k(sym, "6mo", "60m"),))):
+            for fn in fns:
+                try:
+                    out[key] = fn()
+                    break
+                except Exception as e:
+                    log("K 線", code, key, "失敗：", e)
+        if out.get("d"):
+            save("k/%s.json" % code, out, compact=True)
+            fails = 0
+        else:
+            fails += 1
+        time.sleep(1)
+
+
 # ---------- 封存 ----------
 def archive(videos, index):
     """主檔只留最近 RECENT 場，其餘依月份移到 data/archive，永久保存。"""
@@ -710,6 +747,10 @@ def main():
     update_news(market, themes)
     market["status"] = status
     save("market.json", market)
+    try:
+        fetch_k(codes, prices)
+    except Exception as e:
+        log("K 線失敗：", e)
     log("完成。影片", len(videos), "支，股票", len(codes), "檔")
 
 
