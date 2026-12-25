@@ -67,6 +67,14 @@ def health():
         bad.append("尚未整理，請趁影片下架前處理：" + "、".join(late))
     if p.get("taiex") and (now.date() - dt.date.fromisoformat(p["taiex"][-1][0])).days > 12:
         bad.append("股價超過 12 天沒有更新")
+    try:
+        ck = json.load(open("data/check.json", encoding="utf-8"))
+        if (now.date() - dt.date.fromisoformat(ck["run"][:10])).days > 4:
+            bad.append("教學圖超過 4 天沒有核對")
+        if ck.get("nopic"):
+            bad.append("歷史範例圖核對不符，已先隱藏：" + "、".join(x[0] for x in ck["nopic"]))
+    except (OSError, ValueError, KeyError):
+        bad.append("教學圖核對沒有產生結果")
     if bad:
         print("::error::" + "；".join(bad))
         sys.exit(1)

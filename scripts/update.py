@@ -435,6 +435,26 @@ def ask_gemini(vid, a, b, best=False):
     raise QuotaError(last)
 
 
+def ask_text(prompt):
+    """文字核對用，一次一小段文字；所有模型都不能用就丟出 QuotaError"""
+    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0, "responseSchema": {
+                "type": "OBJECT", "required": ["chart", "card", "why"],
+                "properties": {"chart": {"type": "BOOLEAN"}, "card": {"type": "BOOLEAN"}, "why": {"type": "STRING"}}}}}
+    last = "沒有可用的模型"
+    for model in list(MODELS):
+        try:
+            r = json.loads(get("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % model, json.dumps(body).encode(),
+                               {"Content-Type": "application/json", "x-goog-api-key": KEY}, timeout=90, tries=1))
+            time.sleep(5)                  # 免費額度有每分鐘上限
+            return json.loads("".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"] if not p.get("thought")))
+        except urllib.error.HTTPError as e:
+            last = "%s HTTP %s" % (model, e.code)
+        except (KeyError, IndexError, ValueError, OSError, http.client.HTTPException) as e:
+            last = "%s %s" % (model, type(e).__name__)
+    raise QuotaError(last)
+
+
 def clip(s, n):
     s = re.sub(r"\s+", " ", str(s or "")).strip()
     return s[:n]
@@ -768,6 +788,12 @@ def main():
             log("個股 60 分 K 測試：", len(b), "根，", b[0][0], "到", b[-1][0], b[-1][4])
     except Exception as e:
         log("教學線圖失敗：", repr(e))
+    try:                                   # 教學筆記核對：範例圖、卡片、線圖和他說的是否一致；不符的網頁不顯示
+        import pagecheck
+        with open("index.html", encoding="utf-8") as f:
+            pagecheck.run(videos, DATA, f.read(), ask_text if KEY else None, log)
+    except Exception as e:
+        log("教學核對失敗：", repr(e))
     try:                                   # 教學筆記「現在哪些股票符合」；失敗就保留上一次結果
         import fit
         if prices.get("taiex"):
