@@ -37,6 +37,7 @@ MAX_VIDEOS = 3         # 每次最多分析幾支影片，避免超過免費額�
 KEEP_DAYS = 90         # 走勢圖用的交易日數；起算價另外跟著筆記永久保存
 RECENT = 40            # 主檔保留最近幾場，更早的移到 data/archive 依月份永久保存
 
+SIDES = ["看大盤", "找買點", "何時賣", "看籌碼", "管風險"]
 CATEGORIES = ["均線與扣抵", "背離與指標", "量能與爆量", "型態與缺口", "大盤判讀", "籌碼與法人", "資金與風險", "產業與基本面"]
 DIAGRAMS = ["ma_cross", "three_ma", "ma_deduct", "ma_resist", "ma_support", "guard", "hold", "bias", "divergence_low", "divergence_high",
             "volume_low", "volume_high", "volume_top", "volume_pull", "gap", "breakout", "double_bottom", "head_top", "bad_news",
@@ -328,6 +329,7 @@ SCHEMA = {
             "category": {"type": "STRING", "enum": CATEGORIES}, "title": {"type": "STRING"},
             "points": {"type": "ARRAY", "items": {"type": "STRING"}}, "t": {"type": "STRING"},
             "diagram": {"type": "STRING", "enum": DIAGRAMS}, "code": {"type": "STRING"},
+            "side": {"type": "STRING", "enum": SIDES}, "see": {"type": "STRING"}, "act": {"type": "STRING"},
             "tf": {"type": "STRING", "enum": ["60", "D", "W", "M", "none"]},
             "look": {"type": "ARRAY", "items": {"type": "STRING", "enum": ["MA", "VOL", "MACD", "KD", "GAP", "K", "CHIP"]}}},
             "required": ["category", "title", "points", "t", "diagram"]}},
@@ -350,6 +352,8 @@ PROMPT = """這是台股分析師張震盤中直播的其中一段（本段從�
   levels：他提到這檔的關鍵價位，每項寫成「價位：意義」，例如「984 元：季線，反彈第一關」，最多 5 項，沒有就空陣列。只列均線、支撐、壓力、成本、目標、停損等有操作意義的價位，不要列當下成交價、漲跌停價。
 - highlights：本段內容重點 3 到 6 則，依時間排列。title 14 字內；text 用你自己的話寫 60 到 120 字，讓沒看影片的人也能懂他的論點與結論，包含他提到的指數點位與條件。
 - lessons：他教的股票觀念（均線、扣抵、背離、量能、缺口、位階、資金控管等）。title 12 字內；points 3 到 5 點，每點 60 字內，寫清楚判斷方法、條件與該怎麼做，用你自己的話，不要逐字稿。只寫長期適用的方法；只適用當時的點位、族群名單、換股建議、事件時程放在 highlights 或 industries，不要放 lessons。同一個觀念只寫一則。
+  side：這個觀念用來做什麼決定：判斷大盤填「看大盤」、可以考慮買填「找買點」、該賣或別追填「何時賣」、看法人大戶填「看籌碼」、避免虧大錢填「管風險」。
+  see 與 act：用一句白話寫成「看到什麼、怎麼做」。see 寫看到的狀況，16 字內，例如「低檔爆大量」；act 寫該怎麼做，20 字內，例如「守住當天低點才考慮，跌破就放棄」。
   code：他講這個觀念時，畫面上用來舉例的那檔股票代號（四碼，看畫面左上角）；用大盤或加權指數舉例就填 TAIEX；沒有舉例或看不清楚就填空字串，不要猜。
   tf：他講這個觀念時看的 K 線週期（聽他說的，或看畫面上選的週期）：60 分 K 填 60、日 K 填 D、週 K 填 W、月 K 填 M；不確定就填 none，不要猜。若他明說是 60 分 K 或週 K，points 也要寫出來。
   look：他講這段時實際指著或提到線圖的哪些地方，可複選：MA 均線、VOL 成交量、MACD、KD、GAP 缺口、K K 棒型態或高低點、CHIP 法人籌碼。只填他真的有看的；提到 MACD 或 KD 時，points 要寫出他看到什麼（例如柱狀體由綠轉紅、K 值在低檔交叉）。
@@ -508,6 +512,8 @@ def merge(parts, quotes, date):
                                 "diagram": l.get("diagram") if l.get("diagram") in DIAGRAMS else "none",
                                 **({"code": l["code"]} if l.get("code") == "TAIEX" or l.get("code") in quotes and len(l["code"]) == 4 else {}),
                                 **({"tf": {"60": "h"}.get(l["tf"], l["tf"])} if l.get("tf") in ("60", "D", "W", "M") else {}),
+                                **({"side": l["side"]} if l.get("side") in SIDES else {}),
+                                **({"see": clip(l["see"], 24), "act": clip(l["act"], 30)} if l.get("see") and l.get("act") else {}),
                                 **({"look": sorted(set(l["look"]))} if l.get("look") else {})})
         for i in r.get("industries", []):
             n = clip(i.get("name"), 16)
@@ -762,6 +768,12 @@ def main():
             log("個股 60 分 K 測試：", len(b), "根，", b[0][0], "到", b[-1][0], b[-1][4])
     except Exception as e:
         log("教學線圖失敗：", repr(e))
+    try:                                   # 教學筆記「現在哪些股票符合」；失敗就保留上一次結果
+        import fit
+        if prices.get("taiex"):
+            fit.update(codes, prices["taiex"][-1][0], load, save, finmind_k, log)
+    except Exception as e:
+        log("符合規則計算失敗：", repr(e))
     update_industry(codes)
     update_news(market, themes)
     market["status"] = status
