@@ -1,6 +1,6 @@
 {
  "status": {
-  "run": "2026-12-25T22:24+08:00",
+  "run": "2026-12-25T23:22+08:00",
   "ai": "正常"
  },
  "sectors": {
@@ -4484,12 +4484,6 @@
  "news": {
   "memory": [
    {
-    "title": "記憶體現貨價回落 NAND Flash較3至4月高點跌59%、兩個月近腰斬",
-    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBBUTRmNlV2djNMWTlZd21BWl9la0dJUWdoT25xT2JmNDVXd0d3aTZUdXhORmdMS2p1M1RhNGtzenZnMERtUFZCVUxCM19WaFJzX0ZnZy05MVlTdzBsZ25EX1dnSlVIRV95ZlRkYVB0R3JnekNmUEZZ?oc=5",
-    "source": "VOCO News",
-    "time": "2026-12-25 16:46"
-   },
-   {
     "title": "DDR5現貨價自高點回跌17% 零售套裝記憶體價格仍居高不下",
     "url": "https://news.google.com/rss/articles/CBMi2AJBVV95cUxOVnN3TmVtVjhPMU9HN09MTWVwTXpscTZxTlcwWE5OTjRmYTBac2JtdnV0bktLMVA1WnN1djlHUndfR0dSTTZnSDlvOG1GYVExalJGUy1vczdKNEZhZU9haXUwVFRiQzlZdXZsX2FFMmswQXRycGU1V3UxandEa185MFd2ZWhyYXJ5dkJjc0NHa3pzaHJXRGwwWVpNM3JfdVFVREFYVTBrY0RiNVFQT0tPeDVwaUZRaWxieVpVVmtnOVJoUXVaUkZDVUdnck92TUhoMU9SNDRIUlktelIzVy1ENmVFeXd5ZjJYbnJWenJSdWlUemNXQ005bzM3dGFIdmZRUWlYSWRhWmJ3YThraXR4TklKOUFSeFppUUZVTUZ0cnF5cmFudktTUDIwOTdrVEhMdHdhSDRuS3M2MjNFOEFKM0xuc3ZXWTFvM3dMOTBIT2F1S2swc3VWUQ?oc=5",
     "source": "LIFE 生活網",
@@ -4506,6 +4500,12 @@
     "url": "https://news.google.com/rss/articles/CBMisgNBVV95cUxPaGFoeHlJWHJIWHlnVUc3b3lpNjViTEltOE54SXl0T0FmZnZPamhMWGlhdnd4RVBLQmRnWXdmUWp0TUdya2pxMmE3LUlKNG15T2FmSGhoT0RlYmlFOGRuN1Y0bllCYU5idWhOUG9lRlk0aThkeVBJeURrZXNmbWlQN05KNmdLREZlY2t6R3BYZkYyaERJbkYxdmQwdElkbWV5SXh1cUJOTnY0Q0ZQa05PM0tKUGZnSkVzNDE2eUZqTHRublBYSWpUSVNmVmJRZ3FTcUcwbzl2MWpLTXhiaWh3dXpYR2R6T0RmWUFlV2xxd2t0WFZwS1JXTGkzVkxucnRaMlNSd2hvRkhKU2xGZVgzMDRIakRxOUM4cFNISU1WcWlZYnE0cENBdnNBYXlNaG42YWNlVGpWLVFOQnNFQTRSS194cVd4dlhSZjAyRk5Fc0dwYXZ2Q0RiZDFzelNzYnZWVWRKbG11MmFqTjBhMk1uZldmZ202Z0tvQ29aVzU5WS1fMHpoVWxhYXFfOERYY1E5QmFRblhTTTBPZHlFN3FzaEJWUE9oX1ZCTTFTRHQyY241UQ?oc=5",
     "source": "Yahoo新聞",
     "time": "2026-12-25 14:10"
+   },
+   {
+    "title": "記憶體搶貨熱戰 三星、SK海力士、美光都有動作 台廠受惠",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBrVXdaUWpOd0dwck01b1VOWGdiTmRZWTRYWkhuZThZNEowNVRZcGNRUV9UZktKZjE4QnRNeTF0ZEJ6aFZHR0paWmFORVFUM2xOcF84MndjNnRxUdIBX0FVX3lxTFBURE1aQ3lZU0R6R1RmU2NnT2pFdWZFc0ZabWtULXQwOVFwb3NsT29PLWJkVFJLejJ0LVU2LUE2cUFIdy1kajIxQ3B6UmRQTlNncl9iOXJoZGtqZnBnTDhV?oc=5",
+    "source": "經濟日報",
+    "time": "2026-12-25 03:39"
    }
   ],
   "machine": [
@@ -4676,12 +4676,6 @@
   ],
   "passive": [
    {
-    "title": "被動元件漲停變開板秀！禾伸堂領衝、國巨*續跌",
-    "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE56bHJPcFVuQmlGbmphTFpyWHE3VUNlQWNVRWgweERWUHdLM1FtV2p0SXVWODRuVE4yZ0c0QnYxNE9TZUt2anZuUEdlMFc?oc=5",
-    "source": "聚財網",
-    "time": "2026-12-24 07:06"
-   },
-   {
     "title": "禾伸堂（3026）輝達帶動MLCC需求－熱門話題｜股市爆料同學會",
     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE81SXVIa0h0TEFuUWtDNVJZY0Fxd015cW01TDd4a21TZzRjYUFYRnRYb2lSd2ZqNlBibDlrd2dlUzZjUWlHRi1NejR4bGZYLTNabzVVNmZlUlMxRjVsYVFmNl9LUFMzZVIybjBlTnhkcw?oc=5",
     "source": "CMoney",
@@ -4734,10 +4728,10 @@
     "time": "2026-12-25 15:03"
    },
    {
-    "title": "美國 AI 電力危機升級台鏈華城、士電、亞力救援| 經濟日報",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1NOHpkMnh3a0lXWmF0aERCd2VUal93WXNKenVvaElzb2ZlYklzdFZlVTFtMS0ydTA0Q3h3a1RiRjZJbXVIM2tOYmZuSW9rX0Vic2N5d05B?oc=5",
-    "source": "LINE TODAY",
-    "time": "2026-12-24 12:52"
+    "title": "美國電網供應鏈可望洗牌，台灣重電四雄迎新商機",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNMHNMVl9iZjQ1bEF2cHRBOHBCdFgtY1JOU211b3VkUVZ0U1kxWVNoUGdFcmVnb1RtanVPYmUyYzJJb3BURnU3MFBCN21FN0NKT005V3dqVXVYaGxwbHBhcFpVRE0zaUJJUDh4WkhDVzRXX0tablhRdkhDeFRXRjZNSklFbTZXdFZkMW1icjV2Wnd4Y3RMM0JpVnM4NmFTSU9pODF3TVBJb1VYQW5PekwtVzRFckF5amVoTEtqS3V1ek03alU?oc=5",
+    "source": "TechNews 科技新報",
+    "time": "2026-12-24 12:31"
    }
   ]
  }
