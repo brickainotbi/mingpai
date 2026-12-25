@@ -400,7 +400,7 @@ let KID=0;function kchart(c){c.id='k'+KID++;
   /* 編號：對應下方步驟。[第幾根, 上/下/量/MACD, 編號] */
   (c.mk||[]).forEach(([i,w,k,dx=0])=>{const x=Math.min(W-R-10,Math.max(14,X(i)+dx)),r=b[i];let y,p;if(w==='u'){p=Y(r[2]);y=p-20}else if(w==='d'){p=Y(r[3]);y=p+20}else if(w==='v'){p=c.vy(i);y=p-14}else if(w==='m'){p=c.my(i);y=p+18}else if(w==='k'){p=c.ky(i);y=p>y0-45?p-18:p+18}else{p=Y(w);y=p-18}
     y=Math.max(T-6,y);o.push(`<path d="M${X(i).toFixed(1)} ${p.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#fff" stroke-width="1.4"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9.5" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="${x.toFixed(1)}" y="${(y+4.4).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#d91e12">${k}</text>`)});
-  const lg=Object.keys(c.ma||{}).map(k=>{const a=c.ma[k],v=a[n-1],up=v>=(a[n-6]??v);return `<i style="color:${kc(k,c)}">${c.nm?.[k]||KN[k]} ${cnum(v)} ${up?'▲':'▼'}</i>`}).join('')+(c.cmp?'<i style="color:#fff">白虛線：加權指數（同起點）</i>':'')+(c.vp?'<i style="color:#ff9a3d">橘：現價以上的量</i><i style="color:#7db4ea">藍：現價以下的量</i>':'');
+  const lg=Object.keys(c.ma||{}).filter(k=>c.ma[k][n-1]!=null).map(k=>{const a=c.ma[k],v=a[n-1],up=v>=(a[n-6]??v);return `<i style="color:${kc(k,c)}">${c.nm?.[k]||KN[k]} ${cnum(v)} ${up?'▲':'▼'}</i>`}).join('')+(c.cmp?'<i style="color:#fff">白虛線：加權指數（同起點）</i>':'')+(c.vp?'<i style="color:#ff9a3d">橘：現價以上的量</i><i style="color:#7db4ea">藍：現價以下的量</i>':'');
   return `<div class="kx">${c.nt||''}<p><b>${c.name}</b> ${({h:'60 分 K',W:'週 K',M:'月 K'})[c.tf]||'日 K'}　${dr(b[0][0],b[n-1][0])}</p><p class="lg">${lg}</p><svg viewBox="0 0 ${W} ${y0}" role="img" aria-label="${c.name}線圖">${o.join('')}</svg></div>`;
 }
 /* 多檔比較：同一天從 0% 出發 */
@@ -432,12 +432,13 @@ const figs=([id,d]=[])=>{const lv=LV[id]&&KD?.[id]&&d>KD[id].t.at(-1)&&live(id),
 const LK={},lk=v=>LK[v]??=fetch(D+'lk/'+v+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>{delete LK[v];return {}});
 const SRC={screen:'張震當時舉例的股票',same:'張震講這段時談到的股票',day:'張震當天談到的股票，同一個觀念',index:'張震當天講的大盤'};
 const dayfig=(c,date)=>{c.nt=`<p class="nt ok">${SRC[c.src]}，線圖到 ${md(c.end)}${c.end<date?'（當天收盤資料還沒公布，會自動補上）':''}${c.want==='h'&&c.tf==='D'?'。他講的是 60 分 K，這檔目前只有日 K 資料，用日 K 對照':''}</p>`;return `${lookbar(c,'他看的地方')}<div class="k2"><figure>${kchart(c)}</figure><div>${c.said?`<div class="sd"><h4>當天怎麼說這檔</h4><p>${E(c.said)}</p></div>`:''}${steps(c,'對照線圖<small>網站依股價計算</small>')}</div></div>`};
+const k2t=k=>LA.find(x=>x.k===k)?.t;
 async function fill(el,k){const dc=[...el.querySelectorAll('.dc')],kc=el.querySelector('.kc');if(kc.dataset.done===String(!!KD))return;
-  const got=await Promise.all(dc.map(async q=>{const c=(await lk(q.dataset.v))[q.dataset.t];if(c)q.innerHTML=dayfig(c,q.dataset.d);return !!c}));
-  const f=figs(PIC[k]);kc.dataset.done=String(!!KD);kc.innerHTML=!f?'':`<details class="old mo"><summary>歷史範例（參考歷史資料舉例）</summary>${f}</details>`;
+  const got=await Promise.all(dc.map(async q=>{const c=(await lk(q.dataset.v))[q.dataset.t];if(!c?.chk||CK.nochart?.includes(q.dataset.v+'|'+q.dataset.t))return false;try{q.innerHTML=dayfig(c,q.dataset.d);return true}catch(e){console.warn('線圖資料不完整，不顯示',q.dataset.t,e);return false}}));
+  const f=figs(PIC[k]),nt=CK.pics?.[k2t(k)]?.[1];kc.dataset.done=String(!!KD);kc.innerHTML=!f?'':`<details class="old mo"><summary>歷史範例（參考歷史資料舉例）</summary>${nt?`<p class="zn">${E(nt)}</p>`:''}${f}</details>`;
   dc.forEach((q,i)=>{const w=q.closest('details.old');if(w&&!got[i])w.hidden=true;else if(w&&i===0){const n=q.querySelector('.kx b')?.textContent;w.querySelector('summary').textContent='看線圖：'+(n?n.trim()+' ':'')+md(q.dataset.d)}})}
-const KT=[[/五大|倒貨/,'five'],[/台積電供應鏈/,'tsmc'],[/金控/,'bank'],[/央行/,'volume_low'],[/汰弱|換股/,'five'],[/量縮洗盤/,'breakout'],[/高價股.*成本/,'cost'],[/利空不跌/,'bad_news'],[/1-?2-?3|123/,'three_ma'],[/高檔.*爆/,'volume_top'],[/季線分水嶺/,'ma_support'],[/詐/,'']];
-const kid=(t,d)=>{const r=KT.find(r=>r[0].test(t));return r?r[1]:({risk:'',sector:'',none:''})[d]??d};
+/* 自動核對結果：由每日更新程式產生，沒通過的圖不顯示，和卡片不符的教學不併入該卡片 */
+let CK={};
 /* 教學筆記：同一觀念合併成一張，依要做的決定分組；帶點位、族群名單、當時事件的歸到「有時效」 */
 const GP=['看大盤','找買點','何時賣','看籌碼','管風險','有時效'],GN={'看大盤':'現在適不適合進場','找買點':'什麼情況可以考慮買','何時賣':'什麼情況該賣或別追','看籌碼':'大戶和法人在做什麼','管風險':'避免虧大錢','有時效':'當時的盤勢看法，過了就不一定適用'};
 /* [分組, 標題, 看到什麼, 怎麼做, 歷史範例圖, 標題比對, 舉例股票的理由比對, 符合規則]。由上往下，先符合的先用 */
@@ -449,15 +450,15 @@ const TP=[
  ['找買點','底部爆量','低檔爆大量','守住當天低點才考慮，跌破就放棄','volume_high',/底部爆/,/(底部|低檔).{0,4}(爆|大量)/,'base'],
  ['找買點','利空不跌、位階夠低','壞消息出來卻不跌，又在起漲區','留意打底','bad_news',/利空築底|利空不跌|低位階利空|高低位階|歷史支撐/,/利空/],
  ['找買點','缺口補完再看','向上跳空','不追，等補完缺口、守住支撐','gap',/缺口/,/缺口/],
- ['找買點','過季線後量縮回測','站上季線後拉回、量縮','守住季線才考慮買','breakout',/(突破|過)季線.*(回測|量縮)/,/季線.*(回測|量縮)|回測.*季線/,'back'],
+ ['找買點','過季線後量縮回測','站上季線後拉回、量縮','守住季線才考慮買','ma_support',/(突破|過)季線.*(回測|量縮)/,/季線.*(回測|量縮)|回測.*季線/,'back'],
  ['找買點','1-2-3 操盤法','打底後站上季線','看半年線、年線能不能依序站上','three_ma',/1-?2-?3/,/1-?2-?3/,'m123'],
  ['找買點','均線糾結後再進場','均線糾結在一起','等往上散開、股價站穩再進場','ma_cross',/均線糾結|三線合一/],
  ['找買點','突破後拉回量縮','突破前高後拉回、量縮','守住前高才考慮','breakout',/突破後/],
  ['找買點','低於大戶成本','權值股跌破官股成本','才考慮買，漲離成本就不追','cost',/成本限定|成本定標|吃貨邏輯/,/成本|護盤/,'cost'],
- ['找買點','頭肩底','左肩、低點、右肩都成形','突破頸線才算數','double_bottom',/頭肩底/,/頭肩底/],
+ ['找買點','頭肩底','左肩、低點、右肩都成形','突破頸線才算數','',/頭肩底/,/頭肩底/],
  ['找買點','優先找剛打底完成的','打底夠久、還沒大漲','優先看它，不追同族群漲高的','double_bottom',/底部型態選股|打底型態/,/打底/],
- ['找買點','量縮洗盤先別慌','突破前高後量縮','等量放大、再突破才進場','volume_low',/量縮洗盤/],
- ['找買點','同族群找補漲股','領頭股已過季線','找還沒過季線、法人在買的','ma_support',/補漲/,/補漲/],
+ ['找買點','量縮洗盤先別慌','突破前高後量縮','等量放大、再突破才進場','breakout',/量縮洗盤/],
+ ['找買點','同族群找補漲股','領頭股已過季線','找還沒過季線、法人在買的','',/補漲/,/補漲/],
  ['何時賣','沒轉弱就續抱','創新高、指標也創新高','續抱；60 分 K 高檔背離才賣','divergence_high',/續抱|K線賣股/,/未現頂背離|未見?頂背離/],
  ['何時賣','跌破季線的反彈','跌破後彈到下彎的季線','減碼，不是新起漲','ma_resist',/(跌破季線|法則破季線|破季線反彈)/,/反彈至季線|反彈到季線/,'resist'],
  ['何時賣','拉高時看量','拉高卻爆出大量','小心主力趁機出貨','volume_pull',/解套賣壓/],
@@ -513,9 +514,9 @@ function after(x){
 function lessons(){
   const m=new Map(),put=(k,g,t,gist,dg,l)=>{const x=m.get(k)||{k,g,t,gist,dg,a:[]};x.a.push(l);m.set(k,x)};
   for(const v of V)for(const l0 of v.lessons){const l={...l0,v},old=TL.test(l.title)||l.points.filter(p=>TPT.test(p)).length>=Math.ceil(l.points.length*.67);
-    const r=!TL.test(l.title)&&TP.find(r=>r[5].test(l.title)),see=(a,b)=>`${E(a)} → <em>${E(b)}</em>`;
-    if(r){put(r[1],r[0],r[1],see(r[2],r[3]),r[4],l);const x=m.get(r[1]);x.ex=r[6];x.ru=r[7]}
-    else{const g=old?'有時效':GP.includes(l.side)?l.side:/賣股|出貨|停利|拉回$/.test(l.title)?'何時賣':GC[l.category]||'找買點';put(g+l.title,g,l.title,l.see&&l.act&&g!=='有時效'?see(l.see,l.act):E(l.points[0]),kid(l.title,l.diagram),l)}}
+    const r=!TL.test(l.title)&&!CK.nocard?.includes(v.id+'|'+l.title)&&TP.find(r=>r[5].test(l.title)),see=(a,b)=>`${E(a)} → <em>${E(b)}</em>`;
+    if(r){put(r[1],r[0],r[1],see(r[2],r[3]),CK.pics?.[r[1]]?.[0]||'',l);const x=m.get(r[1]);x.ex=r[6];x.ru=r[7]}
+    else{const g=old?'有時效':GP.includes(l.side)?l.side:/賣股|出貨|停利|拉回$/.test(l.title)?'何時賣':GC[l.category]||'找買點';put(g+l.title,g,l.title,l.see&&l.act&&g!=='有時效'?see(l.see,l.act):E(l.points[0]),CK.pics?.[l.title]?.[0]||'',l)}}
   const all=[...m.values()].sort((a,b)=>a.g==='有時效'?b.a[0].v.date.localeCompare(a.a[0].v.date):b.a.length-a.a.length),gs=GP.filter(g=>all.some(x=>x.g===g));LA=all;RU={};rinit();if(cat!=='全部'&&cat!=='未看'&&!gs.includes(cat))cat='全部';
   chips($('#lf'),[['全部','全部 '+all.length],['未看','未看 '+all.filter(fresh).length],...gs.map(g=>[g,g+' '+all.filter(x=>x.g===g).length])],cat,k=>{cat=k;lessons()});
   PIC=Object.fromEntries(all.map(x=>[x.k,[x.dg,x.a[0].v.date]]));const card=x=>{const n=x.a.length,d=x.a[0].v.date,day=Math.max(0,Math.round((Date.now()-Date.parse(d+'T00:00:00+08:00'))/864e5-.5));
@@ -562,6 +563,7 @@ Promise.all(['videos','prices','themes','market'].map(f=>fetch(D+f+'.json',{cach
   const sort=a=>[...new Map(a.filter(x=>x.date).map(x=>[x.id,x])).values()].sort((a,b)=>b.date.localeCompare(a.date));
   V=sort(v);P=p;T=t;M=m;build();
   fetch(D+'fit.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(x=>{if(x&&x.date){FT=x;lessons()}}).catch(()=>{});
+  fetch(D+'check.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(x=>{if(x){CK=x;lessons()}}).catch(()=>{});
   fetch(D+'cases.json',{cache:'no-cache'}).then(r=>r.json()).then(x=>{KD=x;lessons()}).catch(()=>{});
   fetch(D+'industry.json',{cache:'no-cache'}).then(r=>r.json()).then(x=>{I=x.map||{};mine();matrix();days();list()}).catch(()=>{});
   const ld=(P.taiex||[]).at(-1);
