@@ -239,7 +239,7 @@ const own=c=>ls(WK).includes(c),flipOwn=c=>{const a=ls(WK);try{localStorage.setI
 const flip=c=>{star=store.get();star=star.includes(c)?star.filter(x=>x!==c):[...star,c];store.set(star);mine()};
 const again=()=>{const a=store.get();if(JSON.stringify(a)!==JSON.stringify(star)){star=a;if(V.length){list();mine()}}};
 {addEventListener('storage',e=>{if(e.key===WK&&V.length){list();mine()}again()});addEventListener('focus',again);addEventListener('pageshow',again);document.addEventListener('visibilitychange',()=>{if(!document.hidden)again()})}
-let V=[],P={},T=[],M={},S={},star=store.get(),mode='key',sf='all',cat='最近',lq='';
+let V=[],P={},T=[],M={},S={},star=store.get(),mode='all',sf='all',cat='最近',lq='';
 const md=d=>{const a=d.split('-');return +a[1]+'/'+ +a[2]},wk=d=>'週'+'日一二三四五六'[new Date(d+'T12:00:00').getDay()];
 const pct=x=>x==null||!isFinite(x)?'—':(x>0?'+':'')+x.toFixed(1)+'%',cls=x=>x>0?'up':x<0?'dn':'',px=x=>x==null?'—':x.toLocaleString('zh-TW',{maximumFractionDigits:2});
 const cl=c=>P.stocks?.[c]?.closes||[],last=c=>cl(c).at(-1)?.[1]??null;
