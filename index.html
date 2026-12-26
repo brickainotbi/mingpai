@@ -371,9 +371,9 @@ const KC={248:'#ff3ea5',200:'#ff3ea5',61:'#22e5ff',5:'#ffffff',20:'#ffe600',35:'
 const cnum=x=>x>=1000?Math.round(x).toLocaleString('en-US'):x>=100?x.toFixed(0):x.toFixed(1);
 const dr=(a,z)=>{const q=d=>+d.slice(5,7)+'/'+ +d.slice(8,10);return a.slice(0,4)+'/'+q(a)+' 到 '+(a.slice(0,4)===z.slice(0,4)?'':z.slice(0,4)+'/')+q(z)};
 /* 每一步是看線圖的哪個地方 */
-const PL={MA:'均線',VOL:'VOL',MACD:'MACD',KD:'KD',GAP:'缺口',K:'K 棒高低點',CHIP:'法人籌碼'};
-const place=s=>{const a=[[/KD：/,'KD'],[/MACD|柱狀/,'MACD'],[/成交量|爆量|爆出|的量|均量|量縮|大量|張/,'VOL'],[/缺口|跳空/,'GAP'],[/均線|月線|季線|年線|日線|扣抵|平均成本|成本線/,'MA']].filter(r=>r[0].test(s)).map(r=>r[1]);return a.length?a:['K']};
-const lookbar=(c,h)=>{const k=c.look||[...new Set(c.steps.flatMap(place))];return k.length?`<p class="lk"><b>${h}</b>${k.map(x=>`<i>${PL[x]}${x==='CHIP'?'<small>（線圖看不到）</small>':''}</i>`).join('')}</p>`:''};
+const PL={EX:'最下面一格',MA:'均線',VOL:'VOL',MACD:'MACD',KD:'KD',GAP:'缺口',K:'K 棒高低點',CHIP:'法人籌碼'};
+const place=s=>{if(/(大戶.*%)|(合計(買|賣)超)|融資餘額|融券餘額/.test(s))return ['EX'];const a=[[/KD：/,'KD'],[/MACD|柱狀/,'MACD'],[/成交量|爆量|爆出|的量|均量|量縮|大量|張/,'VOL'],[/缺口|跳空/,'GAP'],[/均線|月線|季線|年線|日線|扣抵|平均成本|成本線/,'MA']].filter(r=>r[0].test(s)).map(r=>r[1]);return a.length?a:['K']};
+const lookbar=(c,h)=>{const k=c.look||[...new Set(c.steps.flatMap(place))];return k.length?`<p class="lk"><b>${h}</b>${k.map(x=>`<i>${PL[x]}${x==='CHIP'?(c.ex?'<small>（最下面一格）</small>':'<small>（線圖看不到）</small>'):''}</i>`).join('')}</p>`:''};
 const kc=(k,c)=>k==35&&c.ma[60]?'#ff9a3d':k==5&&!c.ma[20]?'#ffe600':KC[k];
 let KID=0;function kchart(c){c.id='k'+KID++;
   const W=360,R=46,b=c.b,n=b.length,PW=W-R-4,X=i=>4+PW*(i+.5)/n,bw=Math.max(1.2,PW/n*.64),PH=c.h||206,T=20;
@@ -397,8 +397,15 @@ let KID=0;function kchart(c){c.id='k'+KID++;
   {const h=52,vm=Math.max(...b.map(r=>r[5]),1),yy=y0+20,V=v=>yy+h-v/vm*h;const vf=v=>v==null?'':c.ix?(v/1e8).toFixed(0)+'億':v>=1e7?(v/1e7).toFixed(1)+'萬':Math.round(v/1000).toLocaleString();head(y0,'VOL',c.v5?[['5T '+vf(c.v5[n-1]),'#ffe600'],['10T '+vf(c.v10[n-1]),'#22e5ff'],['20T '+vf(c.vma[n-1]),'#fff']]:c.vma?[['黃線：近 20 天平均量','#ffe600']]:[]);b.forEach((r,i)=>{const hot=(c.hot||[]).includes(i);o.push(`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${V(r[5]).toFixed(1)}" width="${bw.toFixed(1)}" height="${(yy+h-V(r[5])).toFixed(1)}" fill="${hot?'#ffb020':r[4]>=r[1]?'#ff3b30':'#1fd05b'}" fill-opacity="${hot?1:.75}"/>`);if(hot)o.push(`<circle cx="${X(i).toFixed(1)}" cy="${(V(r[5])-4).toFixed(1)}" r="3" fill="#ffb020"/>`)});if(c.v5){line(c.v5,'#ffe600',V,1.2);line(c.v10,'#22e5ff',V,1.2)}if(c.vma)line(c.vma,c.v5?'#fff':'#ffe600',V,1.5);box(yy,h);t(W-2,yy+9,c.ix?(vm/1e8).toFixed(0)+'億股':vm>=1e7?(vm/1e7).toFixed(vm>=1e8?0:1)+'萬張':Math.round(vm/1000).toLocaleString()+'張','#cfd6dd','end',10);c.vy=i=>V(b[i][5]);y0=yy+h+6}
   if(c.macd){const h=70,yy=y0+20,all=c.macd.flat(),m=Math.max(...all.map(Math.abs)),M=v=>yy+h/2-v/m*h/2*.94;const z=c.macd[n-1],f2=v=>Math.abs(v)>=100?v.toFixed(0):v.toFixed(2);head(y0,'MACD',[['DIF '+f2(z[0]),'#ffe600'],['MACD '+f2(z[1]),'#22e5ff'],['OSC '+f2(z[0]-z[1]),'#c77dff']]);c.macd.forEach((r,i)=>{const v=r[0]-r[1];o.push(`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${Math.min(M(0),M(v)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.abs(M(v)-M(0)).toFixed(1)}" fill="${v>0?'#ff3b30':'#1fd05b'}"/>`)});line(c.macd.map(r=>r[0]),'#ffe600',M,1.6);line(c.macd.map(r=>r[1]),'#22e5ff',M,1.6);o.push(`<path d="M4 ${M(0)}H${W-R}" stroke="#3a4046"/>`);t(W-2,M(0)+4,'0','#cfd6dd','end');(c.ml||[]).forEach(l=>o.push(`<path d="M${X(l[0]).toFixed(1)} ${(M(c.macd[l[0]][0])+4).toFixed(1)}L${X(l[1]).toFixed(1)} ${(M(c.macd[l[1]][0])+4).toFixed(1)}" stroke="#fff" stroke-width="2" stroke-dasharray="5 3"/>`));c.my=i=>M(c.macd[i][0]);box(yy,h);y0=yy+h+(c.mk||[]).some(q=>q[1]==='m')*12+8}
   if(c.kd){const h=56,yy=y0+20,Q=v=>yy+h-v/100*h,z=c.kd[n-1];head(y0,'KD',[['9K '+z[0].toFixed(1),'#ffe600'],['9D '+z[1].toFixed(1),'#22e5ff']]);[20,50,80].forEach(v=>{o.push(`<path d="M4 ${Q(v).toFixed(1)}H${W-R}" stroke="#23282d"/>`);t(W-2,Q(v)+4,v,'#cfd6dd','end',10)});line(c.kd.map(r=>r[0]),'#ffe600',Q,1.5);line(c.kd.map(r=>r[1]),'#22e5ff',Q,1.5);c.ky=i=>Q(c.kd[i][0]);y0=yy+h+(c.mk||[]).some(q=>q[1]==='k')*12+8}
+  /* 股價看不到的資料：投信買賣超、大戶持股、融資餘額 */
+  if(c.ex){const h=60,yy=y0+20,x=c.ex,D=x.d,q=D.filter(v=>v!=null),z=D.filter(v=>v!=null).at(-1);head(y0,x.t,[[x.k==='bar'?'買超往上、賣超往下（張）':`最新 ${z.toLocaleString()}${x.u==='%'?'%':' '+x.u}`,'#ffd84d']]);
+    if(x.k==='bar'){const m=Math.max(...q.map(Math.abs),1),V=v=>yy+h/2-v/m*h/2*.94;D.forEach((v,i)=>{if(v)o.push(`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${Math.min(V(0),V(v)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(.8,Math.abs(V(v)-V(0))).toFixed(1)}" fill="${v>0?'#ff3b30':'#1fd05b'}"/>`)});o.push(`<path d="M4 ${V(0)}H${W-R}" stroke="#3a4046"/>`);t(W-2,yy+9,m.toLocaleString(),'#cfd6dd','end',10);c.xy=i=>V(0)}
+    else{const a=Math.min(...q),b1=Math.max(...q),s=(b1-a||1)*.12,V=v=>yy+h-(v-a+s)/(b1-a+2*s)*h;line(D,'#ffd84d',V,2);t(W-2,yy+9,b1.toLocaleString(),'#cfd6dd','end',10);t(W-2,yy+h,a.toLocaleString(),'#cfd6dd','end',10);c.xy=i=>V(D[i]??z)}
+    box(yy,h);y0=yy+h+20}
+  /* 圈出大概位置。[從第幾根, 到第幾根, 低, 高] */
+  (c.ci||[]).forEach(([i,j,l,u])=>{const x1=X(i)-9,x2=X(j)+9,y1=Y(u)-9,y2=Y(l)+9;o.push(`<ellipse cx="${((x1+x2)/2).toFixed(1)}" cy="${((y1+y2)/2).toFixed(1)}" rx="${Math.max(13,(x2-x1)/2).toFixed(1)}" ry="${Math.max(13,(y2-y1)/2).toFixed(1)}" fill="none" stroke="#ffd84d" stroke-width="2.4"/>`)});
   /* 編號：對應下方步驟。[第幾根, 上/下/量/MACD, 編號] */
-  (c.mk||[]).forEach(([i,w,k,dx=0])=>{const x=Math.min(W-R-10,Math.max(14,X(i)+dx)),r=b[i];let y,p;if(w==='u'){p=Y(r[2]);y=p-20}else if(w==='d'){p=Y(r[3]);y=p+20}else if(w==='v'){p=c.vy(i);y=p-14}else if(w==='m'){p=c.my(i);y=p+18}else if(w==='k'){p=c.ky(i);y=p>y0-45?p-18:p+18}else{p=Y(w);y=p-18}
+  (c.mk||[]).forEach(([i,w,k,dx=0])=>{const x=Math.min(W-R-10,Math.max(14,X(i)+dx)),r=b[i];let y,p;if(w==='u'){p=Y(r[2]);y=p-20}else if(w==='d'){p=Y(r[3]);y=p+20}else if(w==='v'){p=c.vy(i);y=p-14}else if(w==='m'){p=c.my(i);y=p+18}else if(w==='x'){p=c.xy(i);y=p>y0-50?p-18:p+18}else if(w==='k'){p=c.ky(i);y=p>y0-45?p-18:p+18}else{p=Y(w);y=p-18}
     y=Math.max(T-6,y);o.push(`<path d="M${X(i).toFixed(1)} ${p.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#fff" stroke-width="1.4"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9.5" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="${x.toFixed(1)}" y="${(y+4.4).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#d91e12">${k}</text>`)});
   const lg=Object.keys(c.ma||{}).filter(k=>c.ma[k][n-1]!=null).map(k=>{const a=c.ma[k],v=a[n-1],up=v>=(a[n-6]??v);return `<i style="color:${kc(k,c)}">${c.nm?.[k]||KN[k]} ${cnum(v)} ${up?'▲':'▼'}</i>`}).join('')+(c.cmp?'<i style="color:#fff">白虛線：加權指數（同起點）</i>':'')+(c.vp?'<i style="color:#ff9a3d">橘：現價以上的量</i><i style="color:#7db4ea">藍：現價以下的量</i>':'');
   return `<div class="kx">${c.nt||''}<p><b>${c.name}</b> ${({h:'60 分 K',W:'週 K',M:'月 K'})[c.tf]||'日 K'}　${dr(b[0][0],b[n-1][0])}</p><p class="lg">${lg}</p><svg viewBox="0 0 ${W} ${y0}" role="img" aria-label="${c.name}線圖">${o.join('')}</svg></div>`;
@@ -423,20 +430,24 @@ const live=id=>{const [name,cs]=LV[id],t=(P.taiex||[]).slice(-60).map(a=>a[0]);i
   const n=t.length,z=v=>(v>0?'+':'')+v.toFixed(0)+'%',ix=L.at(-1)[1][n-1],g=L.slice(0,-1),wk=g.filter(l=>l[1][n-1]<ix),q=l=>l[0].split(' ')[0],ds=d=>+d.slice(5,7)+'/'+ +d.slice(8);
   return {cmp:1,name,t,L,mk:[[0,0,1],[n-1,0,2]],steps:[`從 ${ds(t[0])} 起算，每條線是「漲跌幾 %」，都從 0 出發。`,`到 ${ds(t[n-1])}：${g.map(l=>q(l)+' '+z(l[1][n-1])).join('、')}；加權指數 ${z(ix)}。`,wk.length?`${wk.map(q).join('、')}比大盤弱，先等止跌、站回月線再看。`+(wk.length<g.length?`${g.filter(l=>!wk.includes(l)).map(q).join('、')}比大盤強。`:''):'目前都比大盤強，資金有回來的跡象，但仍要看量能是否跟上。'],no:'這張圖只看得到股價，每檔只是該族群的代表。是不是法人在買賣，要查證交所每天公布的買賣超。'}};
 const HN='<p class="nt">此圖為參考歷史資料舉例，不是張震當時說明的圖</p>';
+/* 圖的資料來源 */
+const from=c=>`<p class="zn">資料來源：股價，${c.ix?'證交所':c.tf==='h'?'Yahoo 股市':'證交所、櫃買中心（FinMind 整理）'}${c.ex?'；'+c.ex.src:''}</p>`;
 const steps=(c,h)=>`<div class="hw"><h4>${h}</h4><ol>${c.steps.map(s=>`<li>${c.b?place(s).map(k=>`<em>${PL[k]}</em>`).join(''):''}${s}</li>`).join('')}</ol>${c.no?`<p class="no"><b>要注意</b>${c.no}</p>`:''}</div>`;
 const figs=([id,d]=[])=>{const lv=LV[id]&&KD?.[id]&&d>KD[id].t.at(-1)&&live(id),c=id==='div'?DIV:lv||KD?.[id];if(!c)return '';
   c.nt=lv?'<p class="nt">此圖由網站依最近收盤價整理，不是張震當時說明的圖</p>':HN;
   const pic=id==='div'?'<table class="dv"><caption>試算例子，不是特定股票</caption><tr><th>買進</th><td>20 元</td></tr><tr><th>領到配息</th><td class="up">+2 元</td></tr><tr><th>股價跌到 16 元</th><td class="dn">-4 元</td></tr><tr><th>實際結果</th><td class="dn"><b>-2 元（-10%）</b></td></tr></table>':c.cmp?kcmp(c):kchart(c);
-  return `${c.b?lookbar(c,'看哪裡'):''}<div class="k2"><figure>${pic}</figure>${steps(c,id==='div'?'試算說明':'圖解')}</div>`};
+  return `${c.b?lookbar(c,'看哪裡'):''}<div class="k2"><figure>${pic}${id==='div'?'':from(c)}</figure>${steps(c,id==='div'?'試算說明':'圖解')}</div>`};
 /* 當日線圖：張震講這個觀念時談到的股票，截到直播當天。由每日更新程式產生並永久保存 */
 const LK={},lk=v=>LK[v]??=fetch(D+'lk/'+v+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>{delete LK[v];return {}});
 const SRC={screen:'張震當時舉例的股票',same:'張震講這段時談到的股票',day:'張震當天談到的股票，同一個觀念',index:'張震當天講的大盤'};
-const dayfig=(c,date)=>{c.nt=`<p class="nt ok">${SRC[c.src]}，線圖到 ${md(c.end)}${c.end<date?'（當天收盤資料還沒公布，會自動補上）':''}${c.want==='h'&&c.tf==='D'?'。他講的是 60 分 K，這檔目前只有日 K 資料，用日 K 對照':''}</p>`;return `${lookbar(c,'他看的地方')}<div class="k2"><figure>${kchart(c)}</figure><div>${c.said?`<div class="sd"><h4>當天怎麼說這檔</h4><p>${E(c.said)}</p></div>`:''}${steps(c,'對照線圖<small>網站依股價計算</small>')}</div></div>`};
+const dayfig=(c,date)=>{c.nt=`<p class="nt ok">${SRC[c.src]}，線圖到 ${md(c.end)}${c.end<date?'（當天收盤資料還沒公布，會自動補上）':''}${c.want==='h'&&c.tf==='D'?'。他講的是 60 分 K，這檔目前只有日 K 資料，用日 K 對照':''}</p>`;return `${lookbar(c,'他看的地方')}<div class="k2"><figure>${kchart(c)}${from(c)}</figure><div>${c.said?`<div class="sd"><h4>當天怎麼說這檔</h4><p>${E(c.said)}</p></div>`:''}${steps(c,'對照線圖<small>網站依股價計算</small>')}</div></div>`};
+/* 當天沒有合適的線圖：放觀念相同的歷史教學圖，圈出要看的位置 */
+const reff=t=>{const p=CK.pics?.[t];if(!p||!KD)return '';const f=figs([p[0],'']);return f?`<p class="zn"><b>參考教學圖</b>：他當天談到的股票或大盤，沒有一張和這段話完全相符，改用觀念相同的歷史走勢${KD[p[0]]?.ci?'，圈起來是要看的位置':''}。${p[1]?E(p[1]):''}</p>${f}`:''};
 const k2t=k=>LA.find(x=>x.k===k)?.t;
 async function fill(el,k){const dc=[...el.querySelectorAll('.dc')],kc=el.querySelector('.kc');if(kc.dataset.done===String(!!KD))return;
-  const got=await Promise.all(dc.map(async q=>{const c=(await lk(q.dataset.v))[q.dataset.t];if(!c?.chk||CK.nochart?.includes(q.dataset.v+'|'+q.dataset.t))return false;try{q.innerHTML=dayfig(c,q.dataset.d);return true}catch(e){console.warn('線圖資料不完整，不顯示',q.dataset.t,e);return false}}));
-  const f=figs(PIC[k]),nt=CK.pics?.[k2t(k)]?.[1];kc.dataset.done=String(!!KD);kc.innerHTML=!f?'':`<details class="old mo"><summary>歷史範例（參考歷史資料舉例）</summary>${nt?`<p class="zn">${E(nt)}</p>`:''}${f}</details>`;
-  dc.forEach((q,i)=>{const w=q.closest('details.old');if(w&&!got[i])w.hidden=true;else if(w&&i===0){const n=q.querySelector('.kx b')?.textContent;w.querySelector('summary').textContent='看線圖：'+(n?n.trim()+' ':'')+md(q.dataset.d)}})}
+  const got=await Promise.all(dc.map(async q=>{const c=(await lk(q.dataset.v))[q.dataset.t];if(!c?.chk||CK.nochart?.includes(q.dataset.v+'|'+q.dataset.t)){const f=reff(q.dataset.t);q.innerHTML=f;return f?'ref':false}try{q.innerHTML=dayfig(c,q.dataset.d);return true}catch(e){console.warn('線圖資料不完整，不顯示',q.dataset.t,e);return false}}));
+  const f=figs(PIC[k]),nt=CK.pics?.[k2t(k)]?.[1];kc.dataset.done=String(!!KD);kc.innerHTML=!f||got[0]==='ref'?'':`<details class="old mo"><summary>歷史範例（參考歷史資料舉例）</summary>${nt?`<p class="zn">${E(nt)}</p>`:''}${f}</details>`;
+  dc.forEach((q,i)=>{const w=q.closest('details.old');if(w&&!got[i])w.hidden=true;else if(w&&i===0){const n=q.querySelector('.kx b')?.textContent;w.querySelector('summary').textContent=(got[0]==='ref'?'看參考教學圖：':'看線圖：')+(n?n.trim()+' ':'')+(got[0]==='ref'?'':md(q.dataset.d))}})}
 /* 自動核對結果：由每日更新程式產生，沒通過的圖不顯示，和卡片不符的教學不併入該卡片 */
 let CK={};
 /* 教學筆記：同一觀念合併成一張，依要做的決定分組；帶點位、族群名單、當時事件的歸到「有時效」 */
@@ -444,7 +455,7 @@ const GP=['看大盤','找買點','何時賣','看籌碼','管風險','有時效
 /* [分組, 標題, 看到什麼, 怎麼做, 歷史範例圖, 標題比對, 舉例股票的理由比對, 符合規則]。由上往下，先符合的先用 */
 const TP=[
  ['看大盤','大盤止跌看三件事','台幣止貶、量回到月均量、連漲','三項都有才算止跌，再考慮進場','volume_low',/止跌回穩|底部確認|上攻兩大|月均量|底部訊號/],
- ['看大盤','低檔二度背離','60 分 K 破底、指標沒破底，連兩次','別殺低，等反彈','divergence_low',/二度.*背離/],
+ ['看大盤','低檔二度背離','60 分 K 破底、指標沒破底，連兩次','別殺低，等反彈','divergence_twice',/二度.*背離/],
  ['看大盤','先看買點和兩道壓力','反彈到季線或前方大量區','先當壓力看，月線、年線以下風險較小','two_wall',/一個買點/],
  ['何時賣','高檔爆大量','大漲後爆巨量','不追，有持股分批賣','volume_top',/頭部大量|高檔.*爆/,/高檔.{0,6}爆|爆.{0,3}巨量/,'top'],
  ['找買點','底部爆量','低檔爆大量','守住當天低點才考慮，跌破就放棄','volume_high',/底部爆/,/(底部|低檔).{0,4}(爆|大量)/,'base'],
@@ -516,7 +527,7 @@ function lessons(){
   for(const v of V)for(const l0 of v.lessons){const l={...l0,v},old=TL.test(l.title)||l.points.filter(p=>TPT.test(p)).length>=Math.ceil(l.points.length*.67);
     const r=!TL.test(l.title)&&!CK.nocard?.includes(v.id+'|'+l.title)&&TP.find(r=>r[5].test(l.title)),see=(a,b)=>`${E(a)} → <em>${E(b)}</em>`;
     if(r){put(r[1],r[0],r[1],see(r[2],r[3]),CK.pics?.[r[1]]?.[0]||'',l);const x=m.get(r[1]);x.ex=r[6];x.ru=r[7]}
-    else{const g=old?'有時效':GP.includes(l.side)?l.side:/賣股|出貨|停利|拉回$/.test(l.title)?'何時賣':GC[l.category]||'找買點';put(g+l.title,g,l.title,l.see&&l.act&&g!=='有時效'?see(l.see,l.act):E(l.points[0]),CK.pics?.[l.title]?.[0]||'',l)}}
+    else{const g=old?'有時效':GP.includes(l.side)?l.side:CK.nocard?.includes(v.id+'|'+l.title)&&CK.side?.[l.title]?CK.side[l.title]:/賣股|出貨|停利|拉回$/.test(l.title)?'何時賣':GC[l.category]||'找買點';put(g+l.title,g,l.title,l.see&&l.act&&g!=='有時效'?see(l.see,l.act):E(l.points[0]),CK.pics?.[l.title]?.[0]||'',l)}}
   const all=[...m.values()].sort((a,b)=>a.g==='有時效'?b.a[0].v.date.localeCompare(a.a[0].v.date):b.a.length-a.a.length),gs=GP.filter(g=>all.some(x=>x.g===g));LA=all;RU={};rinit();if(cat!=='全部'&&cat!=='未看'&&!gs.includes(cat))cat='全部';
   chips($('#lf'),[['全部','全部 '+all.length],['未看','未看 '+all.filter(fresh).length],...gs.map(g=>[g,g+' '+all.filter(x=>x.g===g).length])],cat,k=>{cat=k;lessons()});
   PIC=Object.fromEntries(all.map(x=>[x.k,[x.dg,x.a[0].v.date]]));const card=x=>{const n=x.a.length,d=x.a[0].v.date,day=Math.max(0,Math.round((Date.now()-Date.parse(d+'T00:00:00+08:00'))/864e5-.5));
