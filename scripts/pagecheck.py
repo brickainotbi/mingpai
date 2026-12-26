@@ -58,6 +58,14 @@ NOTE = {
 }
 
 
+# 對不上固定卡片的教學，歸到觀念最接近的那張，標「另一種說法」
+NEAR = {"hs": "頭肩底", "nodiv": "沒轉弱就續抱", "divh": "沒轉弱就續抱", "divl": "低檔二度背離", "wall": "先看買點和兩道壓力", "gap": "缺口補完再看", "vtop": "高檔爆大量",
+        "vlow": "底部爆量", "back": "過季線後量縮回測", "break": "跌破季線的反彈", "m123": "1-2-3 操盤法", "squeeze": "均線糾結後再進場", "catchup": "同族群找補漲股",
+        "bias": "用均線當防守線", "cost": "低於大戶成本", "shrink": "量縮洗盤先別慌", "thin": "成交量太小的不碰", "margin": "大盤止跌看三件事", "market": "大盤止跌看三件事",
+        "light": "套牢的人越少越好", "inst": "法人連買、大戶增加", "dump": "年底投信換股", "lastfall": "強勢股也會補跌", "hot": "不追熱門股", "wmacd": "優先找剛打底完成的",
+        "support": "利空不跌、位階夠低", "low": "利空不跌、位階夠低", "pair": "同族群比獲利和股價"}
+
+
 def cards(html):
     """index.html 裡固定卡片：標題、看到什麼、怎麼做、圖、標題比對"""
     out = []
@@ -118,6 +126,8 @@ def run(videos, data, html, ask, log, limit=8):
             why = picture(i, l["title"] + "。" + "。".join(l["points"]), cases)
             if not why:
                 pics[l["title"]] = [i, NOTE["沒轉弱就續抱"] if t[0] == "nodiv" else ""]
+    have = {c[1] for c in tp}
+    near = {l["title"]: NEAR[t[0]] for v in videos for l in v.get("lessons") or [] for t in [chartcheck.topic(l)] if t and NEAR.get(t[0]) in have}
     log("歷史範例圖核對：%d 張通過，%d 張不顯示" % (len(pics), len(nopic)))
     for n in nopic:
         log("  不顯示：", " ".join(n))
@@ -172,7 +182,7 @@ def run(videos, data, html, ask, log, limit=8):
     log("文字核對：這次查 %d 則，累計 %d / %d 則，%d 則不符" % (n, len(done), len(alive), len(bad)))
     for k, d in bad.items():
         log("  不符：", k.split("|", 1)[1], "｜", "線圖" if not d["chart"] else "卡片", d["why"])
-    res.update(pics=pics, side=side, nopic=nopic, done=done, rej={k: r for k, r in rej.items() if k in alive},
+    res.update(near=near, pics=pics, side=side, nopic=nopic, done=done, rej={k: r for k, r in rej.items() if k in alive},
                nochart=[k for k, d in bad.items() if not d["chart"]], nocard=[k for k, d in bad.items() if not d["card"]])
     with open(path + ".tmp", "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, separators=(",", ":"))
