@@ -108,7 +108,7 @@ def update(codes, day, load, save, fetch, log, budget=110):
     for c in codes:
         x = cache.get(c, {})
         old = not x.get("at") or (today - dt.date.fromisoformat(x["at"])).days > M_KEEP
-        if x.get("d") == day and not old:
+        if x.get("d") == day and not old and load("s/%s.json" % c, {}).get("d"):
             continue
         if used >= budget or fails >= 5:
             break
@@ -126,6 +126,7 @@ def update(codes, day, load, save, fetch, log, budget=110):
             x["M"], x["at"] = burst_mult(D), today.isoformat()
         x["d"], x["r"] = D[-1][0], judge(D, x["M"])
         cache[c] = x
+        save("s/%s.json" % c, {"d": D[-170:]}, compact=True)      # 搜尋個股時畫線圖用
     save("burst.json", dict(sorted(cache.items())), compact=True)
     done = sum(x.get("d") == day for x in cache.values())
     log("符合規則：%s 已算 %d / %d 檔" % (day, done, len(codes)))
