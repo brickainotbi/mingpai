@@ -87,7 +87,8 @@ def held(o, days=5):
 
 # 名稱, 教學要出現的詞, 個股說明要出現的詞, 畫法, 方向, 可否用大盤, 核對, 沒通過時的說明
 TOPICS = [
-    ("skip", r"詐|配息|金控|理財群組|比價|央行", None, None, ANY, 0, None, ""),
+    ("pair", r"比價", r"比價|獲利|EPS", "pair", ANY, 0, lambda o, t: o.get("fx") == "pair", "財報獲利和他說的不符"),
+    ("skip", r"詐|配息|金控|理財群組|央行", None, None, ANY, 0, None, ""),
     ("hs", r"頭肩底", r"頭肩底|右肩", "hs", BUY, 0, lambda o, t: o.get("fx") == "hs", "找不到左肩、頭部、右肩"),
     ("nodiv", r"(未|沒).{0,4}(頂|高檔)背離|K ?線賣股", r"背離", "divh", BUY, 0, lambda o, t: o.get("fx") == "nodiv", "創新高但指標沒跟上，和「沒有頂背離」相反"),
     ("divh", r"頂背離|高檔背離", r"(頂|高檔)背離", "divh", SELL, 1, lambda o, t: o.get("fx") == "divh", "看不到高檔背離"),
@@ -138,6 +139,16 @@ def audit(o, bars=None):
     if o.get("cmp"):                                          # 比較圖：漲跌 % 逐一和每條線比對
         ok = [w for _, a in o["L"] for x in [[y for y in a if y is not None]] if x for w in (x[-1], 100 - (100 + x[-1]) / (100 + max(x)) * 100)]
         return [s for s in o["steps"] if any(not any(abs(abs(float(n)) - abs(w)) < 1.01 for w in ok) for n in re.findall(r"(\d+(?:\.\d+)?)%", s))]
+    if o.get("pair"):                                         # 獲利比價：每個數字都要是財報、他說的，或當天的股價
+        ok = [x for _, a in o["L"] for x in a] + o["pair"]["px"]
+        for s in o["steps"]:
+            e = "EPS" in s
+            for x in re.findall(r"(\d[\d,]*(?:\.\d+)?) 元", s):
+                x = float(x.replace(",", ""))
+                if "每賺 1 元" not in s and not any(abs(x - y) <= (.051 if e else .5) for y in (o["pair"]["eps"] + o["pair"]["said"] if e else ok) if y is not None):
+                    bad.append(s)
+                    break
+        return bad
     if not o.get("b"):
         return bad
     by = {}
@@ -213,11 +224,45 @@ def verify(t, o, lesson, want):
     return (False, "數字對不上：" + bad[0]) if bad else (True, "")
 
 
+def pairs(lesson, video):
+    """他拿哪兩檔比獲利和股價：[(看好的代號, 另一檔代號, 說明, {代號: 他說的 EPS})]，離這段教學最近的排前面"""
+    st = {s["code"]: s for s in video["stocks"] if re.fullmatch(r"\d{4}", s["code"]) and not s.get("check")}
+    nm = {c: s["name"].split("-")[0].strip("*") for c, s in st.items()}
+    got = {}
+    for c, s in st.items():
+        for n in s.get("notes", []):
+            if abs(n["t"] - lesson["t"]) > 420 or not re.search(r"獲利|EPS|比價|基本面", n["text"]):
+                continue
+            other = sorted((n["text"].find(nm[d]), d) for d in st if d != c and len(nm[d]) >= 2 and nm[d] in n["text"])
+            for _, d in other[:1]:                            # 只取第一個拿來比的；後面提到的多半是舉例
+                k = tuple(sorted((c, d)))
+                g = got.setdefault(k, {"t": 9e9, "text": "", "eps": {}})
+                m = re.search(r"EPS[^。]*", n["text"])
+                if m:                                         # 「甲前三季EPS為48元，不及乙的56元」：依出現順序對應
+                    who = sorted((n["text"].find(nm[x]), x) for x in k if nm[x] in n["text"])
+                    num = [float(x) for x in re.findall(r"(\d+(?:\.\d+)?) ?元", m.group(0))]
+                    if len(who) == 2 and len(num) == 2:
+                        g["eps"] = {who[0][1]: num[0], who[1][1]: num[1]}
+                        g["text"] = n["text"]
+                if abs(n["t"] - lesson["t"]) < g["t"]:
+                    g["t"] = abs(n["t"] - lesson["t"])
+                    g["text"] = g["text"] if g["eps"] else n["text"]
+    rank = {"看好": 0, "觀察": 1, "教學舉例": 2, "保守": 3}
+    out = []
+    for (c, d), g in sorted(got.items(), key=lambda x: x[1]["t"]):
+        a, b = sorted((c, d), key=lambda x: rank.get(st[x]["stance"], 2))
+        if rank.get(st[a]["stance"], 2) != rank.get(st[b]["stance"], 2):
+            out.append((a, b, g["text"], g["eps"]))
+    return out[:4]
+
+
 def candidates(lesson, video, timeframe):
     """依序列出可以試的股票：(代號, 來源, 他對這檔的說明)"""
     t = topic(lesson)
     if not t or t[0] == "skip":
         return t, []
+    if t[0] == "pair":
+        return t, [(a + "/" + b, "same", said) for a, b, said, _ in pairs(lesson, video)]
     text = lesson["title"] + "。" + "。".join(lesson["points"])
     if t[5] == 2:
         return t, [("TAIEX", "index", "")]

@@ -721,6 +721,8 @@ def more_data(kind, code):
     """inst：{日期: [投信, 外資] 買賣超張數}；margin：{日期: [融資億元, 融券張數]}；hold：{日期: 大戶 %}"""
     if kind == "hold":
         return holders(code)
+    if kind == "eps":                                           # {季底: 單季每股盈餘}
+        return {r["date"]: r["value"] for r in finmind("TaiwanStockFinancialStatements", code, 500) if r["type"] == "EPS"}
     out = {}
     if kind == "inst":
         for r in finmind("TaiwanStockInstitutionalInvestorsBuySell", code, 200):

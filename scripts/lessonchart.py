@@ -98,7 +98,7 @@ def MD(d):
     return "%d/%d" % (int(d[5:7]), int(d[8:10]))
 
 
-RV = {"cost": 2, "break": 2, "thin": 2, "inst": 2, "dump": 2, "margin": 2, "low": 2, "support": 2, "shrink": 2, "divl": 2}      # 畫法改過的觀念，舊圖自動重畫
+RV = {"pair": 1, "cost": 2, "break": 2, "thin": 2, "inst": 2, "dump": 2, "margin": 2, "low": 2, "support": 2, "shrink": 2, "divl": 2}      # 畫法改過的觀念，舊圖自動重畫
 
 
 def his_price(stock, said):
@@ -474,6 +474,54 @@ def chart(key, bars, date, name, index=False, said="", tf="D", look=(), lv=None,
     return o
 
 
+def pair_chart(A, B, date, names, said, levels):
+    """獲利比價圖。A 是他看好的、B 是他說太貴的：{code, bars, eps:{季底: 單季 EPS}}。獲利要和他說的方向一致才畫。回傳 (圖, 不畫的原因)"""
+    day = dt.date.fromisoformat(date)
+    na, nb = names[A["code"]], names[B["code"]]
+
+    def total(e):                                               # 今年累計到最近一次已公布的季報（季底後 45 天）
+        q = [k for k in sorted(e) if dt.date.fromisoformat(k) + dt.timedelta(days=45) <= day]
+        q = [k for k in q if k[:4] == q[-1][:4]] if q else []
+        return (round(sum(e[k] for k in q), 2), len(q), q[-1][:4]) if q else (None, 0, "")
+    (ea, qa, ya), (eb, qb, yb) = total(A["eps"]), total(B["eps"])
+    if not ea or not eb or qa != qb or ya != yb:
+        return None, "財報資料不齊"
+    span = {1: "第一季", 2: "上半年", 3: "前三季", 4: "%s 全年" % ya}[qa]
+    fact = "財報%s EPS 是%s %.1f 元、%s %.1f 元" % (span, na, ea, nb, eb)
+    if ea <= eb:
+        return None, "他也拿%s和%s來比，但%s，看好的這檔賺得比較少，和「獲利較高」不符，這組不當範例。" % (na, nb, fact)
+    if said and not all(abs(said[x["code"]] - y) < 1 for x, y in ((A, ea), (B, eb))):
+        return None, "他說的 EPS 和財報對不上（%s），這組不當範例。" % fact
+    ka, kb = ({b[0]: b for b in x["bars"] if b[0] <= date} for x in (A, B))
+    ds = sorted(set(ka) & set(kb))
+    if len(ds) < 40 or ds[-1] < date:
+        return None, "股價沒有到當天"
+    # 他說的價位落在哪一天：最高或最低剛好是那個價位，取最近一次
+    hit = []
+    for p in levels:
+        c = [d for d in ds if any(abs(y / p - 1) < .002 for y in kb[d][2:4])]
+        if c:
+            hit.append((c[-1], p, "最高" if abs(kb[c[-1]][2] / p - 1) < .002 else "最低"))
+    n = len(ds) - 1
+    hot = max((h for h in hit if h[2] == "最高" and h[0] < ds[-5]), key=lambda h: h[1], default=None)
+    ref = hot[0] if hot else max(ds[-90:-5], key=lambda d: kb[d][4] / ka[d][4])
+    if kb[ref][4] <= ka[ref][4]:
+        return None, "%s的股價沒有比%s高過" % (nb, na)
+    ds = ds[max(0, min(ds.index(ref) - 15, n - 59)):]
+    i, n = ds.index(ref), len(ds) - 1
+    ca, cb = [ka[d][4] for d in ds], [kb[d][4] for d in ds]
+    low = next((h for h in hit if h[2] == "最低" and h[0] == ds[n]), None)
+    st = ["他說%s EPS：%s %s 元、%s %s 元。財報是 %.1f 元、%.1f 元，相符。" % (span, na, fmt(said[A["code"]]), nb, fmt(said[B["code"]]), ea, eb) if said else
+          "他沒有說 EPS 數字，%s。" % fact,
+          "%s %s %s收 %s 元，%s 收 %s 元。%s 賺得比較少，股價卻高出 %d%%。" % (MD(ref), nb, "最高 %s 元（他說的高檔），" % fmt(hot[1]) if hot else "", fmt(cb[i]), na, fmt(ca[i]), nb, round((cb[i] / ca[i] - 1) * 100)),
+          "%s %s %s收 %s 元，%s 收 %s 元，%s。" % (MD(ds[n]), nb, "最低 %s 元（他說的低點），" % fmt(low[1]) if low else "", fmt(cb[n]), na, fmt(ca[n]),
+                                               "已經反過來，賺得多的比較貴" if ca[n] > cb[n] else "還沒反過來"),
+          "每賺 1 元的股價：%s %s %.0f 元、%s %.0f 元；%s %s %.0f 元、%s %.0f 元。數字越大代表越貴。" % (MD(ref), nb, cb[i] / eb, na, ca[i] / ea, MD(ds[n]), nb, cb[n] / eb, na, ca[n] / ea)]
+    return {"pair": {"eps": [ea, eb], "said": [said.get(A["code"]), said.get(B["code"])] if said else [], "span": span, "px": [h[1] for h in hit]}, "fx": "pair", "ver": VER, "tf": "D", "key": "pair", "look": [],
+            "name": "%s 和 %s" % (na, nb), "t": ds, "L": [[na, ca], [nb, cb]], "mk": [[i, 1, 2], [n, 1, 3]], "steps": st, "end": ds[n],
+            "src2": "EPS：各公司財報（公開資訊觀測站，FinMind 整理）"}, ""
+
+
 def index_hours(data, get, days, log, budget=45):
     """大盤 60 分 K：用證交所官方每 5 秒指數與成交量合成，每天只抓一次，永久保存在 data/h60.json。"""
     path = os.path.join(data, "h60.json")
@@ -617,6 +665,27 @@ def update(videos, data, names, fetch, log, limit=40, get=None, hfetch=None, mor
                     if code in no.get(v["id"] + "|" + l["title"], []):
                         why.append("%s 文字核對不符" % code)
                         continue
+                    if t[0] == "pair":
+                        a, b, _, eps = next(p for p in chartcheck.pairs(l, v) if p[0] + "/" + p[1] == code)
+                        for c in (a, b):
+                            if ("eps", c) not in cache:
+                                try:
+                                    cache["eps", c] = more("eps", c) if more else {}
+                                except Exception as e:
+                                    cache["eps", c] = {}
+                                    log("教學線圖", c, "財報讀取失敗：", repr(e)[:120])
+                        lv = [float(m.group(1).replace(",", "")) for s in v["stocks"] if s["code"] == b for y in s.get("levels") or [] for m in [re.match(r"\s*(\d[\d,]*(?:\.\d+)?) ?元", str(y))] if m]
+                        x, r = pair_chart(*({"code": c, "bars": bars(c, v["date"]), "eps": cache["eps", c]} for c in (a, b)), v["date"], {c: names.get(c, c).strip("*") for c in (a, b)}, eps, lv)
+                        if x and chartcheck.audit(x):
+                            x, r = None, "數字對不上：" + chartcheck.audit(x)[0]
+                        if not x:
+                            why.append(r)
+                            continue
+                        x.update(want="D", code=code, src=src, said=said, chk=1, topic="pair", rv=RV["pair"])
+                        if any("不當範例" in w for w in why):
+                            x["no"] = "".join(w for w in why if "不當範例" in w)
+                        new[l["title"]] = x
+                        break
                     want, look = timeframe(l, said), looks(l, said)
                     title = "加權指數" if code == "TAIEX" else "%s %s" % (names.get(code, code).strip("*"), code)
                     q = (hours(v["date"]) if code == "TAIEX" else stock_hours(code) if hfetch else []) if want == "h" else bars(code, v["date"], {"W": 1000, "M": 2700}.get(want, 560))
