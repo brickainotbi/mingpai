@@ -96,11 +96,9 @@ main>section{padding:28px 0 56px}
 <section id="v-timeline">
  <div id="mine" hidden></div>
  <div id="today" hidden></div>
- <div class="head"><div><h2 id="mt">每場直播出現的股票</h2><p class="sub">點日期跳到那天的內容，點數字看他當天怎麼說。符號意思在表格下方。</p></div><div class="chips" id="mf"></div></div>
- <div id="pg"></div>
- <div class="scroll"><table id="matrix"></table></div>
- <p class="chips" id="ma"></p>
- <ul class="key-note" aria-label="符號說明">
+ <div id="mt"><select id="mf" aria-label="看哪些股票"></select><div id="pg"></div><button type="button" id="mk" aria-expanded="false" aria-controls="mkn">符號說明</button></div>
+ <p class="rd" id="rc" hidden></p><p class="sub" id="rn" hidden></p>
+ <ul class="key-note" id="mkn" aria-label="符號說明" hidden>
   <li><i class="k1"></i><span><b>紅圈</b>：他當天看好這檔，或在直播中特別標示</span></li>
   <li><i class="k2"></i><span><b>綠色虛線框</b>：他當天提醒保守，要小心</span></li>
   <li><i class="k3">轉</i><span><b>黃色「轉」</b>：看法和他上次相反，例如上次看好，這次提醒保守</span></li>
@@ -108,6 +106,8 @@ main>section{padding:28px 0 56px}
   <li><i>123</i><span><b>只有數字</b>：有提到，但沒有明確看好或保守</span></li>
   <li><i></i><span><b>空白</b>：當天沒提到</span></li>
  </ul>
+ <div class="scroll"><table id="matrix"></table></div>
+ <p class="chips" id="ma"></p>
  <h2 class="ih">每一天的內容</h2><p class="sub">點日期那一列展開或收合。</p>
  <div class="days" id="days"></div>
 </section>
@@ -186,8 +186,7 @@ main>section{padding:28px 0 56px}
 .zt{display:inline-block;font-size:12px;line-height:19px;padding:0 7px;border-radius:3px;margin-left:7px;font-weight:700;vertical-align:1px;white-space:nowrap}.z1{background:var(--red);color:var(--bg)}.z2{border:1px solid var(--green);color:var(--green)}.z3{border:1px solid var(--line);color:var(--sub);font-weight:400}.z4{border:1px solid var(--ma2);color:var(--ma2)}
 .cl{display:inline-block;background:#fff3c4;color:#5a4500;border-radius:3px;font-size:12px;line-height:19px;padding:0 6px;margin-right:5px}.mo{border-top:1px solid var(--line)}.zb+.mo{margin-top:14px}.mo>summary{font-weight:700;color:var(--ink)}
 /* 分類與區間：兩列安靜的文字選項 */
-.head:has(#mf){margin-bottom:2px}#mf,.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:0;width:100%;max-width:420px}#mf button,.seg button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:44px;line-height:44px;font-size:15px;color:var(--sub);white-space:nowrap}.seg button{font-size:14px}#mf{border-bottom:1px solid var(--line)}
-#mf button[aria-pressed=true],.seg button[aria-pressed=true]{color:var(--ink);font-weight:700}#mf button[aria-pressed=true]{box-shadow:inset 0 -3px 0 var(--ink)}.seg button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}#mf button:focus-visible,.seg button:focus-visible{outline:3px solid var(--ma2);outline-offset:-3px}
+#mt{display:flex;align-items:center;gap:10px;margin:0 0 6px}#mt select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:inherit;font-size:16px}#mk{all:unset;cursor:pointer;margin-left:auto;min-height:44px;line-height:44px;font-size:14px;color:var(--sub)}#mk[aria-expanded=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}#mk:focus-visible,#mt select:focus-visible{outline:3px solid var(--ma2)}#mkn[hidden]{display:none}#mkn{margin:4px 0 12px}#rn{margin:6px 0}
 .rd{display:flex;align-items:center;gap:8px;margin:8px 0 0;max-width:420px}.rd input{flex:1;min-width:0;min-height:44px;box-sizing:border-box;font-size:16px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 8px}#rn{margin:0 0 6px;font-size:14px}#ma{margin:12px 0 0}
 /* 只有股名固定；日期滑到螢幕邊緣，停下時對齊整欄 */
 .scroll:has(#matrix){margin-right:-20px;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:96px;scrollbar-width:none}.scroll:has(#matrix)::-webkit-scrollbar{display:none}
@@ -300,9 +299,10 @@ function range(){
   const [a,b]=rg==='c'?(rf<=rt?[rf,rt]:[rt,rf]):[back(hi,{w:6,m:30,q:91}[rg]??30),hi];return V.filter(v=>v.date>=a&&v.date<=b).reverse();
 }
 function pager(vs){
-  const el=$('#pg');el.innerHTML='<div class="seg" role="group" aria-label="顯示區間">'+[['w','一週'],['m','一個月'],['q','三個月'],['c','自訂']].map(([k,t])=>`<button type="button" data-r="${k}" aria-pressed="${rg===k}">${t}</button>`).join('')+'</div>'+(rg==='c'?`<p class="rd"><input type="date" id="rf" aria-label="開始日期" min="${V.at(-1)?.date}" max="${V[0]?.date}" value="${E(rf)}"> 到 <input type="date" id="rt" aria-label="結束日期" min="${V.at(-1)?.date}" max="${V[0]?.date}" value="${E(rt)}"></p>`:'')+'<p class="sub" id="rn"></p>';
-  el.onclick=e=>{const b=e.target.closest('[data-r]');if(b){rg=b.dataset.r;mv('cat-rg',rg);matrix()}};
-  el.onchange=e=>{if(!e.target.value)return;if(e.target.id==='rf')rf=e.target.value;else rt=e.target.value;mv('cat-rf',rf);mv('cat-rt',rt);matrix()};
+  const el=$('#pg'),rc=$('#rc'),one=rg==='c';if(!el.firstChild)el.innerHTML='<select aria-label="顯示區間">'+[['w','一週'],['m','一個月'],['q','三個月'],['c','自訂']].map(([k,t])=>`<option value="${k}">${t}</option>`).join('')+'</select>';
+  el.firstChild.value=rg;el.onchange=()=>{rg=el.firstChild.value;mv('cat-rg',rg);matrix()};rc.hidden=!one;
+  if(one&&!rc.firstChild)rc.innerHTML=`<input type="date" id="rf" aria-label="開始日期" min="${V.at(-1)?.date}" max="${V[0]?.date}" value="${E(rf)}"> 到 <input type="date" id="rt" aria-label="結束日期" min="${V.at(-1)?.date}" max="${V[0]?.date}" value="${E(rt)}">`;
+  rc.onchange=e=>{if(!e.target.value)return;if(e.target.id==='rf')rf=e.target.value;else rt=e.target.value;mv('cat-rf',rf);mv('cat-rt',rt);matrix()};
 }
 const sum=v=>{const c=f=>v.stocks.filter(f).length,a=c(s=>KEY.includes(s.stance)),b=c(s=>s.stance==='保守'),t=c(s=>S[s.code]?.hits.find(h=>h.v===v)?.turn);return v.stocks.length?`<b class="up">看好 ${a}</b>　<b class="dn">保守 ${b}</b>${t?`　看法轉變 ${t}`:''}`:'尚未整理'};
 const od=new Set();let od0=0;
@@ -311,7 +311,7 @@ function fold(id,on){const d=document.getElementById('d-'+id);if(!d)return;on?od
 let jy=null;
 function jump(id){const i=V.findIndex(v=>v.id===id);if(i>=dn){dn=i+3;days()}fold(id,true);const d=document.getElementById('d-'+id);if(!d)return;if(jy==null)history.pushState({day:1},'');jy=scrollY;scrollTo(0,d.getBoundingClientRect().top+scrollY-document.querySelector('header').getBoundingClientRect().height-parseFloat(document.querySelector('header').style.top||0)-12)}
 function matrix(){
-  chips($('#mf'),[['key','看好'],['avoid','保守'],['turn','看法轉變'],['multi','3 場以上']],mode,k=>{mode=k;matrix()});
+  const mf=$('#mf');if(!mf.firstChild)mf.innerHTML=[['key','看好'],['avoid','保守'],['turn','看法轉變'],['multi','3 場以上']].map(([k,t])=>`<option value="${k}">${t}</option>`).join('');mf.value=mode;mf.onchange=()=>{mode=mf.value;matrix()};$('#mk').onclick=()=>{const n=$('#mkn');n.hidden=!n.hidden;$('#mk').setAttribute('aria-expanded',!n.hidden)};
   const vs=range(),box=$('#matrix').parentNode,av=box.clientWidth-108,per=Math.max(3,Math.floor(av/(innerWidth<600?52:66))),key=[rg,rf,rt,V[0]?.id].join(),keep=key===mKey?box.scrollLeft:-1,nh=o=>o.hits.filter(h=>vs.includes(h.v));mKey=key;pager(vs);
   const hit=h=>mode==='key'?KEY.includes(h.s.stance):mode==='avoid'?h.s.stance==='保守':mode==='turn'?h.turn:1,full=Object.values(S).map(o=>{const a=nh(o);return{o,n:a.length,k:a.filter(hit).length}}).filter(x=>mode==='multi'?x.n>2:x.k).sort((a,b)=>b.k-a.k||b.n-a.n||(b.o.chg??-99)-(a.o.chg??-99)),rows=(mAll?full:full.slice(0,14)).map(x=>x.o);
   const st=o=>mode==='key'?o.from:mode==='avoid'?o.bear:o.first,lab=mode==='key'?'看好後':mode==='avoid'?'提醒後':'首次出現後';
@@ -319,7 +319,7 @@ function matrix(){
   $('#matrix').style.setProperty('--cw',Math.floor(av/Math.min(per,Math.max(3,vs.length)))+'px');
   if(!rows.length)$('#matrix').innerHTML='<tbody><tr><td style="text-align:left;white-space:normal">這段期間沒有符合的股票，換個區間或分類看看。</td></tr></tbody>';
   $('#ma').innerHTML=full.length>14?`<button type="button">${mAll?'只看前 14 檔':`顯示全部 ${full.length} 檔`}</button>`:'';$('#ma').onclick=e=>{if(e.target.closest('button')){mAll=!mAll;matrix()}};
-  const wide=box.scrollWidth>box.clientWidth+4;$('#rn').textContent=vs.length?`${md(vs[0].date)} 到 ${md(vs.at(-1).date)}，共 ${vs.length} 場${wide?'。日期可以左右滑動':''}`:'這段期間沒有直播。';
+  $('#rn').hidden=!!vs.length;$('#rn').textContent='這段期間沒有直播。';
   box.scrollLeft=keep>=0?keep:box.scrollWidth;const sh=()=>{box.classList.toggle('l',box.scrollLeft>2);box.classList.toggle('r',box.scrollLeft+box.clientWidth<box.scrollWidth-2)};box.onscroll=sh;sh();
   $('#matrix').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.day)jump(b.dataset.day);else if(b&&b.dataset.v)say(b.dataset.c,b.dataset.v);else if(b)say(b.dataset.c)};
 }
@@ -636,7 +636,7 @@ Promise.all(['videos','prices','themes','market'].map(f=>fetch(D+f+'.json',{cach
   fetch(D+'cases.json',{cache:'no-cache'}).then(r=>r.json()).then(x=>{KD=x;lessons()}).catch(()=>{});
   fetch(D+'industry.json',{cache:'no-cache'}).then(r=>r.json()).then(x=>{I=x.map||{};mine();matrix();days();list()}).catch(()=>{});
   const ld=(P.taiex||[]).at(-1);
-  const status=()=>{$('#mt').textContent=`${V.length} 場直播，${Object.keys(S).length} 檔股票`;const up=(P.updated||'').slice(5,16).replace('-','/').replace('T',' ');$('#status').innerHTML=`<span class="wd">${V.length} 場直播，股價</span>更新 ${E(up)}`+(ld?`，加權 ${Math.round(ld[1]).toLocaleString()}`:'');};status();
+  const status=()=>{const up=(P.updated||'').slice(5,16).replace('-','/').replace('T',' ');$('#status').innerHTML=`<span class="wd">${V.length} 場直播，股價</span>更新 ${E(up)}`+(ld?`，加權 ${Math.round(ld[1]).toLocaleString()}`:'');};status();
   const s=M.status||{},w=V.filter(x=>x.source!=='ai'&&!x.gone).length;
   if(w&&s.ai){$('#notice').hidden=false;$('#notice p').textContent=s.ai==='未設定金鑰'?`目前 ${w} 場依影片畫面整理，還沒聽口述內容，紅圈不等於推薦。設定免費的 Gemini 金鑰後會自動補上。`:`還有 ${w} 場尚未完成口述整理，會在下次更新時接續。`}
   const draw=()=>{today();mine();matrix();days();list();lessons();industry()};draw();route();
