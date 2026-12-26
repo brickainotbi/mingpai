@@ -410,6 +410,21 @@ let KID=0;function kchart(c){c.id='k'+KID++;
   const lg=Object.keys(c.ma||{}).filter(k=>c.ma[k][n-1]!=null).map(k=>{const a=c.ma[k],v=a[n-1],up=v>=(a[n-6]??v);return `<i style="color:${kc(k,c)}">${c.nm?.[k]||KN[k]} ${cnum(v)} ${up?'▲':'▼'}</i>`}).join('')+(c.cmp?'<i style="color:#fff">白虛線：加權指數（同起點）</i>':'')+(c.vp?'<i style="color:#ff9a3d">橘：現價以上的量</i><i style="color:#7db4ea">藍：現價以下的量</i>':'');
   return `<div class="kx">${c.nt||''}<p><b>${c.name}</b> ${({h:'60 分 K',W:'週 K',M:'月 K'})[c.tf]||'日 K'}　${dr(b[0][0],b[n-1][0])}</p><p class="lg">${lg}</p><svg viewBox="0 0 ${W} ${y0}" role="img" aria-label="${c.name}線圖">${o.join('')}</svg></div>`;
 }
+/* 獲利比價：上面比 EPS，下面比股價（元） */
+function kpair(c){
+  const W=360,R=8,p=c.pair,n=c.t.length,CO=['#ffe600','#22e5ff'],o=[],t=(x,y,s,f='#cfd6dd',a='start',z=12,w=400)=>o.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${f}" font-size="${z}" font-weight="${w}" text-anchor="${a}" paint-order="stroke" stroke="#000" stroke-width="3" stroke-linejoin="round">${s}</text>`);
+  const dot=(x,y,k)=>o.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9.5" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="${x.toFixed(1)}" y="${(y+4.4).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#d91e12">${k}</text>`);
+  t(4,14,`${p.span}每股盈餘 EPS（賺多少）`,'#fff','start',13,700);dot(W-14,11,1);
+  const m=Math.max(...p.eps);p.eps.forEach((v,i)=>{const y=26+i*26,w=v/m*190;t(4,y+14,c.L[i][0],CO[i],'start',13,700);o.push(`<rect x="78" y="${y}" width="${w.toFixed(1)}" height="18" rx="2" fill="${CO[i]}" fill-opacity=".85"/>`);t(84+w,y+14,(p.said[i]??v.toFixed(1))+' 元','#fff','start',13,700)});
+  t(4,100,'股價（賣多少）','#fff','start',13,700);
+  const T=112,PH=210,PW=W-R-50,all=c.L.flatMap(l=>l[1]);let hi=Math.max(...all),lo=Math.min(...all);const q=(hi-lo)*.12;hi+=q;lo-=q;const X=i=>4+PW*i/(n-1),Y=v=>T+(hi-v)/(hi-lo)*PH;
+  for(let i=0;i<4;i++){const v=hi-(hi-lo)*(i+.5)/4;o.push(`<path d="M4 ${Y(v).toFixed(1)}H${4+PW}" stroke="#23282d"/>`);t(W-2,Y(v)+4,cnum(Math.round(v)),'#cfd6dd','end',11)}
+  let lm='',lx=-99;c.t.forEach((d,i)=>{const k=d.slice(0,7);if(k!==lm&&i&&X(i)-lx>27&&i<n-3){lx=X(i);t(X(i),T+PH+14,+d.slice(5,7)+'月','#4fc3d9','middle',11);o.push(`<path d="M${X(i).toFixed(1)} ${T}V${T+PH}" stroke="#1b1f23"/>`)}lm=k});
+  c.L.forEach((l,j)=>o.push(`<path d="${l[1].map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="${CO[j]}" stroke-width="2.2"/>`));
+  c.mk.forEach(([i,j,k])=>{const v=c.L.map(l=>l[1][i]),x=X(i),end=i===n-1;o.push(`<path d="M${x.toFixed(1)} ${Y(Math.max(...v)).toFixed(1)}V${Y(Math.min(...v)).toFixed(1)}" stroke="#fff" stroke-dasharray="3 3"/>`);
+    v.forEach((a,s)=>{const up=a===Math.max(...v);o.push(`<circle cx="${x.toFixed(1)}" cy="${Y(a).toFixed(1)}" r="3.6" fill="${CO[s]}" stroke="#000"/>`);t(end?x-5:x+(up?14:7),Y(a)+(up?-7:17),cnum(a)+' 元',CO[s],end?'end':'start',12.5,700)});dot(end?x-4:x,Math.max(T+2,Y(Math.max(...v))-(end?30:18)),k)});
+  return `<div class="kx">${c.nt||''}<p><b>${c.name}</b>　${dr(c.t[0],c.t[n-1])}</p><p class="lg">${c.L.map((l,j)=>`<i style="color:${CO[j]}">${l[0]}</i>`).join('')}</p><svg viewBox="0 0 ${W} ${T+PH+20}" role="img" aria-label="${c.name}獲利和股價比較">${o.join('')}</svg></div>`;
+}
 /* 多檔比較：同一天從 0% 出發 */
 function kcmp(c){
   const W=360,R=46,n=c.t.length,PW=W-R-4,T=14,PH=220,CO=['#ffe600','#22e5ff','#ff3ea5','#ff9a3d','#5fe07f'],all=c.L.flatMap(l=>l[1]);let hi=Math.max(...all),lo=Math.min(...all);const p=(hi-lo)*.1;hi+=p;lo-=p;
@@ -431,7 +446,7 @@ const live=id=>{const [name,cs]=LV[id],t=(P.taiex||[]).slice(-60).map(a=>a[0]);i
   return {cmp:1,name,t,L,mk:[[0,0,1],[n-1,0,2]],steps:[`從 ${ds(t[0])} 起算，每條線是「漲跌幾 %」，都從 0 出發。`,`到 ${ds(t[n-1])}：${g.map(l=>q(l)+' '+z(l[1][n-1])).join('、')}；加權指數 ${z(ix)}。`,wk.length?`${wk.map(q).join('、')}比大盤弱，先等止跌、站回月線再看。`+(wk.length<g.length?`${g.filter(l=>!wk.includes(l)).map(q).join('、')}比大盤強。`:''):'目前都比大盤強，資金有回來的跡象，但仍要看量能是否跟上。'],no:'這張圖只看得到股價，每檔只是該族群的代表。是不是法人在買賣，要查證交所每天公布的買賣超。'}};
 const HN='<p class="nt">此圖為參考歷史資料舉例，不是張震當時說明的圖</p>';
 /* 圖的資料來源 */
-const from=c=>`<p class="zn">資料來源：股價，${c.ix?'證交所':c.tf==='h'?'Yahoo 股市':'證交所、櫃買中心（FinMind 整理）'}${c.ex?'；'+c.ex.src:''}</p>`;
+const from=c=>`<p class="zn">資料來源：股價，${c.ix?'證交所':c.tf==='h'?'Yahoo 股市':'證交所、櫃買中心（FinMind 整理）'}${c.ex?'；'+c.ex.src:''}${c.src2?'；'+c.src2:''}</p>`;
 const steps=(c,h)=>`<div class="hw"><h4>${h}</h4><ol>${c.steps.map(s=>`<li>${c.b?place(s).map(k=>`<em>${PL[k]}</em>`).join(''):''}${s}</li>`).join('')}</ol>${c.no?`<p class="no"><b>要注意</b>${c.no}</p>`:''}</div>`;
 const figs=([id,d]=[])=>{const lv=LV[id]&&KD?.[id]&&d>KD[id].t.at(-1)&&live(id),c=id==='div'?DIV:lv||KD?.[id];if(!c)return '';
   c.nt=lv?'<p class="nt">此圖由網站依最近收盤價整理，不是張震當時說明的圖</p>':HN;
@@ -440,7 +455,7 @@ const figs=([id,d]=[])=>{const lv=LV[id]&&KD?.[id]&&d>KD[id].t.at(-1)&&live(id),
 /* 當日線圖：張震講這個觀念時談到的股票，截到直播當天。由每日更新程式產生並永久保存 */
 const LK={},lk=v=>LK[v]??=fetch(D+'lk/'+v+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>{delete LK[v];return {}});
 const SRC={screen:'張震當時舉例的股票',same:'張震講這段時談到的股票',day:'張震當天談到的股票，同一個觀念',index:'張震當天講的大盤'};
-const dayfig=(c,date)=>{c.nt=`<p class="nt ok">${SRC[c.src]}，線圖到 ${md(c.end)}${c.end<date?'（當天收盤資料還沒公布，會自動補上）':''}${c.want==='h'&&c.tf==='D'?'。他講的是 60 分 K，這檔目前只有日 K 資料，用日 K 對照':''}</p>`;return `${lookbar(c,'他看的地方')}<div class="k2"><figure>${kchart(c)}${from(c)}</figure><div>${c.said?`<div class="sd"><h4>當天怎麼說這檔</h4><p>${E(c.said)}</p></div>`:''}${steps(c,'對照線圖<small>網站依股價計算</small>')}</div></div>`};
+const dayfig=(c,date)=>{c.nt=`<p class="nt ok">${SRC[c.src]}，線圖到 ${md(c.end)}${c.end<date?'（當天收盤資料還沒公布，會自動補上）':''}${c.want==='h'&&c.tf==='D'?'。他講的是 60 分 K，這檔目前只有日 K 資料，用日 K 對照':''}</p>`;return `${lookbar(c,'他看的地方')}<div class="k2"><figure>${c.pair?kpair(c):kchart(c)}${from(c)}</figure><div>${c.said?`<div class="sd"><h4>當天怎麼說這檔</h4><p>${E(c.said)}</p></div>`:''}${steps(c,c.pair?'對照圖<small>網站依財報和股價計算</small>':'對照線圖<small>網站依股價計算</small>')}</div></div>`};
 /* 當天沒有合適的線圖：放觀念相同的歷史教學圖，圈出要看的位置 */
 const reff=t=>{const p=CK.pics?.[t];if(!p||!KD)return '';const f=figs([p[0],'']);return f?`<p class="zn"><b>參考教學圖</b>：他當天談到的股票或大盤，沒有一張和這段話完全相符，改用觀念相同的歷史走勢${KD[p[0]]?.ci?'，圈起來是要看的位置':''}。${p[1]?E(p[1]):''}</p>${f}`:''};
 const k2t=k=>LA.find(x=>x.k===k)?.t;
