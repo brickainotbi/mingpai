@@ -1,6 +1,6 @@
 {
  "status": {
-  "run": "2026-12-26T11:48+08:00",
+  "run": "2026-12-26T15:57+08:00",
   "ai": "正常"
  },
  "sectors": {
@@ -4536,12 +4536,6 @@
   ],
   "epaper": [
    {
-    "title": "友達再賣地！元太砸27億元接手 今年在台賣廠賣地逾675億元、估賺349億元",
-    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE4tWmVnSWJxYllwVlY2M2tNQVNoYWlZN3g4R3dJdzdkOUF2ZjBlTnA1X3JqeWl2bkJNaFpyQjlhcWpNTndNTmplZm1UWnNMLUZ1Mkdr?oc=5",
-    "source": "鏡報",
-    "time": "2026-12-25 19:00"
-   },
-   {
     "title": "元太(8069) 個股概覽 | 個股 - 股市",
     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1KRjZnYXUwVEw1ZnZkUFVZdVVrbkc2emN1MjQwU2stWVp3VW5LazFLS0wxMWxiUmVfX2R3MXNSSGhPalNXRjNWYXJlYlJPY3hJYzdz?oc=5",
     "source": "CMoney",
@@ -4573,7 +4567,7 @@
     "title": "金像電(2368) 個股概覽 | 個股 - 股市",
     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1FMlZZMGJhZ0gxaU9KcFR5cTNfdm9VcUVpUUlIR1g3bjFXelotNDBWN3ZzUXEwZ2FvRzhoZFFVdGE5d0RnRmg5aGFFR2pxQjBjN3BV?oc=5",
     "source": "CMoney",
-    "time": "2026-12-26 10:18"
+    "time": "2026-12-26 13:47"
    },
    {
     "title": "台燿(6274) 個股概覽 | 個股 - 股市",
@@ -4582,25 +4576,19 @@
     "time": "2026-12-25 21:55"
    },
    {
-    "title": "馬年風向球／ABF啟動超級循環！AI基建引爆PCB、CCL商機",
-    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA4RklDN21TenFJcTlIMEJEeTFfSGtmbGJXNXFxWTNvWkRRcVlHb1d1WkZlUFRSRTF3VElBaHVQdFg3TWhWblV5LTU0NVB5cjN0emR1SU12T0NQVTIwUXV3?oc=5",
-    "source": "非凡新聞台",
-    "time": "2026-12-25 03:04"
-   },
-   {
     "title": "高階CCL與PCB設備單日重挫，法人賣壓何時收斂？-葉博金融研究院",
     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPS1RaNjFwOWJrcXVPVlBoTEVJVzA5eDRIOUdKSWdyalZjYnlHei13Z3ZXdjdab2dSZHg2QTRwUDRDUFozZTFkQVhIN2phRkhXSjBfYmpPeTY1TS01S0psMS15QlRqU2lNd1owamd2dEhDd3J5clRmaEtOd2VMa0hOMg?oc=5",
     "source": "CMoney投資網誌",
     "time": "2026-12-24 17:38"
+   },
+   {
+    "title": "AI供應鏈變天？美銀砍台燿、景碩、南電目標價但仍喊買 揭2027年ABF、CCL三大警訊",
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE50MGJqU04xYWZ3SWxYWnpKT050a3B3MDd5YU53blJvcFJVY0pqMjF1eEpyY3p4azYzTzFVYXR3RHdyWU83bllZbGlpNVZoRXIzQmJTeFdYRGJlOEZ4SnAycGhMN3pmTjdMZmFYT1phaEVZVnZCS002NF9Jbw?oc=5",
+    "source": "財訊",
+    "time": "2026-12-24 16:02"
    }
   ],
   "optical": [
-   {
-    "title": "美中AI角力台廠挨打？外資示警中國擬限制「光通訊關鍵材料」 聯亞、波若威、華星光恐遭波及",
-    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1WZHhNZlpDUkxQRnlKQnJkVWlJV1U3dTRpaUhlbEpLbGJtNU5xbDY2c1phdzhIS3lyZWsteUZqNS1PQnlVZWcyVndQNA?oc=5",
-    "source": "FTNN 新聞網",
-    "time": "2026-12-25 22:40"
-   },
    {
     "title": "從用電改用光！台積電COUPE矽光子白話拆解：2027真能接棒CoWoS嗎？",
     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9rZEVZZTlaVnY2QzgzVTBLWGwyWjNDTW11U19QdG1qUDdhdktIaGxibFpwVEg2YkI4MlV2ODk0UVN5MERJM2R5WllocXpYVlpmMTIyQlBVQnNjaTIxcXfSAWNBVV95cUxPbWFXVDA4Y2lxcWNtNFMtWFZKNVBUNDhfcVFsNWROc1JzQVhMQzF0TDVMM0FVeHlfYjlsOFVuWUVwdnRiblpjekdqOE1SMUZoVG80M1h2eTlpMG5pcWtuWWxIMDA?oc=5",
@@ -4618,6 +4606,12 @@
     "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxPZ3pJZWd0MnBvdTI1cS03NmpsZUJUbk5YT2h3RlFBSXJJdWhpV0NGcEpLRXhhN0VhRERKRlBsam1FcjB6STg3cUFoVnVyUHNZaC0tWVJUekRRVVJocExiOUg4bW9tWGR0TFdaNmItSjBwMGtFaDAzSGNqc2cyWEVVb2pwblBhU251ZTZMQzhMenF0NzVxTThpaEN3ems1WHJjcmhFay10X1R2NlFDdU1qbm5VaVIxcGs0aV9lV2pldmRPdnoyV0tGOTR2c092cHF0YzMtb0pNOHdpdGRvX19hZ2VPbFFNaExmTDA1bGVwVU04YmdQQnFnX2Rra3NPaDVV?oc=5",
     "source": "CTIMES",
     "time": "2026-12-25 00:31"
+   },
+   {
+    "title": "2027 台灣光通訊供應鏈地圖：聯亞、上詮、光聖各做什麼？",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5Iak1NZjJyUjdkT05WYWtLOHdvT2FaYzNqMDNOdTYzRjVsUmdvUXA0RnktbWlyUTJ1TE9rcVMyckdLYUQ2b3htZ1hGcFF6SlhpYy03S1hxWlJadXBodlHSAWNBVV95cUxPLU5UWWU3dFBFaE1VeFM5eFFTOGcxczVEMzVNeGNVSm9zNzRreEFKbzRYeE9fT3pNMENkRjE0QlAwYWVFNHJnbFpkYUtQT29CVVVhSmdGVUdoZlhPakhGTzNiUVU?oc=5",
+    "source": "vocus.cc",
+    "time": "2026-12-24 19:13"
    }
   ],
   "network": [
@@ -4690,6 +4684,12 @@
   ],
   "server": [
    {
+    "title": "集邦看淡市況 明、後年全球 AI 伺服器出貨再度下修",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE80X0s3dUN3UWY5OHJ2SnQyUnlUNGQ5Nk5uZHBqbmxSSnR5R2s3QzFyYlhHZE9iZmpsSFZYT1dIUHNjMU9JUU1RRGxRc3o5SGV4YVV2TWs3Z3dzUdIBX0FVX3lxTFAtb3QwdDMxOVQyTkdad1JfcmhnUF9GUmdoR1ZHOG1QZmppTFVFcXYwS0lXem1KTEluRVlKY0F2Wi1TTnhzdk0wa0FYeXdnbldXUmdtWTBJQWtfMkVWQ2hR?oc=5",
+    "source": "經濟日報",
+    "time": "2026-12-25 16:00"
+   },
+   {
     "title": "AI有意識了嗎？AI代理寄信給哲學家質疑自身意識，還想找工作賺Token",
     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBmbVUyQkNvUm1KTXZ5SlFwamwtREJtSkJSS0x0Rjc0OXE1YjBYY0hMU0h2Q002bTVPdDZ6RkM4SXFURXFCSlgzNnZnZG92RjVkeEhPREtfbzdaS2g0TkRnemF6bUdxRlgyZjNUZGxSbW1rUQ?oc=5",
     "source": "加密城市 CryptoCity",
@@ -4706,32 +4706,26 @@
     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1rR1ZianQ4LXI4QktqNnZHZE9PWWNKdTR3dUJhQkNSS0U3OEtFeV9xVl9NVVRRUFJnZzY0TkpMa05zcVY3LTBLOUw3eHZGalhDbFRGdlhvMXU3OUV2a0JXa0Q3UTBidHItMUdhV0dxeFMyVHd4ZU9DR1RaX0dNQQ?oc=5",
     "source": "經濟日報",
     "time": "2026-12-25 03:38"
-   },
-   {
-    "title": "OpenAI挺監管、AI解決安全問題 產業短空長多…牽動台鏈接單",
-    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9HbTIzTkxIZkY3MmY2UUh0TmtjQVlIRmZtdUhPWDV3ejd3Z01tdFltRzZVWUNETm1SUXlrWVd4aWl3MlgxOTY5SG9Uam0wUjZF0gFWQVVfeXFMT2E1bXBYV2dKVDIwMzdDS3UyVnZjTGNfWGJLSnBJb1ExemM2cWhYN0tOa0VTc3laYUlDZnJqNFJJV19YNkVrcmJtT1BsUlpOMDlCMEd6bVE?oc=5",
-    "source": "UDN",
-    "time": "2026-12-25 03:38"
    }
   ],
   "grid": [
+   {
+    "title": "台電年底狂撒逾209億！「這檔重電大廠」單季搶下126億訂單稱霸四雄 長單一路旺到2032年",
+    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFAxd204dFRYTGpRaW93WDVhNjVYQzhleVM3WkR3MW1xOGJMWF9aVUFwOXE5Z1hVcG1XcUJUSnBxN2NvZ0dGZlBlM0w1TQ?oc=5",
+    "source": "FTNN 新聞網",
+    "time": "2026-12-26 14:10"
+   },
+   {
+    "title": "重電王者的它目標價下調 原因曝光",
+    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1hdmNIYXFqMUJZX3FBWFJYWjZwNUxOel9hLXdWQk9UNGdTSjUzdEszaGFBR3d2YWVUZVZSQV9JbjhRNVBxb2o4R1NmeEN3RVh3NS1MVGdFU0Z1RzI1?oc=5",
+    "source": "鏡週刊Mirror Media",
+    "time": "2026-12-26 14:00"
+   },
    {
     "title": "重電股全線熄火！華城跌16元、士電翻黑，AI缺電題材也救不了",
     "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBOeXFfck5oZUhQaVhGMVlPZFhENTNFdnNsVVN5UmFjaDJNY0FlT2NsZ2x0eTV0czQtbVItQ3FxaDhlcENGd0Noc3VwVVM?oc=5",
     "source": "聚財網",
     "time": "2026-12-26 00:50"
-   },
-   {
-    "title": "華城(1519) 個股概覽 | 個股 - 股市",
-    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE4tc2pkOS1Vem5SX3N4NGEzaVdkeGI5Tnk2TXNVRUtKUGlkekNoaHVieTZfUWMzQ1ZySnRBQi1mbG16aFNCQjliMXQ4SkUxdzI3cGZ3?oc=5",
-    "source": "CMoney",
-    "time": "2026-12-25 22:56"
-   },
-   {
-    "title": "AI搶電帶旺台廠！台達電、士電、華城等6檔超前布局誰更有戲？ 營收、訂單全方面解析",
-    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5LNjA2ZzVTOXlzSVJ6QkFvQ2Y1Nm5pdHE4NmNzQ08wUEpKZFFYd09Yc2FrOGNaYmxlYVJPS3pOcmhhUkhSU0ItOVNvMA?oc=5",
-    "source": "FTNN 新聞網",
-    "time": "2026-12-25 21:45"
    },
    {
     "title": "北美在手訂單突破200億元、能見度直達2030年！「重電大廠」明年變壓器年產能拚增8成法人估EPS衝22.9元",
