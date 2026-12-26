@@ -84,12 +84,14 @@ main>section{padding:28px 0 56px}
 </style>
 <style>
 #today{border:3px solid var(--ink);padding:18px 20px;margin-bottom:36px}
-#today h2{margin-bottom:4px}#today dl{margin:12px 0 0;display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px}
-#today dt{font-weight:700;padding:9px 0;border-top:1px solid var(--line)}#today dd{margin:0;padding:4px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:0 18px}
-#today .nm{min-height:36px;line-height:28px}#today dt small{display:block;font-weight:400;font-size:13px;line-height:1.5;color:var(--sub)}.lvs{width:100%}#today .lvs .nm{display:block;width:100%;box-sizing:border-box;text-align:left;border:0;border-bottom:1px solid var(--line);padding:8px 0;text-decoration:none}.lvs .nm small{display:block;font-size:13px;line-height:1.5;color:var(--sub)}
+#today .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}#today h2{margin:0}#today .hd .sub{font-size:13px;flex:none}
+#today .tb{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--ink);margin:6px 0 0}#today .tb button{all:unset;cursor:pointer;text-align:center;min-height:44px;line-height:44px;font-size:16px;color:var(--sub)}#today .tb button[aria-selected=true]{color:var(--ink);font-weight:700;box-shadow:inset 0 -4px 0 var(--red)}#today .tb button:focus-visible{outline:3px solid var(--ma2)}
+#today dl{margin:0;display:grid;grid-template-columns:68px minmax(0,1fr);gap:0 10px}#today dt{font-size:14.5px;color:var(--sub);line-height:36px;padding:4px 0;border-bottom:1px solid var(--line)}#today dd{margin:0;padding:4px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:0 16px}
+#today .ds{margin:10px 0 2px;font-size:13px;line-height:1.5}#today .hp summary{cursor:pointer;min-height:40px;line-height:40px;font-size:13.5px;color:var(--sub)}#today .hp p{margin:0 0 4px;font-size:14px;line-height:1.5}
+#today .nm{min-height:36px;line-height:28px}.lvs{width:100%}#today .lvs .nm{display:block;width:100%;box-sizing:border-box;text-align:left;border:0;border-bottom:1px solid var(--line);padding:8px 0;text-decoration:none}.lvs .nm small{display:block;font-size:13px;line-height:1.5;color:var(--sub)}
 .tn{position:absolute;right:0;top:0;background:var(--mark);font-size:12px;line-height:17px;padding:0 3px;border-radius:3px;font-weight:700}
 .lv{white-space:nowrap;font-size:14px;color:var(--sub)}.lv.hit,.lv.brk{background:var(--mark);color:light-dark(#15181a,#fff);font-weight:700;padding:1px 5px}
-@media(max-width:600px){#today{padding:14px}#today dl{grid-template-columns:minmax(0,1fr)}#today dd{border:0;padding:0 0 8px}#today dt{padding:9px 0 0}}
+@media(max-width:600px){#today{padding:14px}}
 </style>
 <section id="v-timeline">
  <div id="mine" hidden></div>
@@ -220,6 +222,7 @@ main>section{padding:12px 0 36px}h2{font-size:19px}.hm{position:absolute;width:1
 .tp summary{padding:8px 24px 8px 0;gap:0 8px}.tp summary b{font-size:16px}.tp summary span{font-size:14px;line-height:1.5}.tp summary small{font-size:12px}.tp summary::after{top:7px}.rb{padding:10px 0 10px 16px;margin:-10px -20px -8px 0;font-size:12.5px}.nw{line-height:18px;font-size:11.5px;padding:0 5px;margin-left:6px}
 #today{padding:10px 12px;margin-bottom:18px;border-width:2px}.scroll:has(#matrix){margin-right:-14px}.al{padding:6px 10px;margin-bottom:7px;border-width:2px}.al p{margin:1px 0;font-size:14px;line-height:1.5}.al .nm{font-size:16px;padding:2px 0}.al .ok{min-height:36px;padding:0 11px;font-size:13.5px;margin-top:3px}.mr2{padding:6px 0;font-size:14px;line-height:1.5}#mine{margin-bottom:14px}#mine h2{font-size:18px}.th{padding:12px 0}.pf{margin-top:3px;font-size:14px}}
 @media(max-width:389px){.top{gap:0 6px}.top h1{font-size:16px;gap:5px}#status{font-size:11px}}
+#today dl .nm{margin:0;padding:0;min-height:36px;line-height:36px}#today dt{line-height:36px;padding:2px 0}#today dd{padding:2px 0}#today .lvs .nm{padding:7px 0;margin:0;min-height:0}#today .lvs .nm:last-child{border-bottom:0}#today .lv{background:none;padding:0;font-weight:700}#today .lv.hit{color:var(--red)}#today .lv.brk{color:var(--green)}#today .lvs .nm small{margin-top:1px}
 </style>
 <style>#sf{position:sticky;top:calc(var(--hh,78px) - 1px);z-index:4;background:var(--bg);padding:8px 0;margin:-8px 0}@media(max-width:760px){#sf{top:var(--hh,78px);margin:-12px -14px -8px;padding:12px 14px 8px}#sfn{margin-top:8px}}</style>
 <style>footer{background:var(--soft);padding:24px 0 40px;font-size:14px}footer p{max-width:80ch;margin-top:6px}</style>
@@ -264,15 +267,18 @@ function build(){
     let p='';for(const h of o.hits){if(!SIDE.includes(h.s.stance))continue;h.turn=p&&p!==h.s.stance?p:'';h.prev=p;p=h.s.stance}}
 }
 const TN={'看法轉變':'和他上次的看法相反','新看好':'第一次說看好','持續看好':'之前看好，這次還是看好','新提醒保守':'第一次提醒要小心','關鍵價位':'他提過的支撐、壓力或大戶成本價。他說完後，收盤漲過這個價叫「站上」，收盤跌破支撐或成本叫「跌破」'};
+let tt='a';
 function today(){
   const v=V.find(x=>x.stocks.length),el=$('#today');if(!v)return;
   const hs=v.stocks.map(s=>({o:S[s.code],h:S[s.code].hits.find(h=>h.v===v)})).filter(x=>SIDE.includes(x.h.s.stance));
   const nm=({o,h},x='')=>`<button type="button" class="nm" data-c="${E(o.code)}" data-v="${E(h.v.id)}">${E(o.name)}${x}</button>`;
   const g=(f)=>hs.filter(f),lv=[];
   const rec=V.slice(0,10);for(const o of Object.values(S)){const h=[...o.hits].reverse().find(h=>h.s.levels?.length);if(h&&rec.includes(h.v))for(const t of h.s.levels){const l=level(o,h,t);if(l?.k){const why=t.replace(/[\d,.]+\s*元/,'').replace(/^[\s：:，,（(]+|[\s）)]+$/g,'');lv.push([{o,h},` <span class="lv ${l.k}">${l.t} ${px(+t.match(/([\d,.]+)\s*元/)[1].replace(/,/g,''))} 元</span><small>${md(h.v.date)} 他說的${E(why||'價位')}，最新收盤 ${px(o.now)}</small>`,h.v.date]);break}}}
-  const rows=[['看法轉變',g(x=>x.h.turn).map(x=>nm(x,` <span class="sub">${x.h.turn}轉${x.h.s.stance}</span>`))],['新看好',g(x=>x.h.s.stance==='看好'&&!x.h.prev).map(x=>nm(x))],['持續看好',g(x=>x.h.s.stance==='看好'&&x.h.prev==='看好').map(x=>nm(x))],['新提醒保守',g(x=>x.h.s.stance==='保守'&&!x.h.prev).map(x=>nm(x))],['關鍵價位',lv.length?['<div class="lvs">'+few(lv.sort((a,b)=>b[2].localeCompare(a[2])).map(a=>nm(a[0],a[1])),6,'檔')+'</div>']:[]]].filter(x=>x[1].length);
-  el.hidden=!rows.length;el.innerHTML=`<h2>${md(v.date)} ${wk(v.date)}重點</h2><p class="sub">和前幾場直播相比的變化。點股票名稱看他怎麼說。</p><dl>${rows.map(([t,a])=>`<dt>${t}<small>${TN[t]}</small></dt><dd>${a.join('')}</dd>`).join('')}</dl>`;
-  el.onclick=e=>{const b=e.target.closest('.nm');if(b)say(b.dataset.c,b.dataset.v)};
+  const rows=[['看法轉變',g(x=>x.h.turn).map(x=>nm(x,` <span class="sub">轉${x.h.s.stance}</span>`))],['新看好',g(x=>x.h.s.stance==='看好'&&!x.h.prev).map(x=>nm(x))],['持續看好',g(x=>x.h.s.stance==='看好'&&x.h.prev==='看好').map(x=>nm(x))],['新提醒保守',g(x=>x.h.s.stance==='保守'&&!x.h.prev).map(x=>nm(x))],['關鍵價位',lv.length?['<div class="lvs">'+few(lv.sort((a,b)=>b[2].localeCompare(a[2])).map(a=>nm(a[0],a[1])),6,'檔')+'</div>']:[]]].filter(x=>x[1].length);
+  const A=rows.filter(r=>r[0]!=='關鍵價位'),K=rows.find(r=>r[0]==='關鍵價位'),nA=A.reduce((a,r)=>a+r[1].length,0),tabs=[...(A.length?[['a',`看法變化 ${nA}`]]:[]),...(K?[['k',`關鍵價位 ${lv.length}`]]:[])];
+  const draw=()=>{if(!tabs.some(t=>t[0]===tt))tt=tabs[0]?.[0];el.innerHTML=`<div class="hd"><h2>${md(v.date)} ${wk(v.date)}重點</h2><span class="sub">點股票看他怎麼說</span></div>${tabs.length>1?`<div class="tb" role="tablist">${tabs.map(([k,t])=>`<button type="button" role="tab" data-t="${k}" aria-selected="${k===tt}">${t}</button>`).join('')}</div>`:''}${tt==='k'?`<p class="sub ds">${TN['關鍵價位']}</p>${K[1].join('')}`:`<dl>${A.map(([t,a])=>`<dt>${t==='新提醒保守'?'新保守':t}</dt><dd>${a.join('')}</dd>`).join('')}</dl><details class="hp"><summary>這些分類是什麼意思</summary>${A.map(([t])=>`<p><b>${t==='新提醒保守'?'新保守':t}</b>：${TN[t]}</p>`).join('')}</details>`}`};
+  el.hidden=!rows.length;if(rows.length)draw();
+  el.onclick=e=>{const q=e.target.closest('[data-t]');if(q){tt=q.dataset.t;draw();el.querySelector(`[data-t="${tt}"]`).focus({preventScroll:true});return}const b=e.target.closest('.nm');if(b)say(b.dataset.c,b.dataset.v)};
 }
 /* 我的股票：他改變看法就提醒，按「知道了」才收起；已看過的只記在這台裝置 */
 const mv=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch{return ''}};
