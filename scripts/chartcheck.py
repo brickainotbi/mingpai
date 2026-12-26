@@ -91,24 +91,25 @@ TOPICS = [
     ("hs", r"頭肩底", r"頭肩底|右肩", "hs", BUY, 0, lambda o, t: o.get("fx") == "hs", "找不到左肩、頭部、右肩"),
     ("nodiv", r"(未|沒).{0,4}(頂|高檔)背離|K ?線賣股", r"背離", "divh", BUY, 0, lambda o, t: o.get("fx") == "nodiv", "創新高但指標沒跟上，和「沒有頂背離」相反"),
     ("divh", r"頂背離|高檔背離", r"(頂|高檔)背離", "divh", SELL, 1, lambda o, t: o.get("fx") == "divh", "看不到高檔背離"),
-    ("divl", r"背離", r"背離|未破底|沒破底", "div", ANY, 1, lambda o, t: any("就是低檔背離" in s or "二度低檔背離" in s for s in o["steps"]), "看不到低檔背離"),
+    ("divl", r"背離", r"背離|未破底|沒破底", "div", ANY, 1, lambda o, t: any("二度低檔背離" in s or "就是低檔背離" in s and not re.search(r"二度|兩次", t) for s in o["steps"]), "看不到低檔背離，或沒有連續兩次"),
     ("wall", r"一個買點", None, "ma", ANY, 2, lambda o, t: below(o, 60), "已經站上季線，不是壓力"),
     ("gap", r"缺口|跳空", r"缺口|跳空", "gap", ANY, 1, lambda o, t: bool(o.get("zn")), "圖上沒有缺口"),
     ("vtop", r"高檔.{0,6}爆|頭部.{0,4}大量|頭部爆量", r"高檔.{0,10}(爆|大量|巨量)|爆.{0,4}巨量|頭部|高檔量|爆.{0,3}量", "vtop", SELL, 0, lambda o, t: burst(o, False), "爆量位置不在高檔"),
     ("vlow", r"底部.{0,4}爆|低檔.{0,4}爆量", r"(底部|低檔).{0,10}(爆|大量|放量|量)", "vlow", BUY, 0, lambda o, t: burst(o, True), "爆量位置不在低檔"),
     ("back", r"(突破|過|站上)季線.{0,8}(回測|量縮|再攻|支撐)", r"季線", "back", BUY, 0, lambda o, t: cross_up(o, 60, 30) and above(o, 60, 0.03), "沒有站上季線後回測守住"),
-    ("break", r"跌?破季線|葛蘭碧.{0,8}季線應用|季線.{0,6}(壓力|阻力)", r"跌破季線|破季線|季線.{0,8}(壓力|受阻|阻力|反壓|下彎|減碼|賣)|反彈.{0,8}季線", "break60", SELL, 0, lambda o, t: lost(o, 60), "沒有跌破季線、季線下彎"),
+    ("break", r"跌?破季線|葛蘭碧.{0,8}季線應用|季線.{0,6}(壓力|阻力)", r"跌破季線|破季線|季線.{0,8}(壓力|受阻|阻力|反壓|下彎|減碼|賣)|反彈.{0,8}季線", "break60", SELL, 0, lambda o, t: lost(o, 60) and (o.get("fx") == "rebound" or "反彈" not in t and "彈回" not in t), "沒有反彈到季線又站不上去的位置"),
     ("m123", r"1-?2-?3|半年線.{0,12}年線", r"1-?2-?3|站上.{0,6}(季線|半年線)|突破.{0,6}季線|過季線|均線", "squeeze", BUY, 0, lambda o, t: above(o, 60), "還沒站上季線"),
     ("squeeze", r"糾結|三線合一", r"糾結|三線合一|均線.{0,4}(合一|收斂)", "ma", BUY, 0, lambda o, t: squeezed(o), "三條均線沒有糾結"),
     ("catchup", r"補漲", r"補漲|(未|還沒|尚未).{0,4}(過|站上|突破).{0,3}季線|季線", "ma", BUY, 0, lambda o, t: below(o, 60), "已經站上季線，不是補漲股"),
     ("bias", r"乖離|收斂|葛蘭碧", r"乖離|離季線|往季線|回歸季線|回測季線|葛蘭碧|季線", "bias", ANY, 0, lambda o, t: ma(o, 60) and abs(o["b"][-1][4] / ma(o, 60) - 1) >= .05, "離季線不遠，看不出乖離"),
-    ("cost", r"成本|國安基金|官股", r"成本|均價|國安|官股|護盤", "cost", BUY, 0, lambda o, t: cost_gap(o) is not None and cost_gap(o) <= .05, "股價已經明顯高於平均成本"),
-    ("shrink", r"量縮洗盤", None, "volume", ANY, 2, lambda o, t: dry(o), "大盤近 10 天沒有量縮"),
-    ("thin", r"低量|成交量過小|成交量太小", r"成交量.{0,8}(小|少|低|不足)|低量|量太少|無量", "volume", ANY, 0, lambda o, t: sorted(x[5] for x in o["b"][-20:])[10] < 3e6, "成交量不算少"),
+    ("cost", r"成本|國安基金|官股", r"成本|均價|國安|官股|護盤", "price", BUY, 0, lambda o, t: o.get("fx") == "price", "沒有跌到他說的價位附近"),
+    ("shrink", r"量縮洗盤", None, "volume", ANY, 2, lambda o, t: dry(o) and ("前高" not in t or max(b[2] for b in o["b"][-15:]) > max(b[2] for b in o["b"][:-15])), "大盤沒有突破前高，或近 10 天沒有量縮"),
+    ("thin", r"低量|成交量過小|成交量太小", r"成交量.{0,8}(小|少|低|不足)|低量|量太少|無量", "thin", ANY, 0, lambda o, t: sorted(x[5] for x in o["b"][-20:])[10] < 1.5e6, "成交量不算少"),
+    ("margin", r"融資|融券", None, "margin", ANY, 2, lambda o, t: o.get("fx") == "margin", "融資沒有明顯減少"),
     ("market", r"止跌|底部確認|底部訊號|上攻|月均量|量能", None, "volume", ANY, 2, lambda o, t: dry(o) or fell(o, .1), "和大盤走勢不符"),
     ("light", r"低套牢|套牢(賣壓)?(少|輕)", r"套牢.{0,8}(少|輕|極少)|(沒有|無).{0,6}套牢|籌碼.{0,6}(乾淨|極少)", "chips", ANY, 0, lambda o, t: (cost_gap(o) or 0) > 0, "套牢的人不少"),
-    ("inst", r"大戶.{0,6}籌碼|法人籌碼|法人連", r"買超|連續買|連買|持股比例|大戶", "chips", BUY, 0, lambda o, t: (cost_gap(o) or 0) > -.05, "股價弱於平均成本，看不出有人在買"),
-    ("dump", r"棄守|棄保|結帳|倒貨|換股|凌亂|汰弱|套牢|ETF", r"(?:法人|投信|外資|ETF|主力).{0,14}(?:賣|砍|出清|倒|拋|減碼|減持)|倒貨|拋售|結帳|凌亂|棄守|套牢", "chips", SELL, 0, lambda o, t: (cost_gap(o) or 0) < 0, "股價在平均成本之上，不像被棄守"),
+    ("inst", r"大戶.{0,6}籌碼|法人籌碼|法人連", r"買超|連續買|連買|持股比例|大戶", "chips", BUY, 0, lambda o, t: o.get("fx") in ("hold+", "buy"), "大戶或法人沒有增加持股"),
+    ("dump", r"棄守|棄保|結帳|倒貨|換股|凌亂|汰弱|套牢|ETF", r"(?:法人|投信|外資|ETF|主力).{0,14}(?:賣|砍|出清|倒|拋|減碼|減持)|倒貨|拋售|結帳|凌亂|棄守|套牢", "chips", SELL, 0, lambda o, t: (cost_gap(o) or 0) < 0 and o.get("fx") != "buy", "股價在平均成本之上，或投信、法人其實在買"),
     ("lastfall", r"補跌", r"補跌", "top", SELL, 0, lambda o, t: fell(o, .04), "還沒從高點拉回"),
     ("hot", r"熱門|追高|過熱", r"熱門|追高|過熱|追買|炒作|套牢", "top", SELL, 0, lambda o, t: fell(o, .15), "沒有從高點明顯下跌"),
     ("wmacd", r"(吃貨|打底).{0,4}型態", r"MACD|[周週] ?K ?線?指標|柱狀", "macd", BUY, 0, lambda o, t: o["macd"][-1][0] - o["macd"][-1][1] > o["macd"][-2][0] - o["macd"][-2][1], "柱狀體還沒縮短"),
@@ -120,6 +121,8 @@ TOPICS = [
 def topic(lesson):
     """先看標題，標題看不出來才看內容"""
     text = lesson["title"] + "。" + "。".join(lesson["points"])
+    if re.search(r"融資.{0,12}(減|退)|融券.{0,6}增", text):      # 重點在融資融券，成交量看不出來
+        return next(t for t in TOPICS if t[0] == "margin")
     for src in (lesson["title"], text):
         for t in TOPICS:
             if re.search(t[1], src):
@@ -141,6 +144,16 @@ def audit(o, bars=None):
     for i, b in enumerate(o["b"]):
         k = "%d/%d" % (int(b[0][5:7]), int(b[0][8:10]))
         by.setdefault(k, []).append(i)
+    if o.get("ex"):                                           # 投信買賣超、大戶持股、融資：說明的數字要和下方那格一致
+        v = [x for x in o["ex"]["d"] if x is not None]
+        for s in o["steps"]:
+            if o["ex"]["k"] == "bar" and re.search(r"合計(買|賣)超", s):
+                m = re.search(r"合計(買|賣)超 ([\d,]+) 張", s)
+                if (1 if m.group(1) == "買" else -1) * int(m.group(2).replace(",", "")) != sum(v[-10:]):
+                    bad.append(s)
+            for x in re.findall(r"的 ([\d,.]+) ?(?:%|億元)", s) if o["ex"]["k"] == "line" and re.search(r"大戶|融資餘額", s) else ():
+                if not any(abs(float(x.replace(",", "")) - y) < (.06 if o["ex"]["u"] == "%" else .6) for y in v):
+                    bad.append(s)
     lines = [l[0] for l in o.get("ln", [])] + [x for z in o.get("zn", []) for x in z[2:4]]
     B, seen = o["b"], None                                    # seen：上一個提到的日期
     mas = [a for a in o.get("ma", {}).values()]

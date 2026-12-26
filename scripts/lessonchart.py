@@ -98,7 +98,25 @@ def MD(d):
     return "%d/%d" % (int(d[5:7]), int(d[8:10]))
 
 
-def chart(key, bars, date, name, index=False, said="", tf="D", look=()):
+RV = {"cost": 2, "break": 2, "thin": 2, "inst": 2, "dump": 2, "margin": 2, "low": 2, "support": 2, "shrink": 2, "divl": 2}      # 畫法改過的觀念，舊圖自動重畫
+
+
+def his_price(stock, said):
+    """他對這檔親口說的買進價位或護盤成本：(價位, 說明)。沒說就回傳 None"""
+    got = []
+    for s in (stock or {}).get("levels") or []:
+        m = re.match(r"\s*(\d[\d,]*(?:\.\d+)?) ?元[:：]?\s*(.*)", str(s))
+        if m and re.search(r"成本|上限|定標|買點|布局|佈局", m.group(2)):
+            got.append((float(m.group(1).replace(",", "")), m.group(2)))
+    num = [float(x.replace(",", "")) for x in re.findall(r"(\d[\d,]*(?:\.\d+)?) ?元", said)]
+    hit = [g for g in got if g[0] in num]
+    if hit:
+        return hit[0]
+    m = re.search(r"成本[^。，]{0,8}?(\d[\d,]*(?:\.\d+)?) ?元|(\d[\d,]*(?:\.\d+)?) ?元(?:以下|掛單)", said)
+    return (float((m.group(1) or m.group(2)).replace(",", "")), "他說的價位") if m else got[0] if got else None
+
+
+def chart(key, bars, date, name, index=False, said="", tf="D", look=(), lv=None, ex=None):
     bars = [b for b in bars if b[0][:10] <= date and b[5] > 0]
     if tf in "WM":
         bars = group(bars, tf)
@@ -166,6 +184,43 @@ def chart(key, bars, date, name, index=False, said="", tf="D", look=()):
             return
         r = V[n] / vm[n]
         add("%s 成交量是近 20 天平均的 %d%%，%s。" % (md(d[n]), round(r * 100), "量能不足，漲跌先打折看" if r < .8 else "量有放大" if r > 1.2 else "和平常差不多"), n, "v", -6)
+
+    def extra(kind):
+        """股價圖看不到的資料，畫在最下面一格：投信買賣超、大戶持股、融資餘額。沒有資料就不畫這張圖"""
+        q = {k: v for k, v in (ex or {}).items() if k <= date}
+        ds = [x[:10] for x in d[a:]]
+        if kind == "hold":                                      # 集保每週公布一次，沿用最近一次的數字
+            ks, out = sorted(q), []
+            for x in ds:
+                z = [k for k in ks if k <= x]
+                out.append(q[z[-1]] if z else None)
+            z = [k for k in ks if k >= ds[0]]
+            if len(z) < 5:
+                return False
+            o["ex"] = {"k": "line", "t": "大戶", "u": "%", "d": out, "src": "大戶持股：臺灣集中保管結算所（集保戶股權分散表）"}
+            p, r = q[z[0]], q[z[-1]]
+            add("持有 400 張以上的大戶，持股比例從 %s 的 %.1f%% 變成 %s 的 %.1f%%，%s。" % (MD(z[0]), p, MD(z[-1]), r, "籌碼往大戶集中" if r > p else "沒有增加"), n, "x", -8)
+            o["fx"] = "hold+" if r > p + .3 else "hold-"
+        elif kind in ("trust", "inst"):
+            v = [None if x not in q else round(q[x][0] if kind == "trust" else q[x][0] + q[x][1]) for x in ds]
+            if any(x is None for x in v[-10:]):
+                return False
+            w, s_ = "投信" if kind == "trust" else "投信加外資", sum(v[-10:])
+            o["ex"] = {"k": "bar", "t": "投信" if kind == "trust" else "法人", "u": "張", "d": v, "src": "法人買賣超：證交所、櫃買中心（FinMind 整理）"}
+            add("%s 為止的 10 個交易日，%s合計%s %s 張。" % (MD(d[n]), w, "買超" if s_ > 0 else "賣超", format(abs(s_), ",")), n, "x", -8)
+            o["fx"] = "buy" if s_ > 0 else "sell"
+        elif kind == "margin":
+            v = [q.get(x) for x in ds]
+            if sum(x is None for x in v) > 5 or v[-1] is None:
+                return False
+            o["ex"] = {"k": "line", "t": "融資", "u": "億", "d": [x and x[0] for x in v], "src": "融資融券餘額：證交所（FinMind 整理）"}
+            j = max((i for i in range(len(v)) if v[i]), key=lambda i: v[i][0])
+            add("融資餘額從 %s 的 %s 億元降到 %s 的 %s 億元，少了 %d%%，借錢買股票的人大量退場。" % (MD(ds[j]), format(round(v[j][0]), ","), MD(ds[-1]), format(round(v[-1][0]), ","), pct(v[j][0], v[-1][0])), a + j, "x", 0)
+            b_ = v[-21] if v[-21] else v[-20]
+            r = v[-1][1] / b_[1] - 1
+            add("融券餘額 %.1f 萬張，和 20 個交易日前比%s。" % (v[-1][1] / 1e4, "差不多，還沒明顯增加" if abs(r) < .05 else "%s %d%%" % ("增加" if r > 0 else "減少", round(abs(r) * 100))), n, "x", -8)
+            o["fx"] = "margin" if v[-1][0] < v[j][0] * .95 else ""
+        return True
 
     if key == "deduct" and n < 60 or key in ("cost", "chips") and n < 60:
         key = "ma"
@@ -239,6 +294,39 @@ def chart(key, bars, date, name, index=False, said="", tf="D", look=()):
         add("%s 再創新高，到 %s %s。" % (md(d[y]), fmt(H[y]), u), y, "u")
         add("MACD 黃線的高點%s，%s 上%s。" % ("卻比前一次低", WORD[tf], "就是高檔背離，要小心") if bad else "MACD 黃線也跟著創新高，%s 上沒有頂背離，漲的力道還在。" % WORD[tf], y, "m")
         where(20)
+    elif key == "price":                                        # 他親口說的買進價位：畫線，圈出跌到那個價位附近的地方
+        if not lv:
+            return None
+        P, lab = lv
+        near = [i for i in range(max(a, n - 40), n + 1) if L[i] <= P * 1.01]
+        if not near or not min(L[a:]) * .95 <= P <= max(H[a:]) * 1.05:
+            return None
+        o["fx"] = "price"
+        o["ln"] = [[P, "他說 " + fmt(P), "#ffd84d", 0]]
+        grp = [near[-1]]
+        for i in near[-2::-1]:                                  # 最近一段（中間隔 5 天以內算同一段）
+            if grp[-1] - i > 5:
+                break
+            grp.append(i)
+        lo_, q = min(L[grp[-1]:grp[0] + 1]), min(range(grp[-1], grp[0] + 1), key=lambda i: L[i])
+        o["ci"] = [[grp[-1] - a, grp[0] - a, lo_, max(P, min(H[grp[-1]:grp[0] + 1]))]]
+        add("黃虛線是他說的價位 %s %s（%s）。" % (fmt(P), u, lab), a + 34, P)
+        add("圈起來是股價跌到這個價位附近的地方，%s 最低 %s %s。" % (md(d[q]), fmt(L[q]), u), q, "d")
+        r = C[n] / P - 1
+        add("%s 收 %s %s，%s。" % (md(d[n]), fmt(C[n]), u, "和他說的價位差不多" if abs(r) < .01 else "比他說的價位高 %d%%，%s" % (round(r * 100), "還在附近" if r < .03 else "已經漲離") if r > 0 else "還在他說的價位以下，低了 %d%%" % round(-r * 100)), n, "u")
+    elif key == "thin":                                         # 一天成交幾張
+        o["fx"] = "thin"
+        add("近 20 天平均一天成交約 %s 張。" % format(round(vm[n] / 1000), ","), n - 10, "v")
+        add("%s 成交 %s 張（收盤統計，和他直播當下說的張數可能不同）。" % (md(d[n]), format(round(V[n] / 1000), ",")), n, "v", -6)
+        where(60)
+    elif key == "margin":
+        if not extra("margin"):
+            return None
+        where(60)
+    elif key == "hold":
+        if not extra("hold"):
+            return None
+        where(60)
     elif key == "hs":                                           # 頭肩底：左肩、頭、右肩、頸線
         best, q = None, min(range(a, n + 1), key=lambda i: L[i])      # 頭部＝這段走勢的最低點
         r_ = min(range(q + 4, n), key=lambda i: L[i]) if q + 6 < n else None
@@ -330,11 +418,13 @@ def chart(key, bars, date, name, index=False, said="", tf="D", look=()):
         add("藍線是近 60 天全市場買進的平均成本，約 %s %s。" % (fmt(cv[n]), u), max(a, n - 40), cv[max(a, n - 40)] or C[n])
         add("%s 收 %s %s，和平均成本差不多。" % (md(d[n]), fmt(C[n]), u) if abs(r) < .025 else "%s 收 %s %s，%s平均成本 %d%%，%s。" % (md(d[n]), fmt(C[n]), u, "高於" if r > 0 else "低於", round(abs(r) * 100), "多數人賺錢，套牢壓力較小" if r > 0 else "多數人套牢，漲回來會有賣壓"), n, "d" if r < 0 else "u")
         add("近 60 天的成交量，有 %d%% 發生在比現在高的價位。" % round(ab * 100))
+        if ex is not None and not extra("trust" if key == "chips" and look and "TRUST" in look else "inst"):
+            return None
     elif key in ("base", "top"):
         i, j = bot, top
         o["ln"] = [[L[i], "低點 " + fmt(L[i]), "#5fe07f", 0], [H[j], "高點 " + fmt(H[j]), "#ff9a3d", 0, "r"]]
         add("這段期間最高 %s %s（%s）。%s 收 %s %s，%s。" % (fmt(H[j]), u, md(d[j]), md(d[n]), fmt(C[n]), u, "就在高點附近" if pct(H[j], C[n]) < 3 else "從高點跌了 %d%%" % pct(H[j], C[n])), j, "u")
-        add("最低 %s %s（%s），%s。" % (fmt(L[i]), u, md(d[i]), "剛在破底，還沒打底" if n - i <= 3 else "之後 %d 個交易日沒有再破底" % (n - i)), i, "d")
+        add("最低 %s %s（%s），%s。" % (fmt(L[i]), u, md(d[i]), ("剛在破底，還沒打底" if C[n] < L[i] * 1.05 else "到 %s 已反彈 %d%%，但才過 %d 天，還不能確定打底完成" % (md(d[n]), pct(L[i], C[n]), n - i)) if n - i <= 3 else "之後 %d 個交易日沒有再破底" % (n - i)), i, "d")
         where(60, -6)
     else:
         pair_ = (35, 200) if tf == "h" else ma[:3] if key == "squeeze" else ma[:2]
@@ -342,18 +432,27 @@ def chart(key, bars, date, name, index=False, said="", tf="D", look=()):
         for c, k in sorted((cross(k), k) for k in ma_[::-1][:3] if cross(k)):
             if c:
                 add("%s %s%s（收 %s %s）。" % (md(d[c[0]]), "站上" if c[1] else "跌破", nm[k], fmt(C[c[0]]), u), c[0], "d" if c[1] else "u")
+        if key == "break60":                                    # 跌破後反彈到季線附近、又站不上去：他說要賣的位置
+            m = M[60]
+            c = [i for i in range(max(a, 70), n + 1) if m[i] and m[i - 8] and sum(C[j] < m[j] for j in range(i - 8, i)) >= 6 and H[i] >= m[i] * .96 and C[i] < m[i] * 1.02
+                 and H[i] == max(H[max(a, i - 4):i + 5]) and min(L[max(a, i - 25):i]) < H[i] * .93 and C[n] < H[i]]
+            if c:
+                i = c[-1]
+                o["fx"] = "rebound"
+                o["ci"] = [[max(i - 2, a) - a, min(i + 2, n) - a, min(C[i], m[i]), H[i]]]
+                add("圈起來的地方：%s 反彈到最高 %s %s，季線約 %s %s，站不上去。這就是他說的賣點。" % (md(d[i]), fmt(H[i]), u, fmt(m[i]), u), i, "u")
         where(35 if key == "guard" and tf in "Dh" else 60, 6)
         if key == "bias":
             r = C[n] / M[60][n] - 1
             add("離季線%s，%s。" % (("%d%%" % round(abs(r) * 100)), "偏離大，容易往季線靠" if abs(r) > .15 else "偏離不算大"))
         volume_now()
     lo, hi = min(L[a:]), max(H[a:])                             # 他提到的價位，落在圖的範圍內才畫
-    seen = []
+    seen = [lv[0]] if key == "price" else []
     for x in re.findall(r"(\d[\d,]*(?:\.\d+)?) ?元", said):
         x = float(x.replace(",", ""))
         if lo * .93 <= x <= hi * 1.07 and all(abs(x / y - 1) > .04 for y in seen) and len(seen) < 2:
             seen.append(x)
-            o.setdefault("ln", []).append([x, "他提到 " + fmt(x), "#ffffff", 0])
+            o.setdefault("ln", []).append([x, "他提到 " + fmt(x), "#ffffff", 0]) if key != "price" else None
     if "MACD" in look and key not in ("macd", "div", "divh"):
         f = next((i for i in range(n, a, -1) if (e[i] > sg[i]) != (e[i - 1] > sg[i - 1])), None)
         add("MACD 柱狀體是%s的%s，DIF %s、MACD %s。" % ("紅" if e[n] > sg[n] else "綠", "，%s 開始" % md(d[f]) if f else "", fmt2(e[n]), fmt2(sg[n])), n, "m", -8)
@@ -369,7 +468,7 @@ def chart(key, bars, date, name, index=False, said="", tf="D", look=()):
     o["nm"] = {str(k): nm.get(k, "近 60 根平均成本") for k in ma} if tf != "D" else {}
     w = slice(a, n + 1)
     v5, v10 = sma(V, 5), sma(V, 10)
-    o.update(ver=VER, look=list(look), macd=[[round(x, 2), round(y, 2)] for x, y in zip(e, sg)][a:], kd=[[round(x, 1), round(y, 1)] for x, y in kk][a:],
+    o.update(ver=VER, look=["K"] if key == "price" else [k for k in look if k != "TRUST"], macd=[[round(x, 2), round(y, 2)] for x, y in zip(e, sg)][a:], kd=[[round(x, 1), round(y, 1)] for x, y in kk][a:],
              v5=[int(x or 0) or None for x in v5[w]], v10=[int(x or 0) or None for x in v10[w]], tf=tf, key=key, name=name, ix=int(index), b=[[b[0]] + [round(x, 2) for x in b[1:5]] + [int(b[5])] for b in bars[w]],
              ma={str(k): M[k][w] for k in ma}, vma=[round(x) if x else None for x in vm[w]], steps=st, mk=mk, end=d[n][:10])
     return o
@@ -418,7 +517,7 @@ def index_hours(data, get, days, log, budget=45):
     return db
 
 
-def update(videos, data, names, fetch, log, limit=40, get=None, hfetch=None):
+def update(videos, data, names, fetch, log, limit=40, get=None, hfetch=None, more=None):
     """fetch(code) 回傳日 K；data 是資料夾。已完成且資料到當天的不重做。"""
     cache = {}
 
@@ -472,6 +571,23 @@ def update(videos, data, names, fetch, log, limit=40, get=None, hfetch=None):
                 cache["fails"] = cache.get("fails", 0) + 1
                 log("教學線圖", code, "股價讀取失敗：", e)
         return cache[code]
+
+    def extra_for(t, l, code):
+        """(畫法, 額外資料)：大戶、投信、融資這些股價圖看不到的，另外抓官方資料"""
+        text = l["title"] + "。" + "。".join(l["points"])
+        kind = "hold" if t[0] == "inst" and re.search(r"大戶|\d+ ?張以上", text) else "margin" if t[0] == "margin" else \
+            "trust" if t[0] in ("dump", "inst") and re.search(r"投信|ETF", text) else "inst" if t[0] in ("dump", "inst") and re.search(r"法人|外資", text) else None
+        if not kind:
+            return t[3], None, ()
+        src = "inst" if kind == "trust" else kind
+        if (src, code) not in cache:
+            try:
+                cache[src, code] = more(src, code) if more else {}
+            except Exception as e:
+                cache[src, code] = {}
+                log("教學線圖", code, src, "資料讀取失敗：", repr(e)[:120])
+        return kind if kind in ("hold", "margin") else t[3], cache[src, code], ("TRUST",) if kind == "trust" else ()
+
     os.makedirs(os.path.join(data, "lk"), exist_ok=True)
     today, hidden, total, shown = dt.date.today(), [], 0, 0
     try:                                                      # 上次文字核對不符的：{影片|標題: [代號]}
@@ -494,7 +610,7 @@ def update(videos, data, names, fetch, log, limit=40, get=None, hfetch=None):
             try:
                 t, cands = chartcheck.candidates(l, v, timeframe)
                 x, why = old.get(l["title"]), []
-                if x and x.get("ver") == VER and x.get("chk") and (x["end"] >= v["date"] or not fresh) and any(x["code"] == c[0] for c in cands) and x["code"] not in no.get(v["id"] + "|" + l["title"], []):
+                if x and x.get("ver") == VER and x.get("rv", 0) == RV.get(t[0], 0) and x.get("chk") and (x["end"] >= v["date"] or not fresh) and any(x["code"] == c[0] for c in cands) and x["code"] not in no.get(v["id"] + "|" + l["title"], []):
                     new[l["title"]] = x                       # 已核對通過
                     continue
                 for code, src, said in cands:
@@ -504,16 +620,18 @@ def update(videos, data, names, fetch, log, limit=40, get=None, hfetch=None):
                     want, look = timeframe(l, said), looks(l, said)
                     title = "加權指數" if code == "TAIEX" else "%s %s" % (names.get(code, code).strip("*"), code)
                     q = (hours(v["date"]) if code == "TAIEX" else stock_hours(code) if hfetch else []) if want == "h" else bars(code, v["date"], {"W": 1000, "M": 2700}.get(want, 560))
-                    x = chart(t[3], q, v["date"], title, code == "TAIEX", said, want, look) if q else None
+                    kind, ex, flag = extra_for(t, l, code)
+                    lv = his_price(next((s for s in v["stocks"] if s["code"] == code), None), said) if t[3] == "price" else None
+                    x = chart(kind, q, v["date"], title, code == "TAIEX", said, want, tuple(look) + flag, lv, ex) if q else None
                     if not x:
-                        why.append("%s 畫不出這個型態或沒有資料" % code)
+                        why.append("%s %s" % (code, "他沒有說買進價位" if t[3] == "price" and not lv else "畫不出這個型態或沒有資料"))
                         continue
                     if x["end"] < v["date"] and not fresh:
                         why.append("%s 股價沒有到當天" % code)
                         continue
                     ok, r = chartcheck.verify(t, x, l, want)
                     if ok:
-                        x.update(want=want, code=code, src=src, said=said, chk=1, topic=t[0])
+                        x.update(want=want, code=code, src=src, said=said, chk=1, topic=t[0], **({"rv": RV[t[0]]} if t[0] in RV else {}))
                         new[l["title"]] = x
                         break
                     why.append("%s %s" % (code, r))

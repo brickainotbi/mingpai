@@ -15,12 +15,13 @@ import chartcheck
 # 歷史範例圖：可以配的觀念（卡片標題＋看到什麼＋怎麼做），圖解裡一定要出現的事實
 PICS = {
     "divergence_low": (r"低檔.{0,4}背離|二度.{0,3}背離|底背離", r"創新低.*黃線的低點反而比較高"),
+    "divergence_twice": (r"二度.{0,5}背離", r"第一次背離.*第二次背離"),
     "divergence_high": (r"續抱|高檔背離|頂背離|K ?線賣股", r"創新高.*黃線的高點變低"),
     "ma_resist": (r"破季線", r"跌破季線.*反彈.*站不上去"),
     "ma_support": (r"過季線.*(回測|量縮|拉回)|季線.{0,4}支撐|季線分水嶺", r"季線.*附近止跌"),
     "hold": (r"續抱", r"35 日線"),
     "guard": (r"防守線|35 ?日", r"跌破 35 日線.*站不回去"),
-    "bias": (r"乖離|離季線", r"高出 \d+%.*往季線靠近"),
+    "bias": (r"乖離|離季線|收斂", r"高出 \d+%.*往季線靠近"),
     "ma_deduct": (r"扣抵", r"扣抵值"),
     "ma_cross": (r"糾結|三線合一", r"均線糾結"),
     "gap": (r"缺口", r"缺口.*補完"),
@@ -29,7 +30,7 @@ PICS = {
     "volume_top": (r"高檔.{0,4}爆|頭部.{0,4}大量", r"漲了一大段後.*爆出"),
     "head_top": (r"頭部", r"頭部形成"),
     "volume_pull": (r"拉高", r"拉到.*量大不漲"),
-    "volume_low": (r"止跌|月均量|量能", r"月均量.*量縮"),
+    "volume_low": (r"止跌|月均量|量能|成交量", r"月均量.*量縮"),
     "two_wall": (r"兩道壓力|一個買點", r"第一道壓力.*第二道"),
     "double_bottom": (r"打底", r"第一隻腳.*底部完成"),
     "bad_news": (r"利空|位階|起漲", r"壞消息.*跌不下去"),
@@ -51,9 +52,9 @@ FOR = {"divh": "divergence_high", "nodiv": "divergence_high", "divl": "divergenc
        "hot": "hot", "wmacd": "double_bottom", "low": "bad_news", "support": "bad_news"}
 NOTE = {
     "沒轉弱就續抱": "這是「相反」的例子：出現高檔背離、該賣的樣子。沒出現這種情形就是還沒轉弱。",
-    "低檔二度背離": "這張是日 K 出現一次低檔背離，用來認識形狀。他要看的是 60 分 K 連續兩次。",
+    "低檔二度背離": "",
     "過季線後量縮回測": "這張只示範拉回守住季線，成交量有沒有縮要另外看。",
-    "低於大戶成本": "圖上是全市場的平均成本，不是官股成本，官股成本要以他說的為準。",
+    "低於大戶成本": "這張歷史圖用的是全市場平均成本。官股成本以他說的價位為準，看上面的線圖。",
 }
 
 
@@ -89,6 +90,7 @@ def run(videos, data, html, ask, log, limit=8):
     with open(os.path.join(data, "cases.json"), encoding="utf-8") as f:
         cases = json.load(f)
     tp, pics, nopic = cards(html), {}, []
+    side = {l["title"]: "何時賣" if t[4] == chartcheck.SELL else "找買點" for v in videos for l in v.get("lessons") or [] for t in [chartcheck.topic(l)] if t and t[4] != chartcheck.ANY}
     if len(tp) < 20:
         raise ValueError("固定卡片只讀到 %d 張，index.html 格式可能改了" % len(tp))
     for g, t, a, b, i, r in tp:
@@ -104,9 +106,16 @@ def run(videos, data, html, ask, log, limit=8):
         for l in v.get("lessons") or []:
             t = chartcheck.topic(l)
             i = FOR.get(t[0], "") if t else ""
+            if t and t[0] == "divl" and re.search(r"二度", l["title"]):
+                i = "divergence_twice"
+            if t and t[0] == "skip":
+                i = next((k for k, r in (("bank", r"金控"), ("div", r"配息"), ("volume_low", r"成交量")) if re.search(r, l["title"])), "")
+                if i == "div":
+                    pics[l["title"]] = [i, ""]
+                    continue
             if l["title"] in pics or not i:
                 continue
-            why = picture(i, l["title"], cases)
+            why = picture(i, l["title"] + "。" + "。".join(l["points"]), cases)
             if not why:
                 pics[l["title"]] = [i, NOTE["沒轉弱就續抱"] if t[0] == "nodiv" else ""]
     log("歷史範例圖核對：%d 張通過，%d 張不顯示" % (len(pics), len(nopic)))
@@ -128,12 +137,13 @@ def run(videos, data, html, ask, log, limit=8):
             x = lk.get(l["title"])
             c = next((c for c in tp if re.search(c[5].replace(r"\/", "/"), l["title"])), None)
             key = v["id"] + "|" + l["title"]
-            sig = "%s|%s|%s" % (x["code"] if x else "", x["end"] if x else "", c[1] if c else "")
+            sig = "%s|%s|%s" % (x["code"] if x else "", (x["end"] + (".%d" % x["rv"] if x.get("rv") else "")) if x else "", c[1] if c else "")
             if done.get(key, {}).get("sig") == sig or not (x or c):
                 continue
             if not ask or not asked or n >= limit:
                 continue
             q = ["你在核對股票教學網站的內容。只能依下面的文字判斷，不要用自己的看法。",
+                 "線圖標示的價位若是他說的，就算相符；下方資料格（投信、大戶、融資）也是線圖的一部分。",
                  "【他說的教學】" + l["title"] + "：" + "；".join(l["points"])]
             if x:
                 q.append("【線圖】" + x["name"] + ("（60 分 K）" if x["tf"] == "h" else "（週 K）" if x["tf"] == "W" else "（日 K）") + "；他對這檔的說明：" + (x.get("said") or "無") + "；圖上的事實：" + " ".join(x["steps"]))
@@ -162,7 +172,7 @@ def run(videos, data, html, ask, log, limit=8):
     log("文字核對：這次查 %d 則，累計 %d / %d 則，%d 則不符" % (n, len(done), len(alive), len(bad)))
     for k, d in bad.items():
         log("  不符：", k.split("|", 1)[1], "｜", "線圖" if not d["chart"] else "卡片", d["why"])
-    res.update(pics=pics, nopic=nopic, done=done, rej={k: r for k, r in rej.items() if k in alive},
+    res.update(pics=pics, side=side, nopic=nopic, done=done, rej={k: r for k, r in rej.items() if k in alive},
                nochart=[k for k, d in bad.items() if not d["chart"]], nocard=[k for k, d in bad.items() if not d["card"]])
     with open(path + ".tmp", "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, separators=(",", ":"))

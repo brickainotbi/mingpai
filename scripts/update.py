@@ -12,6 +12,7 @@ import datetime as dt
 import email.utils
 import gzip
 import http.client
+import http.cookiejar
 import json
 import os
 import re
@@ -680,6 +681,60 @@ def finmind_k(code, days=560):
     return [[r["date"], r["open"], r["max"], r["min"], r["close"], r["Trading_Volume"]] for r in j["data"] if r["close"]]
 
 
+# ---------- 股價圖看不到的資料（教學線圖用） ----------
+def finmind(name, code, days):
+    j = json.loads(get("https://api.finmindtrade.com/api/v4/data?dataset=%s&start_date=%s%s" % (
+        name, (dt.date.today() - dt.timedelta(days=days)).isoformat(), "&data_id=" + code if code else ""), tries=2))
+    return j["data"]
+
+
+def holders(code, weeks=17):
+    """集保每週公布的 400 張以上大戶持股比例，存在 data/hold.json，抓過的日期不再抓。"""
+    db = load("hold.json", {})
+    have = db.setdefault(code, {})
+    url = "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock"
+    web = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    web.addheaders = list(UA.items())
+    try:
+        page = web.open(url, timeout=40).read().decode("utf-8", "replace")
+        for d in re.findall(r'<option value="(\d{8})"', page)[:weeks]:
+            day = "%s-%s-%s" % (d[:4], d[4:6], d[6:])
+            if day in have:
+                continue
+            tok = {n: re.search(r'name="%s"[^>]*value="([^"]*)"' % n, page) for n in ("SYNCHRONIZER_TOKEN", "SYNCHRONIZER_URI", "firDate")}
+            body = {k: m.group(1) for k, m in tok.items() if m}
+            body.update(method="submit", scaDate=d, sqlMethod="StockNo", stockNo=code, stockName="")
+            time.sleep(1.5)
+            page = web.open(url, urllib.parse.urlencode(body).encode(), timeout=40).read().decode("utf-8", "replace")
+            rows = [[re.sub(r"<[^>]+>|\s", "", c) for c in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)] for r in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S)]
+            pct = [float(r[4]) for r in rows if len(r) >= 5 and r[0] in ("12", "13", "14", "15")]      # 第 12 級起為 400 張以上
+            if len(pct) == 4:
+                have[day] = round(sum(pct), 2)
+    except (OSError, ValueError, http.client.HTTPException) as e:
+        log("集保大戶資料", code, "讀取失敗，先用已有的", len(have), "週：", repr(e)[:120])
+    db[code] = dict(sorted(have.items())[-60:])
+    save("hold.json", db, compact=True)
+    return db[code]
+
+
+def more_data(kind, code):
+    """inst：{日期: [投信, 外資] 買賣超張數}；margin：{日期: [融資億元, 融券張數]}；hold：{日期: 大戶 %}"""
+    if kind == "hold":
+        return holders(code)
+    out = {}
+    if kind == "inst":
+        for r in finmind("TaiwanStockInstitutionalInvestorsBuySell", code, 200):
+            k = {"Investment_Trust": 0, "Foreign_Investor": 1}.get(r["name"])
+            if k is not None:
+                out.setdefault(r["date"], [0, 0])[k] += (r["buy"] - r["sell"]) / 1000
+        return out
+    for r in finmind("TaiwanStockTotalMarginPurchaseShortSale", "", 200):
+        k = {"MarginPurchaseMoney": 0, "ShortSale": 1}.get(r["name"])
+        if k is not None:
+            out.setdefault(r["date"], [0, 0])[k] = r["TodayBalance"] / (1e8 if k == 0 else 1)
+    return {d: v for d, v in out.items() if all(v)}
+
+
 # ---------- 封存 ----------
 def archive(videos, index):
     """主檔只留最近 RECENT 場，其餘依月份移到 data/archive，永久保存。"""
@@ -782,7 +837,8 @@ def main():
     try:                                   # 教學配當日線圖；失敗不影響其他資料，下次再補
         import lessonchart
         lessonchart.update(videos, DATA, load("names.json", {}), finmind_k, log, get=get,
-                           hfetch=(lambda c: stock_h60(c, prices["stocks"].get(c, {}).get("market", ""))) if PROXY else None)
+                           hfetch=(lambda c: stock_h60(c, prices["stocks"].get(c, {}).get("market", ""))) if PROXY else None,
+                           more=more_data)
         if PROXY and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":      # 手動執行時順便測試個股 60 分 K
             b = stock_h60("5289", "TWO")
             log("個股 60 分 K 測試：", len(b), "根，", b[0][0], "到", b[-1][0], b[-1][4])
