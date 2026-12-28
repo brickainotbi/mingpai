@@ -1,6 +1,6 @@
 {
  "status": {
-  "run": "2026-12-28T23:24+08:00",
+  "run": "2026-12-29T00:28+08:00",
   "ai": "正常"
  },
  "sectors": {
@@ -4634,6 +4634,12 @@
  "news": {
   "memory": [
    {
+    "title": "美國防部將長鑫移出中國軍工黑名單 記憶體股下挫、費半跌1％",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5ZOUNBSXlFcGlQZTFSWk1rUHAzbWJMRWwyVlFBQS1uVU1IWXlrdjVVWGQ1YnM0WjhXWGVZYlV5am9lQVY0Tmw1TnAyNXBEenZVeGVKRHk1NlcxWXRtdDNmeEI1VzRFUdIBa0FVX3lxTFBPejdrMHdibmUwUmhSeFA5dGFVcWZ4RFNQaDJndTRwQVFKTy1CeDN2MjI5N1F0RjZvMGMzR0dMaWhpc0NtemtoR0pERzg2RnZmbUczSkgzQWthd3lnQUp0ajJuQmhNV2Y0RUo0?oc=5",
+    "source": "自由時報",
+    "time": "2026-12-28 23:57"
+   },
+   {
     "title": "記憶體成本佔AI資料中心三分之一，DRAM高價逼出NAND替代路徑",
     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5YSE9fa0ZpRWUtZ1BPT0VGYzJtVmtaSk5xbVlOUVJCd2Jabm9kZTdaOHFjd0pMWlpLa2VZQXB2VGJpSGFDaTJFeW1uU2xfNktjU003MzRRNF9BSzF0WjB1VDJUb2lvQmZ5d0VtQ2JCZ0FyR1NUQ0x0R01R?oc=5",
     "source": "BigGo 財經",
@@ -4650,12 +4656,6 @@
     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBXTDNvS1pzZGFVSlBmdlBLTExfc0JQU0xUX3N1WTdwcm1BS3JjSWYyNmM4UFREbGJ2WFp5NnRUZkp4aVgxbVNudFdkRGtaQmVPeWwtdDRrcWpJd29pcERfYVpSNlRsNWRoWUZ2NU5PSHo3ci1SejhZ?oc=5",
     "source": "VOCO News",
     "time": "2026-12-28 13:46"
-   },
-   {
-    "title": "NAND 現貨跌 59%，南亞科（2408）獲利見頂了嗎？法巴為何看好希捷和威騰？",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5DNkd1dEdsVVVqMHlOQ05SendkR1lVSk9IdlhXaVczbG01S0Y5SWpJdHVudmJ1SzVvc1pXV3Jhd1lZeVZySzBmRHRVNm9GVHdzbnVCMUpLVmpXNTNIUWc1SWVmMWJ6UQ?oc=5",
-    "source": "口袋證券",
-    "time": "2026-12-28 12:10"
    }
   ],
   "machine": [
@@ -4720,16 +4720,16 @@
   ],
   "pcb": [
    {
+    "title": "ABF 載板供需缺口恐擴至 25%！法人點名台系 CCL 三雄產能搶先開出",
+    "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9pN0VDa3J3V2JtY1EwOG9sa0xsVTJ5b3V3VFNtbjBETl82ZFZYVi1kZ1lpaTNSbEJRRmVFSUFXNmlyQUthU3dvckUxYTI?oc=5",
+    "source": "聚財網",
+    "time": "2026-12-28 22:34"
+   },
+   {
     "title": "停損了",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBkem40dURiakNRVTR2TG9LVVZXZXdQY0tlMmhkZE9Ka0R0OEFCcURqYWxuZlFIazZhVW9MbzNUNVlQTi05RXhGeEVaa2JRenZiYWVpTjV5MmY?oc=5",
     "source": "CMoney",
     "time": "2026-12-28 17:01"
-   },
-   {
-    "title": "ABF 載板供需缺口恐擴至 25%！法人點名台系 CCL 三雄產能搶先開出",
-    "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9pN0VDa3J3V2JtY1EwOG9sa0xsVTJ5b3V3VFNtbjBETl82ZFZYVi1kZ1lpaTNSbEJRRmVFSUFXNmlyQUthU3dvckUxYTI?oc=5",
-    "source": "聚財網",
-    "time": "2026-12-28 16:34"
    },
    {
     "title": "6274 台燿- CCL還能抱嗎？10倍本益比真的能抄底？ - 股市爆料同學會",
@@ -4787,9 +4787,15 @@
   "facility": [
    {
     "title": "台股V轉誰最棒？22檔強者恆強 17檔急起直追",
-    "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxQTmNqNjlQWjE5eFA1YXBCTEFFOUpGSEU3N0hORmx0QTAyVWo5dG4zU3p4QmVvRmMySDN6T0l3NkU1VkVvNDNHa1JmZ1gxUjRRaWxWeW5aOFI5aEZuU3p3OXhacFhIbktrdnFaSW1Ta052bzVOS3dTRHU1RmpzUnVJQ200QXFUbXk3eTBySFVVcUpRSHpqNmlTaGx1OGV2enRqT2dwTkVsRURoeHNsSjExa3RLbXF5b3hNdG5FdW5hNURuMU1xaE42eGFudFphaklHWHhYbHZmQ0F5eFhHLXpjQWZ2Mm1OZ3VINWgwUWF0VFk1WXh2X01GTjAtdlpzQXV0bWNlTExJaG9GTE9tRS1tTDlWNE5lVmw1YUdBUA?oc=5",
-    "source": "Yahoo新聞",
+    "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxNZGJLZGtpNThYYkZYb21CZ3pSS0FEQmNqZzJpczAyZmlxcEswZEJHQzBvM2xELVZjQkRVVFk5YmVySTFLM25HRWNDLUI5Y2tIZEFrRGd1Z3ZmOV90cm5WR3pRMExDOW5mdXpiSmNHTzRXZXlSaGtDTGRHMmRTX0JNSzBkQl81eVBHZkJYZUFCNzI1Q0E1dS1lNFp0N2NiTWlCM3I3cExJYzd0MkZiMDI2YlNSNmRTa1p0ODdzZ3BkOXFIY2VzMEZ0YURGUkNNS2V6NjBPMS1PdE1wNkxLV2o1QmktSzR1SFhTQ05LR1liMFVXdkhqdE43OXdDN09zZURMX1VfYXJDdmJFMGV6Q3FlX19CdzRQQkx4SFNzanJ3?oc=5",
+    "source": "Yahoo股市",
     "time": "2026-12-28 21:35"
+   },
+   {
+    "title": "台股V轉誰最棒？22檔強者恆強",
+    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1JZFFsNEZQZC0yZHVibUhsS2plWG1scmlMakZoYmEyWmZ6M29JX0pnRmp0ZzBtVzJaVUZOd2xKXy1JQkh6emhadDBFVVc1WjlQMnd0eFdiMkRLTzBt?oc=5",
+    "source": "鏡週刊Mirror Media",
+    "time": "2026-12-28 21:30"
    },
    {
     "title": "半導體廠務股上攻，營收認列能否跟上這波買氣？-子敏左側交易",
@@ -4802,12 +4808,6 @@
     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQTMxRTFJMmlKZHN2UFRnWXEzanl1ZFVRWmJBN1RQdjBQbGc4amU0S3ZvY0NLYmdMUVlBM3JoRnlqQXlrRWZra25LOFpvbnp3VHpVSF9uRUN6aU5tTzRWV29pRW5BTWM5MHhQejF0ZTR6LXBXZzZUZHFkQ1NIYkFsbU84SVVQZFMxSGhtakd3?oc=5",
     "source": "CMoney投資網誌",
     "time": "2026-12-28 12:30"
-   },
-   {
-    "title": "亞翔、漢唐、聖暉…廠務商機再爆發！大咖看好它手握近4500億訂單明年估賺逾8個股本- 上市櫃",
-    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5zdDdpaU9qU0xOUlFZb2M1ajMtYlRReGRpY3BKMHpZRFN4QjRVM01rcXpSU05vb0lWZ2ZuRS1rMDcyaU91X256UGpteURZNjkzQnlWQnlQMFlFLXBtQ0tiQ1I0RDdRQjBNNlE?oc=5",
-    "source": "旺得富理財網",
-    "time": "2026-12-28 10:44"
    }
   ],
   "power": [
@@ -4838,6 +4838,12 @@
   ],
   "passive": [
    {
+    "title": "〈華新科法說〉明年電阻、MLCC擴產1成 資本支出衝百億元",
+    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1xTTZHQjVVb0FXTV9Ja3AtQ1AtMlBRY1V6ZXg5UENaeFh3anhhbVpHR00yWXd6ck9IZE42N2NvVk1qbldlaU9rODdNOVhIYlU?oc=5",
+    "source": "鉅亨網",
+    "time": "2026-12-28 19:47"
+   },
+   {
     "title": "華新科法說會聚焦MLCC漲價！AI排擠效應擴大 明年2要素成關鍵 | 產業動態 | 財經",
     "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1TVGM3YUdaUHRIQ3lSOVN5VzVGakZZY2YyOF9ISC1Fd0x5cVplUUh2TC11WDR2akJCb05fWXBaY0pnTUpNa2Z5Y1pCTng?oc=5",
     "source": "NOWnews今日新聞",
@@ -4854,12 +4860,6 @@
     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE81QzZ3eWVER3J3d1NmSE03dnd4b2tmSnNwZUVMMFM1bmFBNE1SSXdTUHJfQ1N3ZkppaWdDY2ExWHQ1OERMNTc4VURYWQ?oc=5",
     "source": "FTNN 新聞網",
     "time": "2026-12-28 10:55"
-   },
-   {
-    "title": "被動元件漲停變開板秀！禾伸堂領衝、國巨*續跌",
-    "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE56bHJPcFVuQmlGbmphTFpyWHE3VUNlQWNVRWgweERWUHdLM1FtV2p0SXVWODRuVE4yZ0c0QnYxNE9TZUt2anZuUEdlMFc?oc=5",
-    "source": "聚財網",
-    "time": "2026-12-27 01:09"
    }
   ],
   "server": [
