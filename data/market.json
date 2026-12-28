@@ -1,6 +1,6 @@
 {
  "status": {
-  "run": "2026-12-28T19:25+08:00",
+  "run": "2026-12-28T20:26+08:00",
   "ai": "正常"
  },
  "sectors": {
@@ -4640,7 +4640,7 @@
     "time": "2026-12-28 15:38"
    },
    {
-    "title": "法巴示警NAND明年首季反轉 最慘6季跌70% 看好希捷威騰",
+    "title": "法巴示警NAND明年首季反轉 最慘6季跌70% 看好希捷、威騰",
     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBXTDNvS1pzZGFVSlBmdlBLTExfc0JQU0xUX3N1WTdwcm1BS3JjSWYyNmM4UFREbGJ2WFp5NnRUZkp4aVgxbVNudFdkRGtaQmVPeWwtdDRrcWpJd29pcERfYVpSNlRsNWRoWUZ2NU5PSHo3ci1SejhZ?oc=5",
     "source": "VOCO News",
     "time": "2026-12-28 13:46"
@@ -4746,8 +4746,14 @@
   ],
   "optical": [
    {
-    "title": "惠特法說會／CPO設備＋測試代工放量明年營收力拚倍增、掌握度七成| 個股情報| 股市",
-    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5mX3BQQk1zbnh1Rk5vMGY5a0lLTnB6Qmc4eDFvdHBJNTFNemsxNk56UG1jSGFQOWdaazdaVEIwb3ViN1NlcklvVy1rZGtBUHlQ?oc=5",
+    "title": "惠特法說會／CPO設備＋測試代工放量 明年營收力拚倍增、掌握度七成",
+    "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5sY2NyOENuOWJKd0Q2WXFBZ1huc1VINXVUbFpLOE02RmZseUdjVV8tb3pZTHNVdDQxckRNNnZLOUg3TlhiaHdfeThwNk4?oc=5",
+    "source": "聚財網",
+    "time": "2026-12-28 18:52"
+   },
+   {
+    "title": "惠特法說會／CPO設備＋測試代工放量 明年營收力拚倍增、掌握度七成",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBBWnRhOUZEckdQdHQyb0hkWlVSdDdteWttWm9mUmJSVEc5TDVvTVRPYzF4bnBTNjkwcWhtSl9DVHhmeXhxcFRFQVd6LWU1OUhYeDlTWUtR0gFWQVVfeXFMUEFadGE5RkRyR1B0dDJvSGRaVVJ0N215a21ab2ZSYlJURzlMNW9NVE9jMXhucFM2OTBxaG1KX0NUeGZ5eHFwVEVBV3otZTU5SFh4OVNZS1E?oc=5",
     "source": "聯合新聞網",
     "time": "2026-12-28 18:32"
    },
@@ -4762,12 +4768,6 @@
     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE53M1U0Rkt6clhNMUhNNGxCUUZ1TUhXTGdQZ2lWWjBLajIyendfdXFxVjZtclVucjdzZFU2dGUyNUVXZ1ZJWF9oRGE5THJ4SUp3WjRFU1FLcEpnVlZuQXJiNl84OXE?oc=5",
     "source": "TradingView",
     "time": "2026-12-28 16:55"
-   },
-   {
-    "title": "矽光子資金大洗牌！光聖聯亞強攻、波若威掉隊",
-    "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBfb3RnczN1SjBTRjl1cjl2TlVoVHpJV09ReWZ0cnhVS1hmVURxTC1zdEdjemJWaDJpZ2ZuSVpKbnRQb3pRTlRJQm1vODU?oc=5",
-    "source": "聚財網",
-    "time": "2026-12-28 16:24"
    }
   ],
   "network": [
@@ -4867,7 +4867,7 @@
     "title": "緯創、欣興、華邦電…10檔熱門AI股獲利打8折還便宜？分析師試算4檔本益比不到10倍 - 上市櫃",
     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5xMFU4aDU0UklLMldScFRpQWFqVXBiNXJRRWlNRlZzU0hJWkI2a3diTER2dkQzM0E2ZEF4b0Q3TEVhaGw3bUpaWElsWFpwSFp1ZWNqT1hQVzd0XzlsX3czTklNcFlrc0k5Tmc?oc=5",
     "source": "旺得富理財網",
-    "time": "2026-12-28 18:07"
+    "time": "2026-12-28 18:14"
    },
    {
     "title": "Vera Rubin與客製化晶片 帶動台灣AI伺服器大廠2027年成長",
@@ -4896,12 +4896,6 @@
     "time": "2026-12-28 02:04"
    },
    {
-    "title": "華城明年EPS估19.35元 法人目標價620元",
-    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9td0FBbzI1M3pLckFoYW9PS0xQS3FRWXVTNjc0SDRmaXg2WHhOWERWQ1o5bnpTZHZvd0NmUHUyam9ETGFnU2gtX0t3UmZ2WDhabUpveW9VNHlDVVhq?oc=5",
-    "source": "鏡週刊Mirror Media",
-    "time": "2026-12-28 02:01"
-   },
-   {
     "title": "美國 AI 電力危機升級 台鏈華城、士電、亞力救援",
     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9yeTZwQXFJSGxUSGQ0cEtQNk1Bd0JPNi1nNEwwdEZKNVE2NXZOZmdoMU1pZl8yNk9tNTA5NDBGcWJsLUsyS0Riekg5bkZjU1lXUFJsOFQwMVllUdIBX0FVX3lxTE0tRTRiRGFfY2tTdXRibnFlTnpWSWY4dU9nNWVOS0xUR09oc0U1dy1XUkhtQ1M5Rm40UmVCdmRCazVaQmFzUlBhOFdNSmliYWVNeE5sSE9XSjJPcy1fVnBz?oc=5",
     "source": "經濟日報",
@@ -4912,6 +4906,12 @@
     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQkZITGRuRC1RUmhDazdSVDZBOGJfdkFjd3FrWWVFLUNKUnkzTGFxdWotRlVRY2RkSFNHd2VFamwyanBWbGFPVi1aZ3hjY2xKUEs0UEd0eXdEUGp4cVBvdjA0cUZpZmxvbGNuYkVubzJRbndRdTFKQ21ueEZaMHpNWVRrbXpkaGZiUGtqMHBLMTQ?oc=5",
     "source": "CMoney投資網誌",
     "time": "2026-12-27 06:41"
+   },
+   {
+    "title": "重電王者的它目標價下調 原因曝光",
+    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1hdmNIYXFqMUJZX3FBWFJYWjZwNUxOel9hLXdWQk9UNGdTSjUzdEszaGFBR3d2YWVUZVZSQV9JbjhRNVBxb2o4R1NmeEN3RVh3NS1MVGdFU0Z1RzI1?oc=5",
+    "source": "鏡週刊Mirror Media",
+    "time": "2026-12-26 14:00"
    }
   ]
  }
