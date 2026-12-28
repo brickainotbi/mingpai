@@ -1,6 +1,6 @@
 {
  "status": {
-  "run": "2026-12-28T13:38+08:00",
+  "run": "2026-12-28T14:34+08:00",
   "ai": "正常"
  },
  "sectors": {
@@ -4479,10 +4479,166 @@
     "資訊服務",
     -1.48
    ]
+  ],
+  "2026-12-28": [
+   [
+    "電子通路",
+    1.58
+   ],
+   [
+    "光電",
+    0.97
+   ],
+   [
+    "綠能環保",
+    0.57
+   ],
+   [
+    "電子零組件",
+    0.27
+   ],
+   [
+    "通信網路",
+    0.14
+   ],
+   [
+    "電腦及週邊設備",
+    -0.12
+   ],
+   [
+    "食品",
+    -0.13
+   ],
+   [
+    "汽車",
+    -0.13
+   ],
+   [
+    "電子工業",
+    -0.23
+   ],
+   [
+    "機電",
+    -0.25
+   ],
+   [
+    "半導體",
+    -0.34
+   ],
+   [
+    "造紙",
+    -0.35
+   ],
+   [
+    "水泥",
+    -0.37
+   ],
+   [
+    "貿易百貨",
+    -0.37
+   ],
+   [
+    "水泥窯製",
+    -0.43
+   ],
+   [
+    "航運",
+    -0.48
+   ],
+   [
+    "玻璃陶瓷",
+    -0.55
+   ],
+   [
+    "運動休閒",
+    -0.56
+   ],
+   [
+    "其他電子",
+    -0.61
+   ],
+   [
+    "觀光餐旅",
+    -0.63
+   ],
+   [
+    "鋼鐵",
+    -0.75
+   ],
+   [
+    "其他",
+    -0.79
+   ],
+   [
+    "建材營造",
+    -0.83
+   ],
+   [
+    "居家生活",
+    -0.95
+   ],
+   [
+    "紡織纖維",
+    -0.99
+   ],
+   [
+    "化學",
+    -1.13
+   ],
+   [
+    "電機機械",
+    -1.37
+   ],
+   [
+    "塑膠",
+    -1.38
+   ],
+   [
+    "金融保險",
+    -1.49
+   ],
+   [
+    "塑膠化工",
+    -1.57
+   ],
+   [
+    "化學生技醫療",
+    -1.59
+   ],
+   [
+    "電器電纜",
+    -1.68
+   ],
+   [
+    "生技醫療",
+    -1.74
+   ],
+   [
+    "橡膠",
+    -3.64
+   ],
+   [
+    "油電燃氣",
+    -3.66
+   ],
+   [
+    "資訊服務",
+    -4.94
+   ],
+   [
+    "數位雲端",
+    -5.12
+   ]
   ]
  },
  "news": {
   "memory": [
+   {
+    "title": "法巴示警NAND明年首季反轉 最慘6季跌70% 看好希捷威騰",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBXTDNvS1pzZGFVSlBmdlBLTExfc0JQU0xUX3N1WTdwcm1BS3JjSWYyNmM4UFREbGJ2WFp5NnRUZkp4aVgxbVNudFdkRGtaQmVPeWwtdDRrcWpJd29pcERfYVpSNlRsNWRoWUZ2NU5PSHo3ci1SejhZ?oc=5",
+    "source": "VOCO News",
+    "time": "2026-12-28 13:46"
+   },
    {
     "title": "NAND 現貨跌 59%，南亞科（2408）獲利見頂了嗎？法巴為何看好希捷和威騰？",
     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5DNkd1dEdsVVVqMHlOQ05SendkR1lVSk9IdlhXaVczbG01S0Y5SWpJdHVudmJ1SzVvc1pXV3Jhd1lZeVZySzBmRHRVNm9GVHdzbnVCMUpLVmpXNTNIUWc1SWVmMWJ6UQ?oc=5",
@@ -4500,12 +4656,6 @@
     "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5TYXJvZzFKS0h6Z1VBMlVuMXg4QkRJSjhCQkNnR0JWTEFoZVdyTUk3SWdxbExKQUdERG1XN0hHZGRVYTJoQ0I3VGlUT1lwQQ?oc=5",
     "source": "風傳媒",
     "time": "2026-12-28 11:29"
-   },
-   {
-    "title": "快閃記憶體價格崩近6成！股東笑不出來 股海老牛反喊「太好了」原因曝光",
-    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB6bTU4cFZoTUxXeTJRdldUdl9XWFRlV2ViZDlfZDVTUUlZVjkzdElYR3Rrb0ZmaGtaNFVWSHRHV3dUaUE4M3pMMHlwZw?oc=5",
-    "source": "FTNN 新聞網",
-    "time": "2026-12-28 11:25"
    }
   ],
   "machine": [
@@ -4662,10 +4812,10 @@
   ],
   "power": [
    {
-    "title": "全漢看2027年IPC需求升溫，4,800瓦伺服器電源拚量產",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZ0JiX2JLWHYyaTladzFobndhLWdWOHVhNnI5ZDZzbE9lZThGUkU2dVBNRkJ6RlgtZzk1cTRRdUhzYnNUbEZtaHZWSWY0MC10RUZrLTM2YkxJTXFhMFlnZG5KMElhU3ZscW5ISXNqQkgtTG0yOG9SQXpmbHVITFZlQy01cUZ3ZlgyUDVwNTdpNUZRQ2ViRXRDMnk3LUo?oc=5",
-    "source": "台視全球資訊網",
-    "time": "2026-12-28 13:19"
+    "title": "獲利暴增64％、營收狂飆54％！「這檔AI電源大廠」搶攻整櫃商機 台達電也拚800V放量",
+    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBJNXZTVGZ4bDlJRlo4V1RNRExoZEN6eUpONm5wR0JUckNBc1R2QnFNcmhRMHFQaEdVeTRCeWoxQkctRmQ0Q2N4eTBtRQ?oc=5",
+    "source": "FTNN 新聞網",
+    "time": "2026-12-28 14:05"
    },
    {
     "title": "【13:03 即時新聞】順達(3211)盤中走強，市場聚焦BBU與AI伺服器電池題材",
@@ -4700,10 +4850,10 @@
     "time": "2026-12-28 10:55"
    },
    {
-    "title": "外資最新評等出爐！健策、奇鋐受青睞、MLCC族群喜憂參半| 財經",
-    "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFB2Szk2QmVEcFdlcG0yMm9QQ3BGeXNUZUlpUTUzd0xIY0lmR0JLUmlCYWk4LXFISk9rSW50VGtLN2RwalNiclRUVQ?oc=5",
-    "source": "三立新聞",
-    "time": "2026-12-26 21:41"
+    "title": "被動元件漲停變開板秀！禾伸堂領衝、國巨*續跌",
+    "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE56bHJPcFVuQmlGbmphTFpyWHE3VUNlQWNVRWgweERWUHdLM1FtV2p0SXVWODRuVE4yZ0c0QnYxNE9TZUt2anZuUEdlMFc?oc=5",
+    "source": "聚財網",
+    "time": "2026-12-27 01:09"
    },
    {
     "title": "國巨（2327）財報圖解｜AI 占營收不到兩成，怎麼貢獻了約一半的季增額？",
@@ -4713,6 +4863,12 @@
    }
   ],
   "server": [
+   {
+    "title": "緯創、欣興、華邦電…10檔熱門AI股獲利打8折還便宜？分析師試算4檔本益比不到10倍",
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5xMFU4aDU0UklLMldScFRpQWFqVXBiNXJRRWlNRlZzU0hJWkI2a3diTER2dkQzM0E2ZEF4b0Q3TEVhaGw3bUpaWElsWFpwSFp1ZWNqT1hQVzd0XzlsX3czTklNcFlrc0k5Tmc?oc=5",
+    "source": "旺得富理財網",
+    "time": "2026-12-28 14:23"
+   },
    {
     "title": "Vera Rubin「只租不賣」！鴻海、廣達、緯創何去何從…法人超詳解曝光：1類ODM逆勢利多",
     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQMVo0REZhZjlpV3Q3UzUtdExLQUhvQkphVDl1VlFXaXdXV2M5RUFuMURaMVRlOURINnhrbDhFTWc5dmh6Y3RlSUZqT29pUGk1ZkZHZ1pzcVh3QlJTZ1lDbFU2cUsxbVpSTUNLNENDOXUzdGdVNGF3VmxWa0cwc2R0TkV2djJ0aTh3TnVOQkVoNlRQckNXQ1JKVWVCRm9ZLWZVRlZEbXdQeDg5OWxXQ09ma1hodXNkblljU2ZKWmNGcjV5a25KTjdnNlBNX1Y?oc=5",
@@ -4730,12 +4886,6 @@
     "url": "https://news.google.com/rss/articles/CBMiswRBVV95cUxOMDJ4clIwU0tiSUF1dWEwYWRnaHR1eGlmY2RKUGVocGplSjlyZDJaR1NlTm9rd0dEMy1Id3dGV0V0aUgwdl9rTUdzc18zb2hsOTJZRkVLa0QxalNtRElJdllsYU5CUVpSVHJIRWc0Ym5Hdnd0dGx0UEd3TGhrb3VtNTBZMjFqUS1KXzZWMWFicXFOanVPYVh2UHI1VW8tZmEyWXJRNk1WUndjOGpqRFlqbzhhTHdHeEE0b05RVlhPQ3RlNWN6Uk9sWWNTY0toWnZuQnp3N2ZoWXQwUURjWTE2NEFWUTlXb212QWJ3azBhQm95QWFodUN5aHZ3VmJRd2djRlhNYnd2RGh2TFNXNkZCMUtIMF9ScXFLcllMMUgxY3MwTWoyQ1lLMFFQdG1idU0tVXBBWVdPRU4yZnE1VWpnNnFRUmdfMjRNRDBBNlE5YU04Y2llLWtXNUdKSU45amhmMUducGpBNjAzUGJQVm9hMW1VLTc5anMtQS1WdGpzTW9tT3BjcHA5dWM3cE9IeVZkNDJoTmxldkRiMnJGWVZUTDdYa3JmUUN3b3dtVE55Nk5OTktvd3pDQWYzTUhsWXI1ZHlzUkxQVEVfYmlMa1hzNjRxcHJjSFpiaW5wb1c1RDNHV3hIa1U2WXhqMHRKOEo1Z3hHNTRTWTJoaFFzdUF5UDN1LW9XdE1qNHlEUlR0aVZEcE03ZlBJMFNSS1NMTURKQWh2UmhsSnhFbmRHZzl3bkRrOA?oc=5",
     "source": "永豐金證券",
     "time": "2026-12-28 07:47"
-   },
-   {
-    "title": "台股封關倒數2／AI伺服器之後誰接棒？法人點名網通股 產值3年暴增7倍",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBicnJKNl82NlBqMUNPTVNmOEUzNThzMWZJWjVsTG5tNzdQbzV1SjRlXzBKMGpFLXlvNDhaRHlzVjlkYldVTkVScm1GZDZOX2RqMGhjNDJxajZJYVNXcFNjd3NTWUJqUQ?oc=5",
-    "source": "鏡週刊Mirror Media",
-    "time": "2026-12-28 07:30"
    }
   ],
   "grid": [
