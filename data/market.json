@@ -1,6 +1,6 @@
 {
  "status": {
-  "run": "2026-12-30T13:30+08:00",
+  "run": "2026-12-30T14:26+08:00",
   "ai": "正常"
  },
  "sectors": {
@@ -4779,6 +4779,156 @@
     "電子通路",
     -1.08
    ]
+  ],
+  "2026-12-30": [
+   [
+    "資訊服務",
+    7.7
+   ],
+   [
+    "數位雲端",
+    5.35
+   ],
+   [
+    "油電燃氣",
+    4.31
+   ],
+   [
+    "航運",
+    2.67
+   ],
+   [
+    "塑膠",
+    1.55
+   ],
+   [
+    "半導體",
+    1.31
+   ],
+   [
+    "食品",
+    1.1
+   ],
+   [
+    "通信網路",
+    1.1
+   ],
+   [
+    "電器電纜",
+    0.89
+   ],
+   [
+    "鋼鐵",
+    0.81
+   ],
+   [
+    "電子工業",
+    0.79
+   ],
+   [
+    "機電",
+    0.76
+   ],
+   [
+    "金融保險",
+    0.72
+   ],
+   [
+    "造紙",
+    0.59
+   ],
+   [
+    "塑膠化工",
+    0.54
+   ],
+   [
+    "其他",
+    0.45
+   ],
+   [
+    "觀光餐旅",
+    0.39
+   ],
+   [
+    "貿易百貨",
+    0.23
+   ],
+   [
+    "紡織纖維",
+    0.22
+   ],
+   [
+    "光電",
+    0.15
+   ],
+   [
+    "橡膠",
+    -0.05
+   ],
+   [
+    "汽車",
+    -0.05
+   ],
+   [
+    "建材營造",
+    -0.06
+   ],
+   [
+    "化學",
+    -0.08
+   ],
+   [
+    "水泥",
+    -0.17
+   ],
+   [
+    "水泥窯製",
+    -0.19
+   ],
+   [
+    "玻璃陶瓷",
+    -0.23
+   ],
+   [
+    "電子零組件",
+    -0.47
+   ],
+   [
+    "綠能環保",
+    -0.57
+   ],
+   [
+    "化學生技醫療",
+    -0.82
+   ],
+   [
+    "其他電子",
+    -0.95
+   ],
+   [
+    "居家生活",
+    -1.01
+   ],
+   [
+    "電機機械",
+    -1.05
+   ],
+   [
+    "生技醫療",
+    -1.05
+   ],
+   [
+    "電腦及週邊設備",
+    -1.25
+   ],
+   [
+    "運動休閒",
+    -1.41
+   ],
+   [
+    "電子通路",
+    -2.18
+   ]
   ]
  },
  "news": {
@@ -4896,6 +5046,12 @@
   ],
   "optical": [
    {
+    "title": "輝達首款CPO矽光子產品正式出貨！ 台廠波若威漲停領軍衝AI傳輸商機",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE03UTdMM1FPSUZhMEJGdTdFT3dUeU9sWENTM1dTWEc3QnVHQV9icGxlTmc4QkhRVFd1dGFtYzNobWJFN2RaWlNJamRpWU85UHRwX0xlMjFadFEtUjFydnR4SVJvcWRDRlp3eEpUejY3YWU0VUJCaThr?oc=5",
+    "source": "VOCO News",
+    "time": "2026-12-30 14:07"
+   },
+   {
     "title": "〈焦點股〉輝達CPO產品量產大利多 波若威、上詮亮燈衝上漲停板",
     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9ucktma2tKZl96anhhVWFHMzdfM0hrSHNMaDMydDZQTTN1Q2l0eFRZMmtnZV9PdzI3YWV0bGpQSU9qcENIaFFOcmZSSQ?oc=5",
     "source": "鉅亨網",
@@ -4912,12 +5068,6 @@
     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQcFpKOU1tOUVZS09HNjFzcmY0NXNsRjk1bEc2aHhLZFFXaUphLWdDVUN1aWllYURrM1dtc1lZYnIzYkR0ZEJ4cmRzY2laWDhjemlnZW9sZlZtb3hnUnI0cVpaMVJuTHY1STcwWm85UzZNbU03WGVVNk9GYUZsRjRjNG1yV05rNU44WXZUTUJn?oc=5",
     "source": "CMoney投資網誌",
     "time": "2026-12-30 11:12"
-   },
-   {
-    "title": "【即時新聞】波若威(3163)搭CPO熱潮飆漲停，這「4檔光通訊概念股」買氣爆棚！",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPclR5N25sU1NjVmZCekt1SEgwdG9jdGR0TXBGNHd5Y25KQmt5dWl6V3FReUdMTGx0eHlZMXNFU1R1c1JzbWtJaEVDVjlSdExYd3ZQTXNGdGZyU25STXh1NE9aOEM2UmFmQzZPdkhrdElFUDVVZmNWa3BhR0ZMZlYtclYzaUJTRUlBaFZUclZUaks?oc=5",
-    "source": "CMoney投資網誌",
-    "time": "2026-12-30 11:10"
    }
   ],
   "network": [
@@ -4936,6 +5086,12 @@
   ],
   "facility": [
    {
+    "title": "2026.12.30 廠務產業｜中信投顧｜台積電2027年資本支出上看820億美元，無塵室為何仍是擴產瓶頸？",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9Od2FEVkU3LXVGQXZXaDFSYS0xbW51UjQ2MjhXY0Z2X3JvV2dVaXJYSXBWeW1FYWdiWUpKdlcyREltX2VVMXZsNF9RMGlkT3RRYjB1dVpsSnNEUVdrVmfSAWNBVV95cUxQdFJ6bm5abW5aX3NDUlh3YmhwQnA4aDl2d1FHMUdyNGtLMG5tdHUzLTJPUG9raVBVVDhTVExzTy0yYk81dWY2MjlKbkdtNjJCMXpaTm9PSVR1el9tLU5HUkluNkU?oc=5",
+    "source": "vocus.cc",
+    "time": "2026-12-30 11:43"
+   },
+   {
     "title": "美國晶片管制法案助攻 3檔廠務工程股接單旺 訂單看到2028年",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBrcGNVdVlFcXRzSmItRjFid29QMExDZjhvbk8ybV9wZEZpLUxTVHQ1bWFveXJQelpYY3V5bFFiQ2V1a2ZWXzFhNVJfa3VFUDZOYllQZjZR?oc=5",
     "source": "LINE TODAY",
@@ -4952,12 +5108,6 @@
     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQTMxRTFJMmlKZHN2UFRnWXEzanl1ZFVRWmJBN1RQdjBQbGc4amU0S3ZvY0NLYmdMUVlBM3JoRnlqQXlrRWZra25LOFpvbnp3VHpVSF9uRUN6aU5tTzRWV29pRW5BTWM5MHhQejF0ZTR6LXBXZzZUZHFkQ1NIYkFsbU84SVVQZFMxSGhtakd3?oc=5",
     "source": "CMoney投資網誌",
     "time": "2026-12-28 12:30"
-   },
-   {
-    "title": "亞翔、漢唐、聖暉…廠務商機再爆發！大咖看好它手握近4500億訂單明年估賺逾8個股本- 上市櫃",
-    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5zdDdpaU9qU0xOUlFZb2M1ajMtYlRReGRpY3BKMHpZRFN4QjRVM01rcXpSU05vb0lWZ2ZuRS1rMDcyaU91X256UGpteURZNjkzQnlWQnlQMFlFLXBtQ0tiQ1I0RDdRQjBNNlE?oc=5",
-    "source": "旺得富理財網",
-    "time": "2026-12-28 10:44"
    }
   ],
   "power": [
