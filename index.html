@@ -724,5 +724,16 @@ R.addEventListener('close',()=>{if(history.state?.say)history.back()});
 })();
 }
 </script>
+<script>
+/* 流量統計（GoatCounter）：只在公開版計數，只記看了哪個分頁、點開哪檔個股，不用 cookie、不記是誰 */
+(()=>{const GC='mingpai-cat';if(!GC||!location.hostname.endsWith('github.io'))return;
+const q=[],c=p=>{const g=window.goatcounter;if(g&&g.count)g.count({path:p});else q.push(p)};
+const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';s.dataset.goatcounterSettings='{"no_onload":true}';s.onload=()=>q.splice(0).forEach(c);document.head.append(s);
+const V=['timeline','stocks','lessons','industry'];let last='';
+const tab=()=>{const h=location.hash.slice(1),v=V.includes(h)?h:/^stock-/.test(h)?'':'timeline';if(v&&v!==last){last=v;c('/tab/'+v)}};
+c('/');tab();addEventListener('hashchange',tab);
+const d=document.getElementById('say');if(d)new MutationObserver(()=>{if(!d.open)return;const m=(d.querySelector('h3 .sub')||{}).textContent;if(m&&/^\w{4,6}$/.test(m.trim()))c('/stock/'+m.trim())}).observe(d,{attributes:true,attributeFilter:['open']});
+})();
+</script>
 </body>
 </html>
