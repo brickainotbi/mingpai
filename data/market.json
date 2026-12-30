@@ -1,6 +1,6 @@
 {
  "status": {
-  "run": "2026-12-30T14:26+08:00",
+  "run": "2026-12-30T15:47+08:00",
   "ai": "正常"
  },
  "sectors": {
@@ -5020,16 +5020,16 @@
   ],
   "pcb": [
    {
+    "title": "台股尾盤急拉301點收復3萬9！台積電漲35元收2175元",
+    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQaWE3ZnhlUlRDQ0Z1WXJ0RnliVFIyMXlYdXdRNzhkbXN3Y1pYeXQtampXNkt6X2JkZ190XzFVSEpWXzRjY01pd05yWVN2OWEwTmp5Q1JqcUI5MzBQZWhBZGhQYllqLUZjQTVTc1dhcGU3bW1Lc3JyUDhJVDRQVDYtakhn?oc=5",
+    "source": "壹蘋新聞網",
+    "time": "2026-12-30 13:33"
+   },
+   {
     "title": "PCB族群疲軟！金居下挫逾4% 台燿、富喬等逾10檔綠油油",
     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9TUEFRQ213d3JJeWFuZnppdXBxQTFadW5ZSWs2dERJQWRYRThvazRWOU5kSmltYlNFWE83UDBZNmRKdUNDcTNwWWVSQTdyLTg?oc=5",
     "source": "TVBS新聞",
     "time": "2026-12-30 11:11"
-   },
-   {
-    "title": "台股下跌逾300點 台積電下跌10元報2130",
-    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQaWE3ZnhlUlRDQ0Z1WXJ0RnliVFIyMXlYdXdRNzhkbXN3Y1pYeXQtampXNkt6X2JkZ190XzFVSEpWXzRjY01pd05yWVN2OWEwTmp5Q1JqcUI5MzBQZWhBZGhQYllqLUZjQTVTc1dhcGU3bW1Lc3JyUDhJVDRQVDYtakhn?oc=5",
-    "source": "壹蘋新聞網",
-    "time": "2026-12-30 09:02"
    },
    {
     "title": "PCB漲停潮下一棒是誰？欣興、南電、景碩全攻頂 「這3檔」封關補漲股優於大盤",
@@ -5046,6 +5046,12 @@
   ],
   "optical": [
    {
+    "title": "今日漲停股｜資安PQC與CPO齊亮燈，同亨、資通、台林領軍亮燈1230｜豐雲學堂2026 年 12 月",
+    "url": "https://news.google.com/rss/articles/CBMikgNBVV95cUxPTm5WeVNodGJIekMtZnVYU1BzOEdBYmsyRGtLcmpZSkExY2p2d3Z1U1BORl9UQzFRRGVBNWtJVjZCOVZjTXQzSl9FLU1zeW5mSDViM1RySGtVbDhaVGt2ekRwcy1oRGN4b0NjTjhlVzNBakYyTThaSmk4bWdwZFJTR2VOOUNVY3U0TFVoVXlCRzk1SENjOWNfTUpad1B3cDJjbUo5ZmhtTHBvVG5ybDlSR3pqeU9Ia2JWbDR3ekxmTWVjVWxVT2NFdDhwWXphcHpzTXJkZnlxNmhweGFtd3VFYjIxTTVsTHM4MHdBMzJBUTY0LUthZG91TFRqSjdfejRsSEFyMlloc0p6dUhjYUVsR0szVERJeklRS01BcTg5OVNVckc4dUVxUW1uZFI5QTFhOVRPdGpnc2xMYXdWaHdWT0tXWVFZRzRRalRvR0xSdURYMGZxdi1TeWRIeWtPXzRHWHdtQ3czMFA3TmFycVdfSjZDQXNKbDRsbllBNTUxRV9wSWZZNUZNaEEwYm1ib2t1cEE?oc=5",
+    "source": "永豐金證券",
+    "time": "2026-12-30 15:00"
+   },
+   {
     "title": "輝達首款CPO矽光子產品正式出貨！ 台廠波若威漲停領軍衝AI傳輸商機",
     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE03UTdMM1FPSUZhMEJGdTdFT3dUeU9sWENTM1dTWEc3QnVHQV9icGxlTmc4QkhRVFd1dGFtYzNobWJFN2RaWlNJamRpWU85UHRwX0xlMjFadFEtUjFydnR4SVJvcWRDRlp3eEpUejY3YWU0VUJCaThr?oc=5",
     "source": "VOCO News",
@@ -5058,16 +5064,10 @@
     "time": "2026-12-30 13:14"
    },
    {
-    "title": "【11:25 即時新聞】華星光(4979)股價走強，矽光子與光通訊題材續成盤中焦點",
-    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZS1rVU11Tk9JRDVvSDhsR2xqaGJENFNEOWZkbWx4d2huMjNDa2NlWkVha0VhVV9VbjVaajVBUDlndVRiV2VtR0NfQlNsVFdvUjhha2MwV1JoYXRQNHUtUm55MmplY1VNRHIyUFQxZkdPTFJWNWxCQ2tlbmJNSEt5LTVJRlZvaHQ5dXpDR1ln?oc=5",
-    "source": "CMoney投資網誌",
-    "time": "2026-12-30 11:25"
-   },
-   {
-    "title": "【11:12 即時新聞】上詮(3363)亮燈漲停，市場聚焦矽光子與高速光通訊題材",
-    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQcFpKOU1tOUVZS09HNjFzcmY0NXNsRjk1bEc2aHhLZFFXaUphLWdDVUN1aWllYURrM1dtc1lZYnIzYkR0ZEJ4cmRzY2laWDhjemlnZW9sZlZtb3hnUnI0cVpaMVJuTHY1STcwWm85UzZNbU03WGVVNk9GYUZsRjRjNG1yV05rNU44WXZUTUJn?oc=5",
-    "source": "CMoney投資網誌",
-    "time": "2026-12-30 11:12"
+    "title": "矽光子國家隊 20 家名單：上詮、波若威、穩懋的認證、訂單與量產進度",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5zN0J3QVRlWjBFbHFNT2dMY1VuSGh0c1AwZWpndEhpUE1KVUxVRGUzanFXTDZmSnNWOHZIUEJKUXI4N0VEMGMyLTJ1bGhMQ0EyT3pONFozNE1qLUdtSExaZUhvSVRVZw?oc=5",
+    "source": "口袋證券",
+    "time": "2026-12-30 13:09"
    }
   ],
   "network": [
@@ -5164,6 +5164,12 @@
   ],
   "server": [
    {
+    "title": "鴻海11月營收狂飆49％、前11月突破10兆！緯創砸逾百億擴產又獲ETF青睞 外資卻示警1風險",
+    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5WMy0xT01BdWhuYUhOaUhCNmlfbkhIaW93QVYycU1RN3RjQTkzdTM5UWlrQ0hrTFNWc0VxMzBmTV9oM21ybnY1SVhkbw?oc=5",
+    "source": "FTNN 新聞網",
+    "time": "2026-12-30 15:37"
+   },
+   {
     "title": "哪些台股最受ETF青睞？台積電、聯發科領跑 主動也愛奇鋐",
     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE43Wkh4TlhjNWZBbFl0MkJwZkZGNDRPU2VyWXZwbzBuSjI1eEticmg5LUZLNDVrN1VLTmxtR05yc082SWZlTjNabjdZeTVnSGlhUXpTV0puTWNaX0k?oc=5",
     "source": "Newtalk新聞",
@@ -5180,15 +5186,15 @@
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1JM2RtRGRWZFdjLUFxNkRPWnVyejlxVmFBVXlPbDNsN09CQTdYd0FUNXdkS3FOODdLN2pWV2JoZzlHWHpXeWRaRUpfY2E5Wm1oY3RnbGo1SGg?oc=5",
     "source": "CMoney",
     "time": "2026-12-30 08:14"
-   },
-   {
-    "title": "【首席分析師追蹤報告】晟銘電(3013)：機殼升級AI整櫃與L11整合，泰國廠進度與液冷占比是後續驗證焦點",
-    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1RbGJfUExrODJSak1zX2laUTFJZWxYa2o4UHJhLVlNRzRDUDBoMEZUZU5SMzBLLW9lMVFHclpfYkZteTc0dW9sNjlWUHd3NUxTQVk3VGQyM1V4UjMxeXfSAWNBVV95cUxNYXNFbHNIcng4ODJ2RFV0OE1ONkRUQ3dBcDY1MmxieUVhVmpEZTZjdkpLMlNCbl9ZWWZiUTNGdXJmSkpSbC1EUlczSVRHWkp5TkUzM3AzazVqT2FyTmRJQTVRX0k?oc=5",
-    "source": "vocus.cc",
-    "time": "2026-12-30 06:54"
    }
   ],
   "grid": [
+   {
+    "title": "美國商務部長點名電力投資商機！2027年台股電力五雄出列 中興電合理價上看這裡",
+    "url": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxPSHl4VF8zdGtoVzdmRjJkak8tbklZeGhuZHBrd0N5dWVTb3B3TjVoSUdKSlVJeU8zckxVNFNneGx2NVlIRGlwVnhuZmdfdTNydmNkcnFyS2I1V3B2SkIzWGpVMTZhRzhzT2FYZ0EzZTdlN3NrSGF3QkM1bTUtSG9mbU1RaFNCcEtpcXRzMk11U3RPZENGd0RHSmVFUWpFSGswcFhZTXhOd1lyUGcyOU5DYWdwbmJPVWt2bUVOR1Q0aE9SQkd0Z0k4SW4wM3ZFWC1FQmhTVHFaVU5NaG1uUnlTNFpGMl8xX2tmS0lVQXpveUxDa1Z0dU05Rm5PT0JLaXZOaDVoV3Y2X0RrUVRnb3o2NXFBUUY3QWFyS2JBUDBzTnBHcHRmSF80S3phbTRybXkyNkQyRlNOOHFVVkJYRl82Vk5VUmhvSmRmVDNweVRUbXpHLVVmcnR6XzRXYjFYWFBSUHpuajE2YWdULVVDSlRz?oc=5",
+    "source": "LIFE 生活網",
+    "time": "2026-12-30 14:56"
+   },
    {
     "title": "【即時新聞】華城(1519)衝漲停後湧現賣壓，這「4檔概念股」盤中同步遭調節！",
     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNTVp0dWVpZ2tLY2NjWWotZWN0dHVzUWd2Yzg1ZEdVMkF3VTR4TTJrUnFjR1BCUk12MVhoLVhmRURDREpwbG9QMlJRa3o4eHBFVHVBQVE1YW9wQ0VKVEVJRGR3MlN6bm14MDNhNzBlRWlsSHVUeEs1RVJmd2RJQW9vZ0hfSzFScmVlODBhTjBOMnI?oc=5",
@@ -5206,12 +5212,6 @@
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE45T1VIbVlZaWFxMVp0djdlcFEyUGVFTVRTMmxaZHYxNnpnczlZanl6VmlwRkI5cFR2QUd5Njh3dHhDYkpBR3F0WnR5TFFoeWJ4RHVOTFdfakE?oc=5",
     "source": "CMoney",
     "time": "2026-12-29 23:51"
-   },
-   {
-    "title": "美中科技戰從晶片燒到電網 變壓器、逆變器等台廠轉單商機浮現 | 產業熱點 | 產業",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBEZkZIbldodE5ZT3hWSlZSNm1OMHdpaEpMN2ZINXZVd3UzRG85YUFDV0hMVkRpam9NdmlNd3g2anlDZ2QwWjhmXzNCTkpvdGQ0cHRzTmhnTXFmdw?oc=5",
-    "source": "經濟日報",
-    "time": "2026-12-29 23:23"
    }
   ]
  }
