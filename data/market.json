@@ -1,6 +1,6 @@
 {
  "status": {
-  "run": "2026-12-31T23:26+08:00",
+  "run": "2027-01-01T00:25+08:00",
   "ai": "正常"
  },
  "sectors": {
@@ -5176,6 +5176,12 @@
   ],
   "pcb": [
    {
+    "title": "【PRIME本週焦點1130-1204】台股重返4萬能站穩嗎？三場科技活動登場｜豐雲學堂2026 年 12 月",
+    "url": "https://news.google.com/rss/articles/CBMilgNBVV95cUxOVVBVbHMwMmpINnhLUVY5ZjRCMWNKRGtBaFZiRHV2YU9YZHZZWU9OMGtRWkdZak5mS3JqUkdsMXlTa2R2dUJ0bUNQUjkzSi1OdTZnZjBETHpmWnBLMlA0Z3E1eGl3SUlYVm1CcFFmdVhwM3lURWxhSVo2cnhodXBqd29ZMm15Y3otcEI4WmVOMUNpME93MlVablNVLXl1OVltemx2SmVtVXB3aGNOaDBENnFzTjgzWFhFR3dYdE52cDFuSXNERDV4MncxOHBnVXdUVEFjZFFUcFlPX2JnOFRISWRUVlFVVXVVXzlMSThNbXRqd1JTMnhSeDBEVEVCdUNETmIzYWo3YkRUbnhlZXdGeTg4TFBTWkYzZjlScjJGTTlBYlhzS1FRM0ltS0ZFejVmZ0J2RFJrSThIRWE0RjA5dEhudW5CQllnV2RBRUwzMUVzbFUwRG9zNWxzMkZhY3g3NXRzU3kyZElySDJzYWhhdWtXY3JraGNCalRGVnFKVDJuSjJBa1hRMmc4R3h1ZHNqTGpSNzVR?oc=5",
+    "source": "永豐金證券",
+    "time": "2027-01-01 00:14"
+   },
+   {
     "title": "〈2026封關〉南亞受惠AI電子材料需求強勁 年漲2倍為傳產表現最佳",
     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1vTXlrYVBxcjBMY0RoVm56YV9rRGtHODlCUDZGOUlqaGRsTXhvX05HNldEYzI0TEhKM3hKdG9HWDhmTUtOTTRPcXJpRnV3RFd3VUpnbjBndGphbUU1MGNwNU52dmg?oc=5",
     "source": "TradingView",
@@ -5192,12 +5198,6 @@
     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPUEpQWjdCb2J4WDdtbC1VN05ZMU9NLVYxeTRfRFZLNER5RU5vWURmS3lVM0t4cmMxQ1o0NHlmb09ndU5iVUFtbG5aT3p4SnEzaXdvU05vcDlxQkNBVFVLR0tFNzk5NVhNel9kVTNlU0xBZjlYMkdoZUlBTm5pNDV2TkdMRDltcDdkV0NQbUR1TmtkUQ?oc=5",
     "source": "MoneyDJ理財網",
     "time": "2026-12-31 12:11"
-   },
-   {
-    "title": "亞洲PCB競爭版圖｜日本成長墊底，卻握97% ABF材料 台韓載板決戰哪一年？",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1mdmtmVDNfaHVXQmhaNlNyM3R4UlZNRWpFX2doVFNQLXJKRlhSd0lLUktIR1lkYXpQQ3VTYlY4WE5aVHJua0lIN1RYWFBRNUZqM0pXcS1R?oc=5",
-    "source": "優分析 UAnalyze",
-    "time": "2026-12-31 06:00"
    }
   ],
   "optical": [
@@ -5220,10 +5220,10 @@
     "time": "2026-12-31 09:46"
    },
    {
-    "title": "輝達點火、國家隊助攻！矽光子掀漲停潮，連螺絲廠都來搶商機",
-    "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5HVlhHbG54ZUh6VVJ6MXdPbm5kS2d6b0FLX0JwUW9PR3NYRFBRU3htMmNYdjZFa1lQUzY5ODQ3NzlzR0xkbno0cUx4dVU?oc=5",
-    "source": "聚財網",
-    "time": "2026-12-30 18:50"
+    "title": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PQkVRa0EzQ0htYVdHd2p4Qkw5RjBUMkliOE1jMkxrMmd6ZXBTS0JFdTdZYXFYWTNmazQ2U1NQTVBHV0ozWUZ5ZFJIUENDZGNkQjdsd0ZfVUVIUdIBX0FVX3lxTE9NVXRJdW5EckZYNWpnNnNDdlFXbG9XZzlEektQZTFQOVlhRDN5QVo3bzFiZDR4bUpFRFNCdlBGY3lKSHd5VkNJdUtFUE1UUXNHWHpUWlhGbkdya3gwZG9v?oc=5",
+    "source": "經濟日報",
+    "time": "2026-12-31 07:00"
    }
   ],
   "network": [
@@ -5295,6 +5295,12 @@
   "passive": [
    {
     "title": "〈2026封關〉AI需求帶旺被動元件族群 禾伸堂漲逾2倍 國巨、華新科同步走揚",
+    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9talFjV3VtcDRrb1lRYTFNSThCYVRXbmxhOGRlOXBvOS1LZ2tjVGRub1R1TER6WmVWX1d5eTBlSGVrUkFQRkhTclRwdHBRTTItRndJ?oc=5",
+    "source": "鉅亨網",
+    "time": "2026-12-31 18:14"
+   },
+   {
+    "title": "〈2026封關〉AI需求帶旺被動元件族群 禾伸堂漲逾2倍 國巨、華新科同步走揚",
     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1ZNThaRC0wa002S0lqcnEwLVZjRWVFNEVKY041b1Z2NWR4S0c1YjJmS3JEU3hmOUMyQl9ZM2RiazlXZzNXNk9pVXRwVnZlUjA?oc=5",
     "source": "鉅亨網",
     "time": "2026-12-31 17:55"
@@ -5310,15 +5316,15 @@
     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQaEV6U0JXNWJreEs1R0lTMlhNYWRFaFZnSm96bWhhY3ZMdnhMQnNrYVp0aFNFNXI5Qm95XzY5NGFOSUZxWlZGampCMVQtdGlWVDJOUmZ5TkQ5TWNGZ19RSU5qdjRGOFJYVlpwMHdRQXdENGJvd0pVem54WEJLVnl6OGdUUXRqZDBHYm43UEg5aGk?oc=5",
     "source": "CMoney投資網誌",
     "time": "2026-12-31 06:45"
-   },
-   {
-    "title": "集邦預測下季消費性應用冷 MLCC 警訊浮現",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9OM3FLTHBYVlJaNkFhQURVVzk5ckJnQlNVcnVDV3pQcFlMYWZQRnFWMVdIMUs5Qnhsenh6QnI1T0FBR0xUXzR5eUM0UzA1RE9Zd2s4VkpTaGRDZ9IBX0FVX3lxTE9mRlJOSTE3d3U1V2MzTGlWRnFCaFhBNG9JRHM2ZWs0LTRFbW5Nd1JwaUZtOFMzaTA5WkYteXZQRXR1NXN0Y2V1ck1wSi1YN09nZmtFemZmOHNxRGFoVXNN?oc=5",
-    "source": "經濟日報",
-    "time": "2026-12-30 23:58"
    }
   ],
   "server": [
+   {
+    "title": "和碩2026年股漲34％ 冠同業",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBkc0c0S1UzUkE1d0hGTXR2SEpVYkJRU3R2YmYtbWttaThmZGlvbkgxQjItSE1mbEhMa2NTNEQ5ZzZMVnYwNXhvNHdoU0dscUUzWGFSNU1qLXQtUdIBX0FVX3lxTE9EN2V0Z19QNk5SbVpseFpxYWhkZ3V3Y0dQT19iT2ZZaWZMOUZ2VWlsRGpzVXAwTnJWc0NYT2lKaUNOSlJNVExoVXRjQTh4SVE0Zjh5N01NT3ZPZV9hOGRz?oc=5",
+    "source": "經濟日報",
+    "time": "2026-12-31 23:31"
+   },
    {
     "title": "鴻海、緯創AI伺服器布局續旺！一檔營收創高、一檔獲00713納入",
     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE85SGpuNGg2U0F2bkhfTkpXWU5FN1VvVmxTM0tQUEpQSGc5X3E4cDVFTmY2bTl6QlV2aFFyZzZTTUY3akVTU1otNXNpQmlNMC1XZV9neTVIUU9POEJBc2NNLXE1M3dUbl9fSW82OWV3X1AwVmJVdmQ0bWJYbw?oc=5",
@@ -5326,22 +5332,16 @@
     "time": "2026-12-31 16:54"
    },
    {
+    "title": "〈2026封關〉電子五哥「兩漲兩跌一收平」 和碩表現亮麗全年大漲逾3成",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE16NUw1NG5RVy1mMEdzQlFSR1dfVUFpcHh3SjNscjNXcENBM3ZmSUtGNktXMGc4WFNmVDk3QnpCYlplV2NsZFphUXMyU29iaURubEg4YVRYbjZTMzZZeFU3WVdZRUE?oc=5",
+    "source": "TradingView",
+    "time": "2026-12-31 16:46"
+   },
+   {
     "title": "哪些台股最受ETF青睞？台積電、聯發科領跑 主動也愛奇鋐 | Newtalk",
     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBlM0RiNGZiWV9mY0VlS1JoSlVMenBldkIzaV9XaDNFbVJjMVpoNVpuMjhCYnFCRGttMjI4LUMzOHdXcC1hWHdCQmlndVl4WlpEMkhOOW54TDdjSVlSMEJRTjhjendOSW9YbjdjTUVoMA?oc=5",
     "source": "LINE TODAY",
     "time": "2026-12-31 16:31"
-   },
-   {
-    "title": "〈2026封關〉電子五哥「兩漲兩跌一收平」 和碩表現亮麗全年大漲逾3成",
-    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1wMnNrRkJKVDlRS1JnUU94X0p5UnA0dUliQnU3OWxjVjNlckZiQm1zejBJZHNpOFlETk83ZHp2elhrR1k4ODJLLXk5RnFBbk0?oc=5",
-    "source": "鉅亨網",
-    "time": "2026-12-31 15:01"
-   },
-   {
-    "title": "〈2026封關〉電子五哥「兩漲兩跌一收平」 和碩表現亮麗全年大漲逾3成",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5rSDlaOU1NMTdhOUxsSWpwRHRsUmM4NkYza2RJTHBpbFJwNUNzYUVvRDdCal90UGhjN09nUzFfMWFzeUVIdDlsVVBNOWxtTzAzSHhfdkdvV1lhVUF5ZnZYTFdpM2RmZw?oc=5",
-    "source": "TradingView",
-    "time": "2026-12-31 15:01"
    }
   ],
   "grid": [
