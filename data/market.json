@@ -1,7 +1,8 @@
 {
  "status": {
-  "run": "2026-12-31T14:31+08:00",
-  "ai": "正常"
+  "run": "2026-12-31T15:50+08:00",
+  "ai": "正常",
+  "video": "影片清單讀取失敗"
  },
  "sectors": {
   "2026-12-22": [
@@ -5084,28 +5085,28 @@
  "news": {
   "memory": [
    {
+    "title": "蘋果點頭了？三星手機 DRAM 喊漲 30%、NAND 為何反而走跌？",
+    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPU2VvY3prRjZzWHpJUlFXUHpsN3hiYnFseEpkUG1mMm9pN3RpcFRaUEYxUzZTLWRvWUcwTTRCWkM3VHdscnpiRUg3bVQ0YjNiQURsa3VkRE1MUHVkbE1UV25IblVyMElmQTVETXVOSVA3S1BoUmdYdGFObThLSmZtXw?oc=5",
+    "source": "鏈新聞 ABMedia",
+    "time": "2026-12-31 15:53"
+   },
+   {
+    "title": "連蘋果都得低頭？傳三星行動DRAM喊漲三成，2027記憶體爆37個百分點冰火大分裂",
+    "url": "https://news.google.com/rss/articles/CBMiygJBVV95cUxNQXktMU5LdzNtSWw2b1luNDhlbThicjRMN3NoakJqRVQzRkFQR1luazEyT3VnOUs2UlpuenA1MG90TGppTnhQUWNQbjhxNXRDUWp0SnRyX0Z2UzU3dGNJMURvek84UVZ2aElwRy1YaHRQRXdMZkdDWFg1ZDNuRndDTm5TMkNYNGF1d0loSkpnaGg0YkdibFZreTFreGFrVHF3SllURlp4cmFlS0Y5aFFBMktTb1FwTXBYX3J1OTU2N1ZQWVlQSDJXS1duY1BPOVZIUGFmRUNLNHZQUGlVMDQxbTB1Qm1rQUJxdVB2NHVmMU1kSFdFQlVod2hfS2JVOHk3My1KM2M5SFhlR2E2ZFFCaU9TWlNCVzZXdmI4Ni0yNzFJNVBHSmxGcXJoTnRXcmEydXNuT1ZzMEhUQkM3WnNSa3lQQWktV2hFOVE?oc=5",
+    "source": "https://www.yesmedia.com.tw/",
+    "time": "2026-12-31 14:46"
+   },
+   {
+    "title": "DRAM價格腰斬仍保80%毛利率，2027年記憶體景氣可望延續",
+    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1PVHVIX0JacXZIOUI1NTZwYl9mTkw2TExrTFA5Q2c4bUpSSWVqUlYtN1pMRUdiQ3o5Q2tfUnRsMVZyNTlTLUZuSnJMaHQtNmpqelJ3cWxnTmFWZWJUWXAtRkZsYmV6c245Um1XYUdoc0d6d3l0WEk5Zkhn?oc=5",
+    "source": "BigGo 財經",
+    "time": "2026-12-31 12:55"
+   },
+   {
     "title": "記憶體現貨跌，手機 DRAM 卻傳漲價，南亞科和華邦電獲利該看哪種報價？",
     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9HSDh0cER0NVFhVmVUSjhEUG40Wlg2OFdHTlZDck45Zm9VaGpNXzl2Q2NWRFZlVF8yeHdrZjZMSUtwSm5vVV81VHdoYVM2OGFZNTJibFRsSXdvWG9NQnYtVXRfUVp4UQ?oc=5",
     "source": "口袋證券",
     "time": "2026-12-31 10:20"
-   },
-   {
-    "title": "記憶體成本傳大漲三成 蘋果新機定價恐面臨調升壓力",
-    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE50V3g3bnlaREtHbWRCSlh4REF5dkp3SXg5N0cyWFFuZFJUblR6ZmpmclZiXy1iVWxtWnJQbWRqZEthOWVPWUJONmdNY3BoREdfSnc?oc=5",
-    "source": "蕃新聞",
-    "time": "2026-12-31 09:19"
-   },
-   {
-    "title": "蘋果也吞了！傳同意三星行動DRAM漲價30% 明年Q1記憶體市況兩極化",
-    "url": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxPcVptWUliZWI4Z2JvZVZ1alpkZ3hmZm55SHpvZWx1aERnWUx1aFpsT29KOXFtc3B4MGdic1U0bjZHNk93dWtkMW02dFhMTGRKM2VkUjN2VUhnNDczR3BLLVdGTlFJeXIxcld2ZGQ2RENPejBCT1ZhVmFXMmxkV2t1Tk9kMmFrMlcyeGFJblhkUEpwLUdfTHlhVG5Wa3BDU2dBSnJEeWpDQjVMU25pbHdvUEhfR0xKZ1F0d0M4WGZibm9MaFpJeG01bnpfVEVjZmR2TnRVNTJzU1ZqQmlaX0M4TkNPQV9xNktlMG1jTUR1OXNMMjRta1E2QTY4a2FUZmtIN1kwemVuSGNVV01mMjc1VDYxdEFtTkFUa1hxVDdKRkRWYnVaQjFJblQ1NlV1Slp5eFprX3d6R2FHbFhUaGIyRmVTYnc0VmNOLTVJeUN4Y2Ftd3RjMHVrM3ZBR0FHVjJLYVFsWklfNUZOMElBNXFaRnFNbERZX25WQ1FaTWNFRjNheXJDMUhWbWl2VQ?oc=5",
-    "source": "Yahoo 財經",
-    "time": "2026-12-31 07:10"
-   },
-   {
-    "title": "2027年第一季DRAM合約價格漲幅趨緩，NAND快閃記憶體有降價趨勢",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPN2dZQ05UQlRsam5VM2h4TVBUWUo4S3hsdVpJSVIxbElOdjVNMzVMelNCR0l3a0w2enNKeHYxd2ZwMzEzdGJyMm5BaEVMdmlqMFBRZVVBNDRVSG1NU2diZ1V0aHZqbXh4Wkc4N3JjanF4bWM0d1VyWXZmMENMMXRpSzVrcW1ySldXLTBNSDlJT2k3TkdrMzFUYUhXc3EzT3dvQmUtNElLT2hnOHFTeERZMWMzdWtHTFBSZURFVmdEeFkzdTJMNTJQeG9R?oc=5",
-    "source": "4Gamers",
-    "time": "2026-12-31 04:15"
    }
   ],
   "machine": [
@@ -5136,16 +5137,16 @@
   ],
   "epaper": [
    {
+    "title": "跨年散場不怕回不了家 新北16條公車路線末班車延後發車",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5obm8zSTM2SE45dEl3R250aDRLYkhCUTlCSEVJMHY3eVBNNHluUXZlLU1ucUJWbEo1TWRsQV83MGVkcWtKUFlMVUljV3hWYnZjZ2FWT1FKN1VNTkhKSHBDUHZCVGFfcHA2VHM4OGhR?oc=5",
+    "source": "中時新聞網",
+    "time": "2026-12-31 13:55"
+   },
+   {
     "title": "個股：ESL與中大尺寸看板雙軸領跑，元太(8069)2027年Q2營運重回成長軌道",
     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNUFJnWHlTZGZZQkJCdzFqLWtwcHZQOS1rdjNMZEpSNXVIcVlVWXBiNW1aMnByWEdQOGtReS1wcFNpeDl6SUdxR2ozQ1RjUmRtdll1X3RMeGF5Y3REMlBsMy1DXzBNYXJMcmx6TG1MUzExcVRfOU5xcWUwektPbW5KN0hkNm9OVU50?oc=5",
     "source": "富聯網",
     "time": "2026-12-31 12:06"
-   },
-   {
-    "title": "元太首登COMPUTEX 攜40家夥伴打造電子紙產業專區",
-    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNRVoxSnJkaFFScThMMkZWNzhTS2Z4aUY1a2tEUzd3ZU5nWjFvNVNIeGZGMUQ4UW1keHloRUljRElKOURJRDlvN0FnQTVkaEo2c0VUOGEwemgwV3F0ZHRYZjNsU1hBRUhzckZsMmNfZ0h6ZjhjYzdYMmdrUTZPZWZ6S29wcEdWVHpsSXZubjVEeVdqcndVQTQwQmcxZXJrUjBYZFgxbXNndERHZlhnMmh0bG8xZjNkcWxTZUg0RTcxTlpFVE1BRDZHaDE3cHdpU1loZWc?oc=5",
-    "source": "DIGITIMES",
-    "time": "2026-12-31 03:47"
    },
    {
     "title": "新 Kindle 可以自己換電池了，上一次是2007 年｜Neatread sharing",
@@ -5176,6 +5177,12 @@
   ],
   "pcb": [
    {
+    "title": "PCB錯殺名單出列！中下游硬軟板整排跌出甜蜜買點「健鼎、華通也入列」另1檔本益比殺到剩個位數",
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9IajR6dGhBVnZISUJMTENicDR2a0s2cFdnOXdfc2FILTJwOTFKSTVkdEtPZV9rSUdqOUNObDVsWXZRQUZwZmdsTVoweVZ5eEcwdm14MV9SdWtRYmkyWWFtMUhtX3FoQVlnblE?oc=5",
+    "source": "旺得富理財網",
+    "time": "2026-12-31 15:14"
+   },
+   {
     "title": "《DJ在線》PCB明年獲利看增 多檔本益比降至個位數 - 頭條新聞 - 新聞",
     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPUEpQWjdCb2J4WDdtbC1VN05ZMU9NLVYxeTRfRFZLNER5RU5vWURmS3lVM0t4cmMxQ1o0NHlmb09ndU5iVUFtbG5aT3p4SnEzaXdvU05vcDlxQkNBVFVLR0tFNzk5NVhNel9kVTNlU0xBZjlYMkdoZUlBTm5pNDV2TkdMRDltcDdkV0NQbUR1TmtkUQ?oc=5",
     "source": "MoneyDJ理財網",
@@ -5192,12 +5199,6 @@
     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1tazlmREFYWjlwdzhucHNkRGNTTW91ZHBDTnBNbTQ2SndOYWFFV19zZGF3YTQtWWZsSzFJMTdWcXN6eUxsMDV2d0tsNA?oc=5",
     "source": "FTNN 新聞網",
     "time": "2026-12-30 23:00"
-   },
-   {
-    "title": "IC載板｜日本11月上游材料CCL出口成長放慢，載板的超額利潤週期現在走到「價漲期」的哪裡，「量增期」何時接棒？",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5rMVY3aF8ybm1SRERraTE2dG5hRkZ3VlFGOW1QcUViaEZxakVhVmVkdTNHN0lMYjZ1c055SkZUTGhobzZpdm1SY3I3Vm9YbTJDMHduYTF3?oc=5",
-    "source": "優分析 UAnalyze",
-    "time": "2026-12-30 20:06"
    }
   ],
   "optical": [
@@ -5262,6 +5263,12 @@
   ],
   "power": [
    {
+    "title": "I電力怪獸受惠股：光寶科| 雜誌",
+    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9Da3hzSVpWNnlGdmdnSGhIZHdhdTcyZEh0b01OakFNN3JBek1ZeWxuOUVaUEQ0eTBTcF9Jb2pZcDU3OF9KaGw1XzUwOHJXTm82?oc=5",
+    "source": "UDN",
+    "time": "2026-12-31 15:22"
+   },
+   {
     "title": "所有核心技術參數指標、政策量化里程碑，以及台灣與國際關鍵企業供應鏈版圖",
     "url": "https://news.google.com/rss/articles/CBMi4gNBVV95cUxOTF9HOVBCRjlxdFRGVXBVbmROUjQ1SEZjajJoYndjdHNwMjJUX3p1SzBvczZIZlpVaWtablg4U25YUC13dXptT1djaUhrQk9CVFIyYUNJdTEwZ0phbFZJeGMyZkhZU256VVpGQWJUWnBzOWFjNGFicmt5WEg2Y09WVzl3eTM3MFYtM1VSZllEcUJwZU43bjFqRUt0OTk2dVhKd3dQTFFiZExhaWZpNUFpZE9uc09vaWd6Z1FiYzQwYmR0VDNLekE4WWNJZ0RneHFnM3pldzJLWU9ST1lJQ0JPUTBDUVpOZVk5bEhmNHNoRERULWR2YWpnVDdQRjUxcHp4VFhzdGZaak44M0pFcXo4aUZrYUlOWjE5VnBKa1VXVXJfeHFDQTZ4X0Z0aFJWS21RS2ZnU2prUEFuU1JkMk9TU2hjNS1XdG5WblY3cnY0VXFkeFhuQ1RVdU04N0lNMDJFSmc1OERSd2x4Qlo0WmNGY3ZwMlR5THN2aXZWNmNOdW5EVFByUE5qbVJDc2hiLWd5MHR0SnF5eDY3Tk0wbGh4T0g1ZzNVOXVjZHdCQy1nMXJRSXg5cUlaNG1pNXBnR3FSaU45el9hQ1hzdlZUVzVBY2tRM0VhclMtcGZIZFV6dHp4Zw?oc=5",
     "source": "Yahoo新聞",
@@ -5278,20 +5285,14 @@
     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9oNjhnTXVqNndPWEJiSERUamNGbXd2X0VjNzV6NGR2eDM4WEo5SGVsdVJicWRLX05sMFNaaHIybzdGeWg3OTQtOE5QUkxKNXpPTVh2TDFncHo0ajB0RW4w0gFkQVVfeXFMUF9MVy1VMVdCVzhlR0lDcUNRU3FOaXl5OUN4NXhTaE5pTUx2dDhVaFp4bExTQi1Sc1JvdzF1X2tCODFEelU2NkdCTXE4bGgyUGs2M3l5OU1mMGhmZHlnUm5OZVpxeg?oc=5",
     "source": "自由財經",
     "time": "2026-12-30 16:17"
-   },
-   {
-    "title": "【26-12-30-台股盤前】量縮急彈收復月線之後，今天美債殖利率與外資期貨高水位空單的雙重壓力測試",
-    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5ra09rVHBWc1RaSkFIVXNiUXc2MmVxUmt0aTR4bEZ4TnNfanBvVVN3NWhRdzZVdmRRRWxOdVphbUNDUVNtcHJxY1hhUy1ZMVNnQmxtRUQwSHJfV2NqdGfSAWNBVV95cUxNb2k0NDBnbHFyZU1yT2RDOXBCSG5UaU1pTEVuS0xsWmsta0otT3NKM0FJR3lkZTRkcG4zcmVGUVZ3SlcxUDFBdmluRU5SRG9OemVOMmxhcmVYMlRlY2RVT3A4U0E?oc=5",
-    "source": "vocus.cc",
-    "time": "2026-12-30 07:22"
    }
   ],
   "passive": [
    {
-    "title": "【即時新聞】國巨*受MLCC消費應用疲弱牽動，逾八成營收面臨挑戰！",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQaEV6U0JXNWJreEs1R0lTMlhNYWRFaFZnSm96bWhhY3ZMdnhMQnNrYVp0aFNFNXI5Qm95XzY5NGFOSUZxWlZGampCMVQtdGlWVDJOUmZ5TkQ5TWNGZ19RSU5qdjRGOFJYVlpwMHdRQXdENGJvd0pVem54WEJLVnl6OGdUUXRqZDBHYm43UEg5aGk?oc=5",
-    "source": "CMoney投資網誌",
-    "time": "2026-12-31 06:45"
+    "title": "國巨11月營收狂增47%仍有隱憂！消費性MLCC拉貨降溫 明年報價恐反轉",
+    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5MLXE0ZFo2MU9iZDk5R3dpODNvWS0tVWJwOEYxY0xGZ01oTzhacVMwcDRzRmxMcEJnbHc4U2U3RF9VT0FyalZMdU9nMA?oc=5",
+    "source": "FTNN 新聞網",
+    "time": "2026-12-31 15:30"
    },
    {
     "title": "集邦預測下季消費性應用冷 MLCC 警訊浮現",
@@ -5314,28 +5315,28 @@
   ],
   "server": [
    {
+    "title": "〈2026封關〉電子五哥「兩漲兩跌一收平」 和碩表現亮麗全年大漲逾3成",
+    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1wMnNrRkJKVDlRS1JnUU94X0p5UnA0dUliQnU3OWxjVjNlckZiQm1zejBJZHNpOFlETk83ZHp2elhrR1k4ODJLLXk5RnFBbk0?oc=5",
+    "source": "鉅亨網",
+    "time": "2026-12-31 15:01"
+   },
+   {
     "title": "八位得獎人，一個共同答案：從今年潘文淵獎的林憲銘、沈慶芳，回顧七場論壇的精彩片段",
     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVGRObmF0QS0tY1U3TndSaDdmdEZzTllFNnlCUTdUSUduWGVIRVhwRnFpQm1Nd2dzbl9BdG5ZSDNtTmpFT2NKUU5PblBsY0ctaGtBUjkwYVQ1ZTZSTDZXUVZaRUVDN3Bocno2WW1FM1FaNWF2a0w3eVRKdUVIWEY5Zg?oc=5",
     "source": "今周刊",
     "time": "2026-12-31 11:27"
    },
    {
-    "title": "2027 CSP 概念股有哪些？ CSP 是什麼？四大雲端巨頭資本支出衝 7,400 億美元，鴻海、廣達、緯穎等概念股搶代工商機",
-    "url": "https://news.google.com/rss/articles/CBMi5wRBVV95cUxNRzl0VFFvNUY1a2o0T211THNTRTMwRnc2SFZZNzRSS0VyYk11RjRVcWdFbTRMV0o4WEZOY09WUXdiUmh6QmZuNzJoN2Y4MC14b04zTkgzX1gxdEF0OEVtbnhnVENkM25jZl8tRjQycDJSLVc2dnhfWjVLMTgtbzVMXzVrd2t6bFVDYzVMeW5USkZNNTR2V19CZmx5Y0FTVWY5ZGl1dGlXSWI4eGRzaXNWSWZIZmd1N19oUVhnTk5OdTI0MXBOYTVKT2hzcWx0eTNVUW1lOHBvdmVwUEdPNFRZbURBNGFVbTNCQkVVd013QVloZ1cyR0RZLVB4dEZLdmJBVE5reFNOMy1vazRQZlVDY0Z3eTFoRFNsQl9lTERCek4xdHRaRmVVUnZQcWNlZkZfd0F2ck1UZ2tKTVJpZnF6VzBuTC0zRDNjcG04QTFxT2ROd1pLdHFvZ1MyeERtWHc0UmFMdnpWS09SbklVMEQ5eWVwNmpQcEYweW13emoxeE11cmh0Nk81Q2h5ZURfeTYwRVVRRjJ6T2RULWJGN21CZF82R2xxRU9KRVd5Yy0yN3psQkozano3aV9IVzV0bTc0dmVzYmJ3bWZ2UnZuSnk1Vmtfd2hYamJQSjYtRGU1aENENGpuTnBHVk9UVTRNUzdmNkNCTThzUmRFcXdob0hZanZQM3J1elVIMWtXRnVSNlJlMmduQWc4Y25XYkxPdEduVmEzSFFGeW43UXJ0cHdzNkZ4a1JVaTI0Q2Rhd2RNUXVvTXFaODVNSFVIMDZJWjBzZmxXVEMybVhhM0lDdHhyTjJJdE94eFU?oc=5",
-    "source": "永豐金證券",
-    "time": "2026-12-30 17:16"
-   },
-   {
-    "title": "輝達364天帳期深度解析：從賣方霸權到金融化綁定，拆解營運資金壓力、定價權轉折與台廠供應鏈領先指標｜股市話題",
-    "url": "https://news.google.com/rss/articles/CBMiugVBVV95cUxPSkxiZFBDSTh6ZXMwUmd0MGVoenNrdDh4MVp6SElMNmxCb3lEUWZjeWgtSHQ0aHlSS3B1VWc3WHI5UkF0c0w1SEdqOU05VXJBLW5rNE1aam96a0d0clhSNkNhNngwcWIzX0FxalIzb21xc0tEaURWeEo3N09NSUdFUUZTUmFaMEE2NFJJQnl4UXRkcXZ5SUpweDNGUzdaemlyaVJTakNOWF9JYkxUNkd0dW11Z0o4dXFHV0NNS3pDakgxRFFLLXRLMkFmaVBxTkdQVTdRVWRlbHU1YWtpVTBwQ0QwYWpCMmJnY0Rzd1UzVlZySmRTSW1CYS1vemRiQlN5bl9ZRUwzU05wQ0w3SWNXY0Nna05VLTZVcmVNb0dRNmNHX2dMLVQ5S3RIaWlhUklPb1BxQjR1LXRFOUJ6MXoxNTJmdjdNTHZ2QVAwejhRdnpnSUUzdEM5QS0wODhVZ0FkM3p4YkVJYWRTU2RlWnBNZVU5U2NJakZhMEU1WFN3dXFGZUxDSzFHMXNJc0RNS2VON21Wbi1raEh0ODhoM3drc2ZvZzVmenZBejdNR0tGd0dlUFY2RWF4SHdfU3lSWW1iWjhkN1VpajE5TE1sQjNvMjhFcllXZ3RxWjlEbjh0WFcyRkFtU1lrQWNoZ1VJdUhJbFlpZHdfN0x4NTlPY2ZidmFuMnVMb2xOSFJvUl9SZXlnZHRwc1NvUV82MTdIcWVMX2FZc1lueTFzeW5UZFJGb1ZxMXNyMGE2MTBQWTlzRzRSQkQwLXBEemRXTnBabVFIamFJRmZ5cmZDa3MzaHpDNW5ZdTdmU2g1d2U2TGZqTDZsdy04bTUxTllSQllvWFJIUWFCX2hDcXVHYVBkNlVqRzBsOTVhUFpuS1VUMmVuWVdueXcxYmg2RDlkM2JzVVRrY0w2eXprWjMyUQ?oc=5",
-    "source": "永豐金證券",
-    "time": "2026-12-30 16:28"
+    "title": "一邊租算力、一邊「偷師」？SpaceX陷Claude蒸餾風暴",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNTnkwdDdRT0R4LVAtbTluRjNWdzhpT2NhM2U2U1gtejdBV0d4czhkSGYtXy1UdFQyNS04ckJqalNWbEdwRVdOaWZud1BocWtMMURmOFBBbFUzdW01N0NaUkNTQm9URWpFdnplSFN1MHFZYWhtYm0yN2VoSE4waUtrcTZRVTRRcWNNLUxnZ3FmNXU?oc=5",
+    "source": "PChome Online 新聞",
+    "time": "2026-12-31 10:57"
    },
    {
     "title": "台股「小底對大頭、底部越墊越高」 三大指標觀後市",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9DM2ZDaXdzS1VNRl92VGc2ZFdUQUNILWdIYjdTSkNzNlFtUTFmc18zcUNSTVNLSXUtLVBfR0M4eGYwS2ZGUHFiQVhvWWNzZTMtdEpDT1V0SktJUdIBX0FVX3lxTE56RExmSmFSUDRZNDJiNnBLTl9OR2dZR3B6YWZ1el9VRDJWR2ZmbVNxTW5PRHc3bDhCM1JyX3NmaVZHZU95cDRDdHJLT1lKRnJidEtyUzBpVU9fTXE0SGVv?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9WSFRlOXllUGZYM0tfNms5S1ZwWXNDeGFVX2M2ZVdQQ3F0ZXZ6MEJvX2RFUzZzM1lEYzVwQlB6QXZ2ZG1XQjl1OVN0ZXo1QmhwQTJpdy1MVmVKRXRjQnZESkNQODdxcVQ1WGRrQWU1M3VTcFJzVnlzTNIBX0FVX3lxTE56RExmSmFSUDRZNDJiNnBLTl9OR2dZR3B6YWZ1el9VRDJWR2ZmbVNxTW5PRHc3bDhCM1JyX3NmaVZHZU95cDRDdHJLT1lKRnJidEtyUzBpVU9fTXE0SGVv?oc=5",
     "source": "經濟日報",
-    "time": "2026-12-30 16:00"
+    "time": "2026-12-30 21:00"
    }
   ],
   "grid": [
