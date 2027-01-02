@@ -1,6 +1,6 @@
 {
  "status": {
-  "run": "2027-01-02T00:25+08:00",
+  "run": "2027-01-02T11:50+08:00",
   "ai": "正常"
  },
  "sectors": {
@@ -5084,31 +5084,37 @@
  "news": {
   "memory": [
    {
+    "title": "PC記憶體價格漲勢終結 NAND快閃記憶體兩個月重挫21%",
+    "url": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxPT2t0Ui05cEJSYU5QdlFXY1EyUTJFVEVYM09XZ0hvTDJtOTBFU3ZUY0k5ZHBKcWVDUGpNLTh5NU9yRE5xVjJ1M05TMGltTkFnczJIVmtLelNBWndJR0ZzQXJENHV4YzlqcXNOWEFidGFVR3pscTJpWmRFNmRmN0FsRTlyUUF6aVZMMlF1T29QUEZ3ekVhT013dWpoR201cF9XZkpvTE5ka1RGc0FTNGIzRGlqdWxfRG5waE9LUFJ3dVJ1SWM2eDY1aDVXSHhaOWpVbER3M3ZEN0tBenp0Z3hrUDdHdk1GQXZmVlhHZ2tUcFVCcUZEQThvZ29tNWQ1VlFEcUExQVZBS1F1NURiMWM0djRuZncyclllcHZwTmlYVUJfMVRzaWxpc1dpdUMzbm05bExKUC16X3VkUzQzRUt0RXU4SGxSckZiWENUMGNkZGt3SE9Sc1VkUlF3?oc=5",
+    "source": "商傳媒 - SUN MEDIA",
+    "time": "2027-01-02 09:35"
+   },
+   {
+    "title": "記憶體價格拐點到了？DDR4終結連8漲、DDR5跌近1成研調下修首季漲幅預測- 產業",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4xZzJVa3NSS2JCMldGRmYyQkFGZVhrZVNjX0FvVDVZaXBGNk43ODNoeTBnUGJoY0xXR01aUVk0VFBOeVJNWGVWUE5yYjhNTWIyM2tzcXNyT3Z1TUtrd0Q4?oc=5",
+    "source": "工商時報",
+    "time": "2027-01-01 15:40"
+   },
+   {
     "title": "記憶體價格反轉！DDR5合約價跌近10%、NAND兩個月挫逾20%",
     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9LTFBzUG1lbjBzZVVVV3p4NHZpRUhLWUhNYjJRZkx0aDlMQmE2YktzT3pobmVIUjZQT3d0NVpxUVlQRUZTTFg4UUxVNXViSTA?oc=5",
     "source": "鉅亨網",
     "time": "2027-01-01 11:14"
    },
    {
-    "title": "記憶體／南韓晶片庫存回升 NAND率先降溫、DRAM仍吃緊",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1JcGZGcTdRck0xZVVWNUEyRUxUb3g4Q0J2c1JXWGJrLW1QYzgyTUVFNlRCdnpfMzkyQV9mUDY3N1lVajIwc000QjhURzJDTzVQUFViaGd3?oc=5",
-    "source": "優分析 UAnalyze",
-    "time": "2027-01-01 02:12"
-   },
-   {
-    "title": "還在擔心記憶體熱潮見頂？機構：就算DRAM價格腰斬，毛利率仍超80%！",
-    "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5TZHBvWl9QRDRFYkpVWUNTVXF6NHEwUDhJczRVNlZLQklZTkhFdmRWUkV3UGo3U1BoUUxyd1kxR0tQSHFMVnBnRQ?oc=5",
-    "source": "鉅亨號",
-    "time": "2027-01-01 00:26"
-   },
-   {
-    "title": "記憶體／蘋果傳接受三星手機DRAM漲價三成 首季NAND報價卻估轉跌",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBQWlgxcTlGTklmc0taT0xFaWV3R2FKU2ZubnVvNng0Vy1EeFlzZHItMG9HS0Y0MTlLTllNclR6SHRnMHk5RXp6NThiN0lia3laZmh4S0dn?oc=5",
-    "source": "優分析 UAnalyze",
-    "time": "2026-12-31 19:58"
+    "title": "華強北記憶體報價跳水，南亞科、華邦電、威剛等後市承壓",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQUE9JakFsQXNvRnJyU0ZaNXkyVktuMWxWMWRXdS05dEp0T3pXNEtqM1VQeUFnVjVQeFJ0RzhnbEY2RkJpcTFRbkFPaVpOSklndVB0Qk5FSko0MDNQdnNzYWdsWWFTNG5pUVZGNU5USEFoM3h1YV9jSTNUSjFyY1lpYVlFZXdSZWx2bnRSYkc5Z2Q3YVVpMTA0UEJxLWJsR3RxSkRJ?oc=5",
+    "source": "TechNews 科技新報",
+    "time": "2027-01-01 09:02"
    }
   ],
   "machine": [
+   {
+    "title": "2027機器人＋邊緣AI產業深度研究：台股下一波成長商機與投資布局",
+    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1RS1dxQ3VyRFJLOHVpUXprdVFReENNZU5mTUNYZVMzb010aXhSYzJBR0JiUnJCMGpXZWNCTzRkQjh5SHZKcWdiV2Fxd1pJQkk?oc=5",
+    "source": "鉅亨網",
+    "time": "2027-01-02 10:00"
+   },
    {
     "title": "昇達科(3491)基本面研究",
     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE8weFBuRjFXZldSaFJhV3RsQ0h3UFU1OTg3NVQ3bE5pYXNzdFlqX1M1cm1IR21aWVBLeFY4cVpNNVY0UVJSZTE4RmpxVEktYTNkb0hTZzV1eUdTZkJsWUHSAWNBVV95cUxQRHVuVFhKQWlqeFNkS2ExbGlFNmJuZUJ5NzJNbngyZmFsX2RVN1pac3NvWTBpazJMTkhObHprSENfNHhhcVJuNi14VVptVGVzdXREVWNPTE5uVmxnYTN6VGxRRm8?oc=5",
@@ -5116,22 +5122,16 @@
     "time": "2027-01-01 23:18"
    },
    {
+    "title": "上銀(2049) 個股概覽 | 個股 - 股市",
+    "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE90MlV1bU5Xa0hjb3ZLZFVKVHBVRmxlRmtPV0VIczlPVVcwQUNVWWJWRllSb19YRlZQeWFsb1ZYdVBXVHV6THc3QXhB?oc=5",
+    "source": "CMoney",
+    "time": "2027-01-01 21:09"
+   },
+   {
     "title": "機器人類股轉夯 上銀好旺這7檔必收",
     "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOMUpVenFuelNvUXpodHpURTNDWV9PS0l0ZUFuLWF0UmNUNFYwckdlMER2eldTYTZ0UjhfQVZubmpCWE1zbDBUb3dNX0l5Z0QxVW03OUhydWltcXpzUkpfcENiUloyeXRqNUJPdjk5a1c0UTFsb2N6a1ZDUG02OXVGLTJJcVpnYS1NWUNramN2b0xjbXVOcU5FTnl6S0JEd3d2ajViT2tKOWVSVEc0cHIyYUtMdkc2MXlUVDJYbkozVmdrNmtWOFdxTTFUUXNmaERGcGRra1RoNXlkTEctc0lYM2UxQWlMQTFFUzd1ZVN5TEFTYi1YNzlIOURTZzlvRTFmS2h3MGpBNVJkQQ?oc=5",
     "source": "Yahoo新聞",
     "time": "2027-01-01 14:05"
-   },
-   {
-    "title": "台中精機攜手台廠攻半導體關鍵轉子　新興客戶占比近6成",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1wUjJ2ckR1QmtvWXliekQ3LVJNazg2SlY4Qk1kZTdyamZKWHJoMG9kVkhFQlZvTUdiVk9XMl9GTUw3LTlqZ1J3WWZocmNlMG1uMkZ4WlZEck1EZ9IBX0FVX3lxTE1PUXRaWWYxODM2Z3ZuZHJsRXh5NXhmXy1vcFF1YWRESDNpbTc2b1VUZldPaFdZdWFlaU1sZXlrSlo3TTExU3ZEeF9iaFJYcFlYaVlEUS1ocWVPOUMtbzFJ?oc=5",
-    "source": "經濟日報",
-    "time": "2027-01-01 10:21"
-   },
-   {
-    "title": "直得發威躍SpaceX鏈 光通訊對位系統供貨歐洲大廠",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5XOXlSUnhPYjlGcG82bWJQWV9xak5ScEdWQnVTSVM2MEczaDU3QXVqeFNRaC1WSE1tSkxrXzFFbUc5UGpPRjRZc0t1RmZYcnRQZmFCOF9B0gFWQVVfeXFMTlc5eVJSeE9iOUZwbzZtYlBZX3FqTlJwR1ZCdVNJUzYwRzNoNTdBdWp4U1FoLVZITW1KTGtfMUVtRzlQak9GNFlzS3VGZlhydFBmYUI4X0E?oc=5",
-    "source": "UDN",
-    "time": "2027-01-01 01:23"
    }
   ],
   "epaper": [
@@ -5169,9 +5169,9 @@
    },
    {
     "title": "電源晶片、MCU大火紅 進補台廠4強",
-    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5PZGZCSzJhQnlXTXdnb1pSbXkzZUFJQV85eTRzblhJOWJYT1B3QURZelN4WWFuek15SVNLZUZDcE9oaktTcWpQc1RhWQ?oc=5",
-    "source": "三立新聞",
-    "time": "2026-12-30 22:04"
+    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5PQkREbTlBNTVCYmxzaWxSN29HbEpsTVRKS2k3V1NjRzI5R3FaaHkzY1dOenkwdmJ2dDR6dmZoM2N6TDd5b1dmdEtYU1hfTE5PU3NwcVJPbFFTbzMt?oc=5",
+    "source": "鏡週刊Mirror Media",
+    "time": "2026-12-30 22:00"
    }
   ],
   "pcb": [
@@ -5194,13 +5194,19 @@
     "time": "2026-12-31 19:31"
    },
    {
-    "title": "PCB錯殺名單出列！中下游硬軟板整排跌出甜蜜買點「健鼎、華通也入列」另1檔本益比殺到剩個位數- 上市櫃",
-    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9IajR6dGhBVnZISUJMTENicDR2a0s2cFdnOXdfc2FILTJwOTFKSTVkdEtPZV9rSUdqOUNObDVsWXZRQUZwZmdsTVoweVZ5eEcwdm14MV9SdWtRYmkyWWFtMUhtX3FoQVlnblE?oc=5",
-    "source": "旺得富理財網",
-    "time": "2026-12-31 15:14"
+    "title": "台股今年20大飆股、重災股出列！南亞年飆逾3倍，「這三檔」股價卻腰斬？【2026年度回顧】｜豐雲學堂2026 年 12 月",
+    "url": "https://news.google.com/rss/articles/CBMi-ANBVV95cUxOSENVUGp2Zy1EWlJ4UnZiY1B5eERmRlZtYmJpUHZPTjF2MnNTc29RR0NvLXRJT1hDRDBHckhPTEt5TlI5MmxFd0Q5SFpTOWhhU1owREJHTktTTkJQaVNjOUtBZTZfdGVmRGVtdWpWRngtMU5zUi1uODA2WDdSc2xZRkMtVUUzRTUxS2Y0S2Vkc2hCc2NpY1NsY0YyQkQ3NkdCMmJqNnlBN1NyZHFDODRVR2k1d0Z5ZGdDTVRBNG5FMDNkdzBsNEt3Rnd4M3pKQ3pIS21UaExLdWhiVE1DdElnc3Nua190Y1cwdEFteFNoT24xNkE0Q0JrZGZBWGxMekZVbDd0RGJuN2JVdTdJdUttOGhtaEx3ZkFneURlaXVlOEh3ZldCYW5Cc21mYVlPYVIzcVdhQTlfS3YtRHN5ZXB2VFpfTm5ESzRzZUtsTk1MSFplWGk3VTFyeEFKckxhSUxpcjllNTlvcTJQRUtjR3dwaDY1RDh3TFAyRlBMNUhKSS1QR2s2UVpzUHFPbUVsbHlqeGdBb09LRUJvWTNGLUtJanFpUWFhOWI0Q1NsQkFxbkctZUZoSDg4cThyMVBpWUFVcEtOd2FQTm40a3hhZHZEOHpQX29EbWFHRWJLb09acTJLSkNZNDZvYlZWSHVobzR2Z2lxMkNVeDQ?oc=5",
+    "source": "永豐金證券",
+    "time": "2026-12-31 16:00"
    }
   ],
   "optical": [
+   {
+    "title": "技術文章分析| 一套矽光子相干平台打1 公里到4400 公里：北大的70 mW 窄線寬雷射，離資料中心還差三步",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQZmxVWGVhbUVsOUtSTmVJN2dOVC15SkxFSW04QklSQTZFMGZ0QzNHTkFfNHJ5WkkwSUc5TzhhQy1ZN2hyNG9TN2tuRTBONmtYNGFoSlZiWDhZT0NvNW1PYklKZzB2aVprQ3lOMlJYejlINFZQaUFXSnFQeExOQXdBMThYWkw1OTNJY1A2cjAxdWU5bkt6dkE?oc=5",
+    "source": "Simple Tech Trend",
+    "time": "2027-01-01 23:19"
+   },
    {
     "title": "台灣矽光子瞄準 2031 年全球市占 50%：AI 光通訊商機與供應鏈解析",
     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5Ca1RJVUN4UzlXbkYzOC1SSXVqNkJXRkloTkZKYVJUSWgyNnlrR2IwVnFZQzBCQlpESXUzSWwtX0dxZEFEeHlvY0kwVWFpUXdJWktqbmltdXZEb0Q4ZmfSAWNBVV95cUxPc2lZWl8xd0ZYWHR4M2FZb01JWWlXcEZ1bXVxanJ2TE9WeDZrdlB4b3haR1Jvb0c5Rk9jaVNhOXBqV0pCbW1USzBlaUhiWkRGRkxLR1R6RzFrTUVlcHp5SDczaWs?oc=5",
@@ -5210,14 +5216,8 @@
    {
     "title": "矽光子已能傳到 3.2 Tbps，為什麼台灣還要建一座驗測實驗室？",
     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE16MUF4Skg1d1dFR3JBQk5MOHYwN3g4MGM4aWw2bTBMWHpRbE9YNUlNMmlvUGxTblFEekp2bTNQZ1B4TE8zWU41bk4wU3M2M1BBZDh1N0NQb0pGc012VnfSAWNBVV95cUxQYkVrQ3dpQUNQVDd2ZVFzcS1FdUREbUpaeUFLck1DNnVBSVBRVFZvVDIxLTN0a1F1N2JkVzI2OUd5eGxaenNqV1Qxd094RkxpbnR5VVppSUI2M3JaSlhmUXJVSFU?oc=5",
-    "source": "vocus.cc",
+    "source": "vocus",
     "time": "2027-01-01 09:01"
-   },
-   {
-    "title": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PQkVRa0EzQ0htYVdHd2p4Qkw5RjBUMkliOE1jMkxrMmd6ZXBTS0JFdTdZYXFYWTNmazQ2U1NQTVBHV0ozWUZ5ZFJIUENDZGNkQjdsd0ZfVUVIUdIBX0FVX3lxTE9NVXRJdW5EckZYNWpnNnNDdlFXbG9XZzlEektQZTFQOVlhRDN5QVo3bzFiZDR4bUpFRFNCdlBGY3lKSHd5VkNJdUtFUE1UUXNHWHpUWlhGbkdya3gwZG9v?oc=5",
-    "source": "經濟日報",
-    "time": "2027-01-01 07:00"
    },
    {
     "title": "AI 光模組缺的光從哪裡來？聯亞、英特磊與全球 InP 雷射擴產戰",
@@ -5236,28 +5236,28 @@
   ],
   "facility": [
    {
+    "title": "美國晶片管制法案助攻 3檔廠務工程股接單旺 訂單看到2028年",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5QVWFkRkg2TFhrODBZWUtzX0lhcEhJRGoxYnBwNjRpWm50TE8zUmJsd1daeTlwZXBSX3NCNU1sdmx0Z0dKTDE2S0VyQmpMQ2hhMW9POVQ5bTFNZ9IBX0FVX3lxTE10RXRreUllUUtGZ3VHWHlpY203NXlRMl91ZGh4Z1MwdEI1SjUxc2RUdDNNbmtFM1FPRm0zVVV6c2x4NGxZUkY0Q1RRSUgwQldqa0d0OS1uXzB4N0pLdERN?oc=5",
+    "source": "經濟日報",
+    "time": "2027-01-01 16:00"
+   },
+   {
+    "title": "漢唐(2404) 個股概覽 | 個股 - 股市",
+    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1MX1N3MDZpTEM0R2UzR2NpLUNMQlhaNGJHekE5TFNwQ3JVVGNxekpmcFRaMW1hQXBPX25JS25mY2daV25DUGRZLVdfU2JtQVBtOW5V?oc=5",
+    "source": "CMoney",
+    "time": "2027-01-01 05:19"
+   },
+   {
     "title": "廠務族群評價具上修空間 法人點名優先關注七檔",
     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9xMllldzl0ZEkyWEp3V3FBRFZxdjlvTnRWclBnenpkcEtMRzQwUG5lOWNhWThBekRpd2F2UFA0cjdoc1BZaUxxSzdhOEtodDhUeWZoWlRMMmpnQdIBX0FVX3lxTFAyb3pKT0t4U1JXY1lIWTdBUTJIVXozWWtnWE9DbXBaR3AxUVJ6VklDalVRREMzV3NTektwX2h0SWxpc0VmS0R4QUdjb09kczBaX245ZkxydThMZlJ6VGJZ?oc=5",
     "source": "經濟日報",
     "time": "2027-01-01 02:00"
    },
    {
-    "title": "漢唐(2404) 個股概覽 | 個股 - 股市",
-    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1MX1N3MDZpTEM0R2UzR2NpLUNMQlhaNGJHekE5TFNwQ3JVVGNxekpmcFRaMW1hQXBPX25JS25mY2daV25DUGRZLVdfU2JtQVBtOW5V?oc=5",
-    "source": "CMoney",
-    "time": "2026-12-31 21:58"
-   },
-   {
-    "title": "【12/31 產業即時新聞】半導體廠務族群強勢大漲 亞翔、聖暉領軍掀起AI擴產與資本支出熱潮",
-    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNWDB4UU4xLUVlWmd5LTA4dDFvTWNnbmhpUDQyWjZjSDhVZjJhX2s3eTVEdzdxZDloWkl1VWtuVS1heUZnQ2haZThfQ29FSE1JR09wb3MwYWhzR2g0OFFyQzY1RDE4X0FKZTVaa25jbnRSMmxqZm9sMHh5T09DNU84WF9HVjRoaVhpTVBDZVR3?oc=5",
-    "source": "CMoney投資網誌",
-    "time": "2026-12-31 11:10"
-   },
-   {
-    "title": "AI瓶頸是廠務！供不應求看到2030年法人喊收漢唐、亞翔、聖暉、帆宣…7檔1表看- 上市櫃",
-    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE84VHkwMWFhNHpIVXdlTDBPRlJlaHhNRWZSU3NLU3VRZDlTTktVRU9vZ2N3RDRfXzdsQnFPb1VucUdlTHVmSWU3T0owX25jTFdueEp1eG0xSmhySGtEbEpXV01jaGZmQ0pVSkE?oc=5",
-    "source": "旺得富理財網",
-    "time": "2026-12-31 06:05"
+    "title": "整理包／台積電供應鏈全解析！護國神山受惠股...先進製程 CoWoS、CoPoS 十大產業鏈一次看",
+    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9ZLVp5RjlPenFrcTRSSnFmem04R1h0SVZPSzhaVjdZVkJ1UG5WMWl5Tm5Gc2J6Wjlia0g0R3NQa2JkekdsUnRudWNwQWtHcGRpaDNleE5iNEJNc3o4?oc=5",
+    "source": "經濟日報",
+    "time": "2026-12-31 16:00"
    }
   ],
   "power": [
@@ -5271,7 +5271,7 @@
     "title": "AI 缺電概念股怎麼選？10 檔重電、800V、BBU 供應鏈解析，台達電、華城營運展望與風險一次看｜產業熱話",
     "url": "https://news.google.com/rss/articles/CBMiuwRBVV95cUxQRVRxalpJTi1OSE5ZQzNQNVhxZk5mRHA3aDdjVnctRDVUVDd5dm9sYy00QnB3ZlBLdzVlemZ5ZDZZdllRRzR6V2JlM2YwcUs4cE5ielM4T0FtaG9UOERmNkltd0kxSE1FdnVodXNRUG1rWExZVzJoeGFlQmgyOElpbFpvRmh0MExkSF9rN29EdlJFMHJyVU5ELWRpMG5SemtPUzVEUndOTzczdHZxZTdEWWU0MVh2OS0xcWF6N1RRb0VlZjcyZ25ra3dNdFZmbUFWWm5uM1VkVmd2WGIyU1d1cWxYeVZFV0R1S2Y1YWdvRWdQeS1jdnNqcmswbnF2TE9JRmxRS3IzT1lobmN2SmVRVHFRX090RDBicXNOOFlKaFRKWEM1Y1dfcjV0RndpY014VjZNalJjbFhhRjc3eGZ6ODhHa2NxTnRIMFVrcWxMSHV6RmVDYjZxZDRzRjUwcnloTFNNeU52bW5XaVE3YWJiWlRWUW5RZzhTcVhmemtmcmZnLXlkY281dE9wa0liaWJpMG1JVXdFMnVSWmlUN0UzV0ZRdGhkUUdrenczTm9ZZDdicS1jbnBRMlU0bDhlNUZILTRoZy04ZzFaTnFjd00yX0lxVjFDel9haTZ2UkhteWFmOXM1OFRRRGNTREJUM1dPTTU5ZWU2cmZJWjZXdkIzbWpPUHI1VkVQRFZZUGx3bGpBdjd0TWVnNmFJdWZTNThnbmsyaUdsa2FhZE5ROW94NUZTbGJ6MjZ4QXpV?oc=5",
     "source": "永豐金證券",
-    "time": "2026-12-31 16:11"
+    "time": "2026-12-31 21:38"
    },
    {
     "title": "I電力怪獸受惠股：光寶科| 雜誌",
@@ -5288,28 +5288,28 @@
   ],
   "passive": [
    {
+    "title": "比腰斬還慘！這「被動元件大廠」從1220元殺到288.5元 3檔市值狂縮8347億",
+    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE03UU1CMzlQNkdULTJxeGF5WEZsclJwVUJvY0xHMzhIekFqbkdzendaN3ZUM045Tk0wMlYzaFhNbTJhZS1UVkpDUUh0MA?oc=5",
+    "source": "FTNN 新聞網",
+    "time": "2027-01-02 10:10"
+   },
+   {
+    "title": "被動元件類股2026年上沖下洗- 財經要聞- 工商時報",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE54aENFZDhVb3NpbWxYMkJiU2JVcjY3bVh4R1gxTlJ5RFVtRnFhcWEteHoxWU1adVRJemhxbXM0bG8xdm1YenlMQzV2cGRydUpIQ21UTUZkczJjR2xobkx1RVdvWHktV19SV3pV?oc=5",
+    "source": "中時新聞網",
+    "time": "2027-01-02 04:10"
+   },
+   {
+    "title": "被動元件股有多慘？國巨從千金股跌回2字頭、重摔76％ 華新科、禾伸堂也跌逾7成",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBBUHM1R3FCZUoxZU5ldHFKalEyci05T3cydDBYWk1rOVJ6ZEwxNU1HMUc3d01nQmlCZnVLQUt2VWxBN085Ym9tZEZTTkt5cndyTEpyb1FLUXZzbEU0N1Jv?oc=5",
+    "source": "工商時報",
+    "time": "2027-01-02 03:00"
+   },
+   {
     "title": "〈2026封關〉AI需求帶旺被動元件族群 禾伸堂漲逾2倍 國巨、華新科同步走揚",
     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9talFjV3VtcDRrb1lRYTFNSThCYVRXbmxhOGRlOXBvOS1LZ2tjVGRub1R1TER6WmVWX1d5eTBlSGVrUkFQRkhTclRwdHBRTTItRndJ?oc=5",
     "source": "鉅亨網",
     "time": "2026-12-31 18:14"
-   },
-   {
-    "title": "〈2026封關〉AI需求帶旺被動元件族群 禾伸堂漲逾2倍 國巨、華新科同步走揚",
-    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1ZNThaRC0wa002S0lqcnEwLVZjRWVFNEVKY041b1Z2NWR4S0c1YjJmS3JEU3hmOUMyQl9ZM2RiazlXZzNXNk9pVXRwVnZlUjA?oc=5",
-    "source": "鉅亨網",
-    "time": "2026-12-31 17:55"
-   },
-   {
-    "title": "國巨11月營收狂增47%仍有隱憂！消費性MLCC拉貨降溫 明年報價恐反轉",
-    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5MLXE0ZFo2MU9iZDk5R3dpODNvWS0tVWJwOEYxY0xGZ01oTzhacVMwcDRzRmxMcEJnbHc4U2U3RF9VT0FyalZMdU9nMA?oc=5",
-    "source": "FTNN 新聞網",
-    "time": "2026-12-31 15:30"
-   },
-   {
-    "title": "【即時新聞】國巨*受MLCC消費應用疲弱牽動，逾八成營收面臨挑戰！",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQaEV6U0JXNWJreEs1R0lTMlhNYWRFaFZnSm96bWhhY3ZMdnhMQnNrYVp0aFNFNXI5Qm95XzY5NGFOSUZxWlZGampCMVQtdGlWVDJOUmZ5TkQ5TWNGZ19RSU5qdjRGOFJYVlpwMHdRQXdENGJvd0pVem54WEJLVnl6OGdUUXRqZDBHYm43UEg5aGk?oc=5",
-    "source": "CMoney投資網誌",
-    "time": "2026-12-31 06:45"
    }
   ],
   "server": [
@@ -5320,10 +5320,10 @@
     "time": "2027-01-01 17:20"
    },
    {
-    "title": "〈2026封關〉電子五哥「兩漲兩跌一收平」 和碩表現亮麗全年大漲逾3成",
-    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE8tbFlhZU52WWo4Z091SzNvUTJnTkhsTF95OHhCZmlId01mQmpTeDViMDN5RjFZdmJnUDNvMVdma1FtZnpsOHhxNzBLVmEwSy1kbFZSSnptdXpLbVBFaUVpQW5BTVo?oc=5",
-    "source": "TradingView",
-    "time": "2027-01-01 09:54"
+    "title": "鴻海如何因應AI算力投資放緩- 股市爆料同學會",
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5SdWp3Y2VGN3U1LXNETFlVOTNRN0poWF85UVdhc0txNlFyY2QtTGl4YVBsaUZTTWZMNldRTGdkN1NDbnU1Y3NjaG1Ra1YyRXNxZE1udEFYZ0lYYkJ1ZWgyTV9DTF9MbDY1dUUtXzBQdmkxbExZTVVSdDN0UQ?oc=5",
+    "source": "CMoney",
+    "time": "2027-01-01 07:43"
    },
    {
     "title": "和碩2026年股漲34％ 冠同業| 個股情報| 股市",
@@ -5333,7 +5333,7 @@
    },
    {
     "title": "和碩2026年股漲34％ 冠同業",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBkc0c0S1UzUkE1d0hGTXR2SEpVYkJRU3R2YmYtbWttaThmZGlvbkgxQjItSE1mbEhMa2NTNEQ5ZzZMVnYwNXhvNHdoU0dscUUzWGFSNU1qLXQtUdIBX0FVX3lxTE9EN2V0Z19QNk5SbVpseFpxYWhkZ3V3Y0dQT19iT2ZZaWZMOUZ2VWlsRGpzVXAwTnJWc0NYT2lKaUNOSlJNVExoVXRjQTh4SVE0Zjh5N01NT3ZPZV9hOGRz?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE42UFUybzJRQUh5UmlNYU9DUlJoTXliNjdfQmNBUGtlYkdkdzByVkV0VmhraTNES0prbzN3Yk5xZzBuSFpneDNyUDRLcGZfZHlDalc4a3I0dkFNT0RFc1JjT1RhMlZjcXpxdnRIaS1fTGx2LTVHVG11NmpZUG9Dd9IBX0FVX3lxTE9EN2V0Z19QNk5SbVpseFpxYWhkZ3V3Y0dQT19iT2ZZaWZMOUZ2VWlsRGpzVXAwTnJWc0NYT2lKaUNOSlJNVExoVXRjQTh4SVE0Zjh5N01NT3ZPZV9hOGRz?oc=5",
     "source": "經濟日報",
     "time": "2026-12-31 23:31"
    }
@@ -5346,16 +5346,10 @@
     "time": "2027-01-01 19:55"
    },
    {
-    "title": "華城(1519) 個股概覽 | 個股 - 股市",
-    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE4tc2pkOS1Vem5SX3N4NGEzaVdkeGI5Tnk2TXNVRUtKUGlkekNoaHVieTZfUWMzQ1ZySnRBQi1mbG16aFNCQjliMXQ4SkUxdzI3cGZ3?oc=5",
-    "source": "CMoney",
-    "time": "2027-01-01 09:51"
-   },
-   {
     "title": "AI 缺電概念股怎麼選？10 檔重電、800V、BBU 供應鏈解析，台達電、華城營運展望與風險一次看｜產業熱話",
     "url": "https://news.google.com/rss/articles/CBMiuwRBVV95cUxQRVRxalpJTi1OSE5ZQzNQNVhxZk5mRHA3aDdjVnctRDVUVDd5dm9sYy00QnB3ZlBLdzVlemZ5ZDZZdllRRzR6V2JlM2YwcUs4cE5ielM4T0FtaG9UOERmNkltd0kxSE1FdnVodXNRUG1rWExZVzJoeGFlQmgyOElpbFpvRmh0MExkSF9rN29EdlJFMHJyVU5ELWRpMG5SemtPUzVEUndOTzczdHZxZTdEWWU0MVh2OS0xcWF6N1RRb0VlZjcyZ25ra3dNdFZmbUFWWm5uM1VkVmd2WGIyU1d1cWxYeVZFV0R1S2Y1YWdvRWdQeS1jdnNqcmswbnF2TE9JRmxRS3IzT1lobmN2SmVRVHFRX090RDBicXNOOFlKaFRKWEM1Y1dfcjV0RndpY014VjZNalJjbFhhRjc3eGZ6ODhHa2NxTnRIMFVrcWxMSHV6RmVDYjZxZDRzRjUwcnloTFNNeU52bW5XaVE3YWJiWlRWUW5RZzhTcVhmemtmcmZnLXlkY281dE9wa0liaWJpMG1JVXdFMnVSWmlUN0UzV0ZRdGhkUUdrenczTm9ZZDdicS1jbnBRMlU0bDhlNUZILTRoZy04ZzFaTnFjd00yX0lxVjFDel9haTZ2UkhteWFmOXM1OFRRRGNTREJUM1dPTTU5ZWU2cmZJWjZXdkIzbWpPUHI1VkVQRFZZUGx3bGpBdjd0TWVnNmFJdWZTNThnbmsyaUdsa2FhZE5ROW94NUZTbGJ6MjZ4QXpV?oc=5",
     "source": "永豐金證券",
-    "time": "2026-12-31 16:11"
+    "time": "2026-12-31 21:38"
    },
    {
     "title": "東南亞中東電網需求激增 南韓重電三雄在手訂單大增",
